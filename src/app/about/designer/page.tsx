@@ -3,13 +3,17 @@
 import { cn } from "@/src/lib/utils";
 import FrequentlyAskedQuestionsAccordion from "@/src/components/_block/frequently-asked-questions-accordion";
 import TimelineDemo from "@/src/components/_block/timeline-demo";
-import { Navbar } from "@/src/components/ai-visibility-landing-page/navbar";
-import { Fonts, THEME, TOKENS } from "@/src/components/ai-visibility-landing-page/ui";
-import LiquidGlassDemo from "@/src/components/_block/liquid-glass-demo";
-import AppleCardsCarouselDemo from "@/src/components/_block/apple-cards-carousel-demo";
-
+import { THEME, TOKENS } from "@/src/components/ai-visibility-landing-page/ui";
+import { NavBar } from "@/src/components/ai_saas-starter-landing-page/navbar";
+import { useEffect } from "react";
+import {CTA} from "@/src/components/ai_saas-starter-landing-page/cta";
 
 export default function DesignerPage() {
+    useEffect(() => {
+      console.log("CLIENT HYDRATION COMPLETE");
+      document.documentElement.dataset.designerMounted = "true";
+    }, []);
+  
   return (
     <div
       style={TOKENS}
@@ -18,13 +22,13 @@ export default function DesignerPage() {
         "min-h-dvh w-full bg-(--paper) text-(--ink) antialiased scheme-light selection:bg-(--ink)/10 dark:scheme-dark",
       )}
     >
-      <Fonts />
-      <Navbar />
+      <NavBar />
       <main id="top" className="overflow-x-clip">
         <div className="relative z-1">        
             <FrequentlyAskedQuestionsAccordion />
         </div>
         <TimelineDemo />
+        <CTA />
       </main>
     </div>
   );

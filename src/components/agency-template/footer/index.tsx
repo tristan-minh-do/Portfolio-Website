@@ -45,13 +45,12 @@ const data = {
 
 export const Footer = () => {
   return (
-    <footer className="bg-black relative overflow-hidden">
+    <footer className="bg-black  relative overflow-hidden">
       <div className="absolute inset-0 -left-128.75">
-        <div className="absolute top-0 left-[387.07px] h-293.75 w-[720.16px] rounded-full bg-[#27251F] blur-[287.15px]" />
-        <div className="absolute top-[284.85px] left-0 h-[502.50px] w-[488.15px] rounded-full bg-white blur-[215.36px]" />
+        <div className="absolute top-0 left-[387.07px] h-293.75 w-[720.16px] rounded-full bg-[#27251F] blur-[287.15px] opacity-20" />
       </div>
       <Container className="flex flex-col gap-30 pt-20 pb-10">
-        <div className="bg-white/5 shadow-card-xl relative h-112 overflow-hidden rounded-4xl">
+        {/* <div className="bg-white/5 shadow-card-xl relative h-112 overflow-hidden rounded-4xl">
           <div
             className={cn(
               "-tracking-xl absolute top-51 -left-3.25 justify-start text-[132px] leading-75 font-medium opacity-25 md:text-[240px] lg:text-[300px]",
@@ -73,7 +72,7 @@ export const Footer = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </div> */}
         <div className="relative z-10 flex flex-col items-center justify-center gap-18">
           <div className="grid w-full grid-cols-1 gap-15 lg:grid-cols-2 lg:gap-0">
             <div className="flex flex-col gap-4">

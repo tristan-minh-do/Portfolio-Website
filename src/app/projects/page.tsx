@@ -10,8 +10,8 @@ import { HowItWorks } from "@/src/components/ai-visibility-landing-page/how-it-w
 import { Ladder } from "@/src/components/ai-visibility-landing-page/ladder";
 import { Pricing } from "@/src/components/ai-visibility-landing-page/pricing";
 import { Testimonials } from "@/src/components/ai-visibility-landing-page/testimonials";
-import { Navbar } from "@/src/components/ai-visibility-landing-page/navbar";
-import { Fonts, THEME, TOKENS } from "@/src/components/ai-visibility-landing-page/ui";
+import { THEME, TOKENS } from "@/src/components/ai-visibility-landing-page/ui";
+import { NavBar } from "@/src/components/ai_saas-starter-landing-page/navbar";
 
 export default function AiVisibilityLandingPage() {
   return (
@@ -19,9 +19,8 @@ export default function AiVisibilityLandingPage() {
       style={TOKENS}
       className={cn(THEME, "min-h-dvh w-full bg-(--paper) text-(--ink) antialiased scheme-light selection:bg-(--ink)/10 dark:scheme-dark")}
     >
-      <Fonts />
-      <Navbar />
       <main id="top" className="overflow-x-clip">
+        <NavBar />
         <Hero />
         <Answers />
         <Features />

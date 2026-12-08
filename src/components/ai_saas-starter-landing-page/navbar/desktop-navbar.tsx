@@ -1,16 +1,12 @@
 "use client";
+
 import { Logo } from "../Logo";
 import { Button } from "../button";
 import { NavBarItem } from "./navbar-item";
-import {
-  useMotionValueEvent,
-  useScroll,
-  motion,
-  AnimatePresence,
-} from "motion/react";
-import { cn } from "@/lib/utils";
-import { useState } from "react";
-import { Link } from "next-view-transitions";
+import { useMotionValueEvent, useScroll } from "motion/react";
+import { cn } from "@/src/lib/utils";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ModeToggle } from "../mode-toggle";
 
@@ -29,36 +25,42 @@ export const DesktopNavbar = ({ navItems }: Props) => {
   const [showBackground, setShowBackground] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
 
+  useEffect(() => {
+    const syncBackground = () =>
+      setShowBackground(window.scrollY > 100);
+
+    syncBackground();
+
+    const frame = window.requestAnimationFrame(syncBackground);
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
+
   useMotionValueEvent(scrollY, "change", (value) => {
-    if (value > 100) {
-      setShowBackground(true);
-    } else {
-      setShowBackground(false);
-    }
+    setShowBackground(value > 100);
   });
+
   return (
     <div
       className={cn(
-        "w-full flex relative justify-between px-4 py-2 rounded-full bg-transparent transition duration-200",
-        showBackground &&
-          "bg-neutral-50 dark:bg-neutral-900 shadow-[0px_-2px_0px_0px_var(--neutral-100),0px_2px_0px_0px_var(--neutral-100)] dark:shadow-[0px_-2px_0px_0px_var(--neutral-800),0px_2px_0px_0px_var(--neutral-800)]"
+        "w-full flex relative justify-between px-4 py-2 rounded-full transition duration-200",
+        showBackground
+          ? "bg-neutral-50 dark:bg-neutral-900 shadow-[0px_-2px_0px_0px_var(--neutral-100),0px_2px_0px_0px_var(--neutral-100)] dark:shadow-[0px_-2px_0px_0px_0px_var(--neutral-800),0px_2px_0px_0px_var(--neutral-800)]"
+          : "bg-transparent"
       )}
     >
-      <AnimatePresence>
-        {showBackground && (
-          <motion.div
-            key={String(showBackground)}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{
-              duration: 1,
-            }}
-            className="absolute inset-0 h-full w-full bg-neutral-100 dark:bg-neutral-800 pointer-events-none [mask-image:linear-gradient(to_bottom,white,transparent,white)] rounded-full"
-          />
-        )}
-      </AnimatePresence>
       <div className="flex flex-row gap-2 items-center">
-        <Logo />
+        <div
+          className={cn(
+            "flex items-center",
+            showBackground
+              ? "text-black dark:text-white"
+              : "text-white mix-blend-difference"
+          )}
+        >
+          <Logo />
+        </div>
+
         <div className="flex items-center gap-1.5">
           {navItems.map((item) => (
             <NavBarItem
@@ -68,7 +70,8 @@ export const DesktopNavbar = ({ navItems }: Props) => {
               onHover={setHovered}
               showBackground={
                 hovered === item.link ||
-                (hovered === null && pathname?.includes(item.link))
+                (hovered === null &&
+                  pathname?.includes(item.link))
               }
             >
               {item.title}
@@ -76,13 +79,16 @@ export const DesktopNavbar = ({ navItems }: Props) => {
           ))}
         </div>
       </div>
+
       <div className="flex space-x-2 items-center">
         <ModeToggle />
+
         <Button variant="simple" as={Link} href="/login">
           Login
         </Button>
-        <Button as={Link} href="/signup">
-          Sign Up
+
+        <Button as={Link} href="/">
+          Back Home
         </Button>
       </div>
     </div>

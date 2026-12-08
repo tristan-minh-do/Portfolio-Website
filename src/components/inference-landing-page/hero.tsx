@@ -69,7 +69,6 @@ export function Hero() {
       style={TOKENS}
       className="relative isolate min-h-dvh overflow-x-clip bg-(--ink) text-(--paper) scheme-only-dark"
     >
-      <SiteHeader />
 
       <section ref={heroRef} className="relative isolate">
         <Landscape y={parallaxY} />
