@@ -1,8 +1,10 @@
 "use client";
 
 import { cn } from "@/src/lib/utils";
+import { IconChevronDown } from "@tabler/icons-react";
 import Link from "next/link";
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { IoIosMenu } from "react-icons/io";
 import { IoIosClose } from "react-icons/io";
 import { Button } from "../button";
@@ -10,11 +12,12 @@ import { Logo } from "../Logo";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { ModeToggle } from "../mode-toggle";
 import { usePathname } from "next/navigation";
+import { MobileNavMenu, type NavMenu } from "./nav-menu";
 
 type NavItem = {
   link: string;
   title: string;
-  children?: NavItem[];
+  menu?: NavMenu;
 };
 
 export const MobileNavbar = ({ navItems }: { navItems: NavItem[] }) => {
@@ -39,6 +42,16 @@ export const MobileNavbar = ({ navItems }: { navItems: NavItem[] }) => {
       setShowBackground(false);
     }
   });
+
+  useEffect(() => {
+    if (!open) return;
+    const html = document.documentElement;
+    const previous = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = previous;
+    };
+  }, [open]);
 
   return (
     <div
@@ -70,69 +83,88 @@ export const MobileNavbar = ({ navItems }: { navItems: NavItem[] }) => {
         onClick={() => setOpen(!open)}
       />
 
-      {open && (
-        <div className="fixed inset-0 bg-white dark:bg-black z-50 flex flex-col items-start justify-start space-y-10 pt-5 text-xl text-zinc-600 transition duration-200 hover:text-zinc-800">
-          <div className="flex items-center justify-between w-full px-5">
+      {open &&
+        createPortal(
+          <div className="fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden bg-white text-xl text-zinc-600 dark:bg-black">
+            <div className="flex w-full shrink-0 items-center justify-between px-5 pt-5">
+              <div className="text-black dark:text-white">
+                <Logo />
+              </div>
 
-            <div className="text-black dark:text-white">
-              <Logo />
+              <div className="flex items-center space-x-2">
+                <ModeToggle />
+
+                <IoIosClose
+                  className="h-8 w-8 text-black dark:text-white"
+                  onClick={() => setOpen(!open)}
+                />
+              </div>
             </div>
 
-            <div className="flex items-center space-x-2">
-              <ModeToggle />
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="flex flex-col items-start justify-start gap-[14px] px-8 pt-10">
+                {navItems.map((navItem, idx) => (
+                  <MobileNavEntry
+                    key={`nav-${idx}`}
+                    item={navItem}
+                    onNavigate={() => setOpen(false)}
+                  />
+                ))}
+              </div>
 
-              <IoIosClose
-                className="h-8 w-8 text-black dark:text-white"
-                onClick={() => setOpen(!open)}
-              />
+              <div className="flex w-full flex-row items-start gap-2.5 px-8 py-4">
+                <Button as={Link} href="/signup">
+                  Sign Up
+                </Button>
+
+                <Button variant="simple" as={Link} href="/login">
+                  Login
+                </Button>
+              </div>
             </div>
-          </div>
-
-          <div className="flex flex-col items-start justify-start gap-[14px] px-8">
-            {navItems.map((navItem, idx) => (
-              <Fragment key={`nav-${idx}`}>
-                {navItem.children && navItem.children.length > 0 ? (
-                  <>
-                    {navItem.children.map((childNavItem, idx) => (
-                      <Link
-                        key={`link=${idx}`}
-                        href={childNavItem.link}
-                        onClick={() => setOpen(false)}
-                        className="relative max-w-[15rem] text-left text-2xl"
-                      >
-                        <span className="block text-black dark:text-white">
-                          {childNavItem.title}
-                        </span>
-                      </Link>
-                    ))}
-                  </>
-                ) : (
-                  <Link
-                    key={`link=${idx}`}
-                    href={navItem.link}
-                    onClick={() => setOpen(false)}
-                    className="relative"
-                  >
-                    <span className="block text-[26px] text-black dark:text-white">
-                      {navItem.title}
-                    </span>
-                  </Link>
-                )}
-              </Fragment>
-            ))}
-          </div>
-
-          <div className="flex flex-row w-full items-start gap-2.5 px-8 py-4">
-            <Button as={Link} href="/signup">
-              Sign Up
-            </Button>
-
-            <Button variant="simple" as={Link} href="/login">
-              Login
-            </Button>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };
+
+function MobileNavEntry({
+  item,
+  onNavigate,
+}: {
+  item: NavItem;
+  onNavigate: () => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+
+  if (!item.menu) {
+    return (
+      <Link href={item.link} onClick={onNavigate} className="relative">
+        <span className="block text-[26px] text-black dark:text-white">{item.title}</span>
+      </Link>
+    );
+  }
+
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <div className="flex items-center gap-2">
+        <Link href={item.link} onClick={onNavigate} className="relative">
+          <span className="block text-[26px] text-black dark:text-white">{item.title}</span>
+        </Link>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-label={`${expanded ? "Hide" : "Show"} ${item.title} pages`}
+          onClick={() => setExpanded((current) => !current)}
+          className="text-black dark:text-white"
+        >
+          <IconChevronDown
+            className={cn("size-5 transition-transform duration-200", expanded && "rotate-180")}
+          />
+        </button>
+      </div>
+      {expanded && <MobileNavMenu menu={item.menu} onNavigate={onNavigate} />}
+    </div>
+  );
+}
