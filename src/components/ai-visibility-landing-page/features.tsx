@@ -500,7 +500,7 @@ export function Features() {
   const reduce = useSafeReducedMotion();
 
   return (
-    <section id="features" aria-labelledby="features-title" className="scroll-mt-20 px-4 py-28 sm:px-6 sm:py-36">
+    <section id="features" aria-labelledby="features-title" className="scroll-mt-20 px-4 pt-20 sm:px-6 md:pt-20">
       <div className="mx-auto flex max-w-[1080px] flex-col items-center text-center">
         <p className="rounded-full bg-(--panel) px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-(--muted) uppercase">
           Features

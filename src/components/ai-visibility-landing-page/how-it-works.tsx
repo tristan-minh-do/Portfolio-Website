@@ -426,7 +426,7 @@ export function HowItWorks() {
   const Scene = SCENES[step];
 
   return (
-    <section aria-labelledby="how-title" className="px-4 py-28 sm:px-6 sm:py-36">
+    <section aria-labelledby="how-title" className="px-4 py-20 sm:px-6 sm:py-25">
       <div className="mx-auto max-w-[1200px]">
         <div className="flex flex-col items-center text-center">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-(--panel) py-1 pr-3 pl-2 text-xs font-medium text-(--ink)">

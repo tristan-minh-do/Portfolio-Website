@@ -9,12 +9,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ModeToggle } from "../mode-toggle";
+import type { NavMenu } from "./nav-menu";
 
 type Props = {
   navItems: {
     link: string;
     title: string;
     target?: "_blank";
+    menu?: NavMenu;
   }[];
 };
 
@@ -68,11 +70,7 @@ export const DesktopNavbar = ({ navItems }: Props) => {
               key={item.title}
               target={item.target}
               onHover={setHovered}
-              showBackground={
-                hovered === item.link ||
-                (hovered === null &&
-                  pathname?.includes(item.link))
-              }
+              menu={item.menu}
             >
               {item.title}
             </NavBarItem>

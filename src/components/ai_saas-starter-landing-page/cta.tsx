@@ -1,11 +1,10 @@
 "use client";
-import Balancer from "react-wrap-balancer";
 import Link from "next/link";
 import { Button } from "./button";
 export const CTA = () => {
   return (
     <section className="pb-20 pt-10 w-full overflow-hidden relative z-30">
-      <div className="bg-white dark:bg-black">
+      <div className="">
         <div className="mx-auto w-full relative z-20 max-w-[90dvw] bg-gradient-to-br from-slate-800 dark:from-neutral-900 to-gray-900 rounded-2xl">
           <div className="relative -mx-6   sm:mx-0 sm:rounded-2xl overflow-hidden px-6  md:px-8 ">
             <div
@@ -26,11 +25,9 @@ export const CTA = () => {
               <h2 className="  text-center text-balance mx-auto text-3xl md:text-5xl font-semibold tracking-[-0.015em] text-white">
                 Ready to signup and join the waitlist?
               </h2>
-              <p className="mt-4 max-w-[26rem] text-center mx-auto  text-base/6 text-neutral-200">
-                <Balancer>
-                  Get instant access to our state of the art project and join
-                  the waitlist.
-                </Balancer>
+              <p className="mt-4 max-w-[26rem] text-center mx-auto text-base/6 text-neutral-200 text-balance">
+                Get instant access to our state of the art project and join
+                the waitlist.
               </p>
 
               <div className="relative z-10 mx-auto flex justify-center mt-6">

@@ -10,12 +10,14 @@ import { Cta } from "@/src/components/inference-landing-page/cta";
 import { Footer } from "@/src/components/inference-landing-page/footer";
 import { BentoOne } from "@/src/components/agency-template/bento-one";
 import { LogoCloud } from "@/src/components/agency-template/logo-cloud";
+import { NavBar, NavBarAlt } from "@/src/components/ai_saas-starter-landing-page/navbar";
 
 export default function InferenceLandingPage() {
   return (
     <div className="w-full bg-[#0a0a0a]">
       <Fonts />
       <main>
+        <NavBar />
         <Hero />
         <Features />
         <Workflows />

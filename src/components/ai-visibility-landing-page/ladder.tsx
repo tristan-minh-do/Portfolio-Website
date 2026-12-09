@@ -546,7 +546,7 @@ function Stats() {
 
 export function Ladder() {
   return (
-    <section aria-labelledby="ladder-title" className="px-4 py-28 sm:px-6 sm:py-36">
+    <section aria-labelledby="ladder-title" className="px-4 pb-20 sm:px-6 sm:pb-25 lg:pt-10">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,40fr)_minmax(0,60fr)] lg:gap-8">
           <div className="lg:pt-24">
