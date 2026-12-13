@@ -3,9 +3,10 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "src");
-const EXT = [".tsx", ".ts", ".jsx", ".js", ".css", ".json"];
+const EXT = [".tsx", ".ts", ".jsx", ".js", ".css", ".json", ".mdx", ".md"];
 
 function walk(dir, acc = []) {
+  if (!fs.existsSync(dir)) return acc;
   for (const name of fs.readdirSync(dir)) {
     const full = path.join(dir, name);
     if (fs.statSync(full).isDirectory()) walk(full, acc);
@@ -29,13 +30,15 @@ function resolveImport(fromFile, spec) {
   return { kind: "missing", spec };
 }
 
-const files = walk(SRC).filter((f) => /\.(tsx|ts)$/.test(f));
+const SPEC_RE =
+  /(?:\bfrom\b|\bimport\b|\brequire\s*\(|@import|url)\s*(?:\(\s*)?['"]([^'"]+)['"]/g;
+
+const files = walk(SRC).filter((f) => /\.(tsx|ts|jsx|js|css|mdx)$/.test(f));
 const missing = [];
-const IMPORT_RE = /(?:from|import)\s*['"]([^'"]+)['"]/g;
 
 for (const file of files) {
   const code = fs.readFileSync(file, "utf8");
-  for (const m of code.matchAll(IMPORT_RE)) {
+  for (const m of code.matchAll(SPEC_RE)) {
     const spec = m[1];
     if (!(spec.startsWith(".") || spec.startsWith("@/"))) continue;
     const res = resolveImport(file, spec);

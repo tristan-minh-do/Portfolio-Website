@@ -1,18 +1,27 @@
+/**
+ * /miscellaneous — component collection.
+ * Sidebar anchors must stay in sync with SECTION_IDS in grouped-sidebar.tsx.
+ */
+
 import { cn } from "@/src/lib/utils";
-import BlogContentWithToc from "@/src/components/blocks/blog-content-with-toc";
-import GroupedSidebar from "@/src/components/blocks/grouped-sidebar";
-import FeaturesSectionDemo from "@/src/components/blocks/features-section-demo-2";
-import MultiLevelFeaturesWithIllustrations from "@/src/components/blocks/multi-level-features-with-illustrations";
-import AnimatedTestimonialsDemo from "@/src/components/blocks/animated-testimonials-demo";
-import AuroraBackgroundDemo from "@/src/components/blocks/aurora-background-demo";
-import NotchDemo from "@/src/components/blocks/notch-demo";
-import FeatureSectionBentoSkeletons from "@/src/components/blocks/feature-section-bento-skeletons";
-import LampDemo from "@/src/components/blocks/lamp-demo";
-import { Devices } from "@/src/components/meeting-notes/devices";
-import { cards } from "@/src/components/blocks/feature-section-bento-skeleton-for-misc"
-import { Card } from "@/src/components/blocks/feature-section-bento-skeletons"
+
+import GroupedSidebar from "@/src/components/blocks/layout/grouped-sidebar";
+import BlogContentWithToc from "@/src/components/blocks/layout/blog-content-with-toc";
+
+import LampDemo from "@/src/components/blocks/hero/lamp-demo";
+import AuroraBackgroundDemo from "@/src/components/blocks/hero/aurora-background-demo";
+
+import FeaturesSectionDemo from "@/src/components/blocks/features/features-section-demo-2";
+import MultiLevelFeaturesWithIllustrations from "@/src/components/blocks/features/multi-level-features-with-illustrations";
+import { Card } from "@/src/components/blocks/features/feature-section-bento-skeletons";
+import { cards } from "@/src/components/blocks/features/feature-section-bento-skeleton-for-misc";
+
+import AnimatedTestimonialsDemo from "@/src/components/blocks/demos/animated-testimonials-demo";
+import NotchDemo from "@/src/components/blocks/demos/notch-demo";
+import { appleCards } from "@/src/components/blocks/demos/apple-cards-carousel-demo";
+
 import { Carousel } from "@/src/components/ui/apple-cards-carousel";
-import { appleCards } from "@/src/components/blocks/apple-cards-carousel-demo";
+import { Devices } from "@/src/components/templates/meeting-notes/devices";
 
 const TOKENS = cn(
   "[--m-paper:#ffffff] [--m-panel:#f4f4f4] [--m-card:#ffffff] [--m-chip:#ebebeb] [--m-chip-hover:#e2e2e2]",
@@ -47,14 +56,12 @@ function Panel({
   );
 }
 
-export default function Page() {
+export default function MiscellaneousPage() {
   return (
     <div className={cn(TOKENS, "h-dvh max-h-dvh w-full overflow-hidden overscroll-none bg-background antialiased")}>
       <GroupedSidebar>
         <div id="miscellaneous" className="flex scroll-mt-6 flex-col gap-8">
-
-
-          {/* Photography */}
+          {/* ---------- Photography ---------- */}
           <section aria-labelledby="photography-heading" className="flex flex-col gap-4">
             <div className="px-1">
               <p className="text-[11px] font-medium tracking-[0.16em] text-neutral-500 uppercase dark:text-neutral-400">
@@ -80,7 +87,7 @@ export default function Page() {
               <Panel id="photography-testimonials" className="lg:col-span-3 px-15 md:px-10">
                 <AnimatedTestimonialsDemo />
               </Panel>
-              <div className="lg:col-span-3">
+              <div id="photography-bento" className="scroll-mt-6 lg:col-span-3">
                 <div className="mx-auto grid w-full grid-cols-1 gap-1 md:grid-cols-3 md:grid-rows-2">
                   {cards.map((card) => (
                     <Card
@@ -94,11 +101,10 @@ export default function Page() {
                   ))}
                 </div>
               </div>
-
             </div>
           </section>
 
-          {/* 3-D CAD Modelling */}
+          {/* ---------- 3-D CAD Modelling ---------- */}
           <section aria-labelledby="cad-heading" className="flex flex-col gap-4">
             <div className="px-1">
               <p className="text-[11px] font-medium tracking-[0.16em] text-neutral-500 uppercase dark:text-neutral-400">
@@ -111,7 +117,6 @@ export default function Page() {
                 3-D CAD Modelling
               </h2>
             </div>
-
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
               <Panel id="cad-aurora" className="xl:col-span-2">
                 <AuroraBackgroundDemo />

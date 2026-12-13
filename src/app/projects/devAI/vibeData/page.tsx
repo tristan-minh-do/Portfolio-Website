@@ -1,18 +1,22 @@
-import { FeaturesSecondary } from "@/src/components/agenforce/components/features-secondary";
-import { FeaturesTertiary } from "@/src/components/agenforce/components/features-tertiary";
-import { Hero } from "@/src/components/agenforce/components/hero";
-import { AnimatedBeamDouble } from "@/src/components/blocks/animated-beam-bi";
-import { AnimatedBeamDemo } from "@/src/components/blocks/animated-beam-demo";
-import { AnimatedBeamMultipleOutputDemo } from "@/src/components/blocks/animated-beam-multi";
-import { AnimatedBeamSingle } from "@/src/components/blocks/animated-beam-one";
-import CompareSliderDemo from "@/src/components/ui/compare-slider";
-import HeroSectionWithHub from "@/src/components/blocks/hero-section-with-hub";
-import { Fonts, TOKENS } from "@/src/components/ai-visibility/ui";
-import { NavBarAlt } from "@/src/components/saas/navbar";
-import StickyScrollRevealDemo from "@/src/components/blocks/sticky-scroll-reveal-demo";
+/**
+ * /projects/devAI/vibeData — Agenforce + beam / compare demos.
+ */
+
 import { cn } from "@/src/lib/utils";
-import PricingWithSwitch from "@/src/components/blocks/pricing-with-switch";
-import { Footer } from "@/src/components/agency/footer";
+
+import { Fonts, TOKENS } from "@/src/components/templates/ai-visibility/ui";
+import { NavBarAlt } from "@/src/components/templates/saas/navbar";
+import { Footer } from "@/src/components/templates/agency/footer";
+import { Hero } from "@/src/components/templates/agenforce/hero";
+import { FeaturesTertiary } from "@/src/components/templates/agenforce/features-tertiary";
+import HeroSectionWithHub from "@/src/components/blocks/hero/hero-section-with-hub";
+import StickyScrollRevealDemo from "@/src/components/blocks/demos/sticky-scroll-reveal-demo";
+import { AnimatedBeamDemo } from "@/src/components/blocks/demos/animated-beam-demo";
+import { AnimatedBeamMultipleOutputDemo } from "@/src/components/blocks/demos/animated-beam-multi";
+import { AnimatedBeamDouble } from "@/src/components/blocks/demos/animated-beam-bi";
+import { AnimatedBeamSingle } from "@/src/components/blocks/demos/animated-beam-one";
+import CompareSliderDemo from "@/src/components/ui/compare-slider";
+import PricingWithSwitch from "@/src/components/blocks/forms/pricing-with-switch";
 
 // Same ink, body, and muted colors as the about/work page. Written here so a
 // server page can use them; the shared THEME export lives in a client module.
@@ -23,7 +27,7 @@ const PAGE_THEME = [
   "dark:[--muted:#9a9a9a] dark:[--line:rgb(255_255_255/0.09)] dark:[--bar:#2a2a2a] dark:[--on-ink:#0a0a0a]",
 ].join(" ");
 
-export default function Home() {
+export default function VibeDataPage() {
   return (
     <div
       style={TOKENS}
@@ -34,6 +38,8 @@ export default function Home() {
       <Hero />
       <HeroSectionWithHub />
       <StickyScrollRevealDemo />
+
+      {/* Research beams */}
       <div className="min-h-dvh max-h-100dvh w-full grid grid-rows-3 grid-cols-1 lg:grid-cols-2 lg:grid-rows-2 lg-px:40">
         <div className="lg:col-span-2 md:px-0  flex items-center flex-col justify-center md:mt-20 overflow-hidden" >
           <AnimatedBeamDemo classNames="md:scale-[1.4]"/>
@@ -51,10 +57,13 @@ export default function Home() {
           <AnimatedBeamSingle />
         </div>
       </div>
+
+      {/* Before / after */}
       <div className="relative flex flex-col items-center justify-items-center min-h-dvh lg:mt-20">
         <h2 className="px-5 pb-10 text-center text-2xl font-normal text-balance text-neutral-700 md:text-4xl lg:text-5xl dark:text-neutral-300">Comparing before and after states</h2>
         <CompareSliderDemo />
       </div>
+
       <FeaturesTertiary />
       <PricingWithSwitch />
       <Footer />

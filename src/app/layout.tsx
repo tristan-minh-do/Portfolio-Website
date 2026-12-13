@@ -1,12 +1,15 @@
+/**
+ * Root layout — fonts, theme class, and global CSS.
+ */
+
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, DM_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 
-import { THEME } from "@/src/components/agency/theme";
+import { THEME } from "@/src/components/templates/agency/theme";
 import { cn } from "@/src/lib/utils";
 
 import "./globals.css";
-
 
 export const metadata: Metadata = {
   title: "Productized Agency Template - Aceternity UI Pro",
