@@ -1,14 +1,20 @@
+/**
+ * /meeting-notes-landing-page — Parley marketing page.
+ */
+
 import { Inter } from "next/font/google";
+
 import { cn } from "@/src/lib/utils";
-import { Navbar } from "@/src/components/meeting-notes-landing-page/navbar";
-import { Hero } from "@/src/components/meeting-notes-landing-page/hero";
-import { Features } from "@/src/components/meeting-notes-landing-page/features";
-import { HowItWorks } from "@/src/components/meeting-notes-landing-page/how-it-works";
-import { Devices } from "@/src/components/meeting-notes-landing-page/devices";
-import { Team } from "@/src/components/meeting-notes-landing-page/team";
-import { Cta } from "@/src/components/meeting-notes-landing-page/cta";
-import { LogoWall } from "@/src/components/meeting-notes-landing-page/logo-wall";
-import { Footer } from "@/src/components/meeting-notes-landing-page/footer";
+
+import { Navbar } from "@/src/components/templates/meeting-notes-landing-page/navbar";
+import { Hero } from "@/src/components/templates/meeting-notes-landing-page/hero";
+import { Features } from "@/src/components/templates/meeting-notes-landing-page/features";
+import { HowItWorks } from "@/src/components/templates/meeting-notes-landing-page/how-it-works";
+import { Devices } from "@/src/components/templates/meeting-notes-landing-page/devices";
+import { Team } from "@/src/components/templates/meeting-notes-landing-page/team";
+import { Cta } from "@/src/components/templates/meeting-notes-landing-page/cta";
+import { LogoWall } from "@/src/components/templates/meeting-notes-landing-page/logo-wall";
+import { Footer } from "@/src/components/templates/meeting-notes-landing-page/footer";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 

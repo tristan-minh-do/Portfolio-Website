@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useMotionValue, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { motion } from "motion/react";
 import { cn } from "@/src/lib/utils";
-import { BorderBeam } from "@/src/components/blocks/hero-with-generated-prompt";
+import { BorderBeam } from "@/src/components/blocks/hero/hero-with-generated-prompt";
 import { Vortex } from "./vortex";
 
 // Straight run, one diagonal around 75%, then continue on the offset vertical.

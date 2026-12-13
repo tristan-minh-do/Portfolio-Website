@@ -1,19 +1,24 @@
-import { Fonts, TOKENS } from "@/src/components/ai-visibility/ui";
-import { NavBarAlt } from "@/src/components/saas/navbar";
+/**
+ * /projects/devAI/dandelion — product + Notus sections.
+ */
+
 import { cn } from "@/src/lib/utils";
-import { Footer } from "@/src/components/agency/footer";
-import { Hero } from "@/src/components/product/hero";
-import { Column, GuideRule } from "@/src/components/product/ui";
-import { Features } from "@/src/components/product/features";
-import FeyCards from "@/src/components/blocks/fey-cards";
-import CTAWithMasonryImages from "@/src/components/blocks/cta-with-masonry-images";
-import { DivideX } from "@/src/components/notus/divide";
-import { HowItWorks } from "@/src/components/notus/how-it-works";
-import { AgenticIntelligence } from "@/src/components/notus/agentic-intelligence";
-import { Benefits } from "@/src/components/notus/benefits";
-import { notusTheme } from "@/src/components/notus/theme";
-import CTAWithRightGradientAndAnimation from "@/src/components/blocks/cta-with-right-gradient-and-animation";
-import HeroScrollDemo from "@/src/components/blocks/container-scroll-animation-demo";
+
+import { Fonts, TOKENS } from "@/src/components/templates/ai-visibility/ui";
+import { NavBarAlt } from "@/src/components/templates/saas/navbar";
+import { Footer } from "@/src/components/templates/agency/footer";
+import { Hero } from "@/src/components/templates/product/hero";
+import { Column, GuideRule } from "@/src/components/templates/product/ui";
+import { Features } from "@/src/components/templates/product/features";
+import { DivideX } from "@/src/components/templates/notus/divide";
+import { HowItWorks } from "@/src/components/templates/notus/how-it-works";
+import { AgenticIntelligence } from "@/src/components/templates/notus/agentic-intelligence";
+import { Benefits } from "@/src/components/templates/notus/benefits";
+import { notusTheme } from "@/src/components/templates/notus/theme";
+import FeyCards from "@/src/components/blocks/features/fey-cards";
+import CTAWithMasonryImages from "@/src/components/blocks/cta/cta-with-masonry-images";
+import CTAWithRightGradientAndAnimation from "@/src/components/blocks/cta/cta-with-right-gradient-and-animation";
+import HeroScrollDemo from "@/src/components/blocks/hero/container-scroll-animation-demo";
 
 // Same ink, body, and muted colors as the about/work page. Written here so a
 // server page can use them; the shared THEME export lives in a client module.
@@ -33,7 +38,7 @@ const HERO_TOKENS = {
   "--mono": '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
 } as const;
 
-export default function Page() {
+export default function DandelionPage() {
   return (
     <div
       style={{ ...TOKENS, ...HERO_TOKENS }}
@@ -41,6 +46,8 @@ export default function Page() {
     >
       <Fonts />
       <NavBarAlt />
+
+      {/* Hero + rail mask */}
       <div className="relative">
         <Column
           className="pt-20"
@@ -54,6 +61,8 @@ export default function Page() {
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-44 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]"
         />
       </div>
+
+      {/* Feature cards */}
       <div className="relative z-20 overflow-hidden rounded-4xl">
         <FeyCards />
       </div>
@@ -63,7 +72,7 @@ export default function Page() {
         <GuideRule />
       </Column>
 
-      {/* DivideX full-bleed; sections match Column max-w-6xl */}
+      {/* Notus band — DivideX is full-bleed; inner sections match Column max-w-6xl */}
       <div className={cn(notusTheme, "relative overflow-x-visible")}>
         <DivideX />
         <div className="mx-auto max-w-6xl">
@@ -81,7 +90,6 @@ export default function Page() {
           <Benefits />
         </div>
         <DivideX />
-
       </div>
 
       <CTAWithMasonryImages />

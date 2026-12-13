@@ -1,10 +1,15 @@
+/**
+ * /projects/productDes — product design index hero.
+ */
+
 "use client";
 
 import { cn } from "@/src/lib/utils";
-import { THEME } from "@/src/components/ai-visibility/ui";
-import { NavBarAlt } from "@/src/components/saas/navbar";
-import { Footer } from "@/src/components/agency/footer";
-import { Hero } from "@/src/components/meeting-notes/hero";
+
+import { THEME } from "@/src/components/templates/ai-visibility/ui";
+import { NavBarAlt } from "@/src/components/templates/saas/navbar";
+import { Footer } from "@/src/components/templates/agency/footer";
+import { Hero } from "@/src/components/templates/meeting-notes/hero";
 
 const TOKENS = cn(
   "[--m-paper:#ffffff] [--m-panel:#f4f4f4] [--m-card:#ffffff] [--m-chip:#ebebeb] [--m-chip-hover:#e2e2e2]",
@@ -17,7 +22,7 @@ const TOKENS = cn(
   "dark:[--m-win:#161616] dark:[--m-win-side:#111111] dark:[--m-win-line:oklch(1_0_0/0.08)] dark:[--m-footer:#1a1a1a]",
 );
 
-export default function ProjectsPage() {
+export default function ProductDesIndexPage() {
   return (
     <div
       className={cn(THEME, TOKENS, "min-h-dvh w-full bg-background text-(--ink) antialiased scheme-light selection:bg-(--ink)/10 dark:scheme-dark")}

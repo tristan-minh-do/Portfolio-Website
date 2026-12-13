@@ -1,11 +1,16 @@
+/**
+ * / — agency home.
+ */
+
 import { getSEO } from "@/src/lib/seo";
-import { AboutSection } from "@/src/components/agency/about";
-import { BentoTwo } from "@/src/components/agency/bento-two";
-import { Hero } from "@/src/components/agency/hero";
-import { CTA } from "@/src/components/blocks/cta";
-import { Projects } from "@/src/components/agency/projects";
-import { Footer } from "../components/agency/footer";
-import { NavBar } from "../components/saas/navbar";
+
+import { NavBar } from "@/src/components/templates/saas/navbar";
+import { Hero } from "@/src/components/templates/agency/hero";
+import { Projects } from "@/src/components/templates/agency/projects";
+import { AboutSection } from "@/src/components/templates/agency/about";
+import { BentoTwo } from "@/src/components/templates/agency/bento-two";
+import { Footer } from "@/src/components/templates/agency/footer";
+import { CTA } from "@/src/components/blocks/cta/cta";
 
 export const metadata = getSEO({
   title: "Design and Development Agency",

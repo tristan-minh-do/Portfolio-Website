@@ -3,7 +3,7 @@ import { cn } from "@/src/lib/utils";
 import { motion, MotionValue } from "motion/react";
 import React from "react";
 import { DiaTextReveal } from "@/src/components/ui/dia-text-reveal";
-import { PillButton } from "../ai-visibility/ui";
+import { PillButton } from "@/src/components/templates/ai-visibility/ui";
 
 const transition = {
   duration: 0,

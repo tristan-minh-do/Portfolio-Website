@@ -1,20 +1,26 @@
+/**
+ * /about/designer — FAQ, timeline, and CTA.
+ */
+
 "use client";
 
-import { cn } from "@/src/lib/utils";
-import FrequentlyAskedQuestionsAccordion from "@/src/components/blocks/frequently-asked-questions-accordion";
-import TimelineDemo from "@/src/components/blocks/timeline-demo";
-import { THEME, TOKENS } from "@/src/components/ai-visibility/ui";
-import { NavBar, NavBarAlt } from "@/src/components/saas/navbar";
 import { useEffect } from "react";
-import {CTA} from "@/src/components/saas/cta";
-import { Footer } from "@/src/components/agency/footer";
+
+import { cn } from "@/src/lib/utils";
+
+import { THEME, TOKENS } from "@/src/components/templates/ai-visibility/ui";
+import { NavBarAlt } from "@/src/components/templates/saas/navbar";
+import { Footer } from "@/src/components/templates/agency/footer";
+import { CTA } from "@/src/components/templates/saas/cta";
+import FrequentlyAskedQuestionsAccordion from "@/src/components/blocks/demos/frequently-asked-questions-accordion";
+import TimelineDemo from "@/src/components/blocks/demos/timeline-demo";
 
 export default function DesignerPage() {
-    useEffect(() => {
-      console.log("CLIENT HYDRATION COMPLETE");
-      document.documentElement.dataset.designerMounted = "true";
-    }, []);
-  
+  useEffect(() => {
+    console.log("CLIENT HYDRATION COMPLETE");
+    document.documentElement.dataset.designerMounted = "true";
+  }, []);
+
   return (
     <div
       style={TOKENS}
@@ -25,8 +31,8 @@ export default function DesignerPage() {
     >
       <NavBarAlt />
       <main id="top" className="overflow-x-clip">
-        <div className="relative z-1">        
-            <FrequentlyAskedQuestionsAccordion />
+        <div className="relative z-1">
+          <FrequentlyAskedQuestionsAccordion />
         </div>
         <TimelineDemo />
         <CTA />

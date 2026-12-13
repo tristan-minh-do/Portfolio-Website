@@ -1,4 +1,9 @@
+/**
+ * Horizontal card carousel with an expanded card overlay.
+ */
+
 "use client";
+
 import React, {
   useEffect,
   useRef,
@@ -11,9 +16,10 @@ import {
   IconArrowNarrowRight,
   IconX,
 } from "@tabler/icons-react";
-import { cn } from "@/src/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import Image, { ImageProps } from "next/image";
+
+import { cn } from "@/src/lib/utils";
 import { useOutsideClick } from "@/src/components/ui/use-outside-click";
 
 interface CarouselProps {

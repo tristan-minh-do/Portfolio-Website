@@ -1,15 +1,20 @@
+/**
+ * /projects/devAI — AI product overview.
+ */
+
 "use client";
 
 import { cn } from "@/src/lib/utils";
-import { THEME, TOKENS } from "@/src/components/ai-visibility/ui";
-import { NavBar } from "@/src/components/saas/navbar";
-import { Footer } from "@/src/components/agency/footer";
-import HeroWithGeneratedPrompt from "@/src/components/blocks/hero-with-generated-prompt";
-import { Testimonials } from "@/src/components/ai-visibility/testimonials";
-import { ProductPanel } from "@/src/components/ai-visibility/product-panel";
-import { Answers } from "@/src/components/ai-visibility/answers";
 
-export default function ProjectsPage() {
+import { THEME, TOKENS } from "@/src/components/templates/ai-visibility/ui";
+import { NavBar } from "@/src/components/templates/saas/navbar";
+import { Footer } from "@/src/components/templates/agency/footer";
+import { Testimonials } from "@/src/components/templates/ai-visibility/testimonials";
+import { ProductPanel } from "@/src/components/templates/ai-visibility/product-panel";
+import { Answers } from "@/src/components/templates/ai-visibility/answers";
+import HeroWithGeneratedPrompt from "@/src/components/blocks/hero/hero-with-generated-prompt";
+
+export default function DevAIPage() {
   return (
     <div
       style={TOKENS}

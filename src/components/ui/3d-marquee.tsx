@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { cn } from "@/src/lib/utils";
-import { MeshGradient } from "@/src/components/blocks/login-form-with-gradient";
+import { MeshGradient } from "@/src/components/blocks/forms/login-form-with-gradient";
 export const ThreeDMarquee = ({
   images,
   className,

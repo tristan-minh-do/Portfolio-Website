@@ -1,14 +1,17 @@
+/**
+ * /contact — contact form.
+ */
+
 "use client";
 
 import { cn } from "@/src/lib/utils";
-import { THEME, TOKENS } from "@/src/components/ai-visibility/ui";
-import { NavBar, NavBarAlt } from "@/src/components/saas/navbar";
 
+import { THEME, TOKENS } from "@/src/components/templates/ai-visibility/ui";
+import { NavBarAlt } from "@/src/components/templates/saas/navbar";
+import { Footer } from "@/src/components/templates/agency/footer";
+import ContactFormGridWithDetails from "@/src/components/blocks/forms/contact-form-grid-with-details";
 
-import { Footer } from "@/src/components/agency/footer";
-import ContactFormGridWithDetails from "@/src/components/blocks/contact-form-grid-with-details";
-
-export default function AiVisibilityLandingPage() {
+export default function ContactPage() {
   return (
     <div
       style={TOKENS}
@@ -17,7 +20,7 @@ export default function AiVisibilityLandingPage() {
       <main id="top" className="overflow-x-clip">
         <NavBarAlt />
         <ContactFormGridWithDetails />
-        </main> 
+      </main>
       <Footer />
     </div>
   );
