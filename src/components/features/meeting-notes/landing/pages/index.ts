@@ -1,0 +1,11 @@
+"use client";
+export { Navbar } from "./navbar";
+export { Hero } from "./hero";
+export { Features } from "./features";
+export { HowItWorks } from "./how-it-works";
+export { Devices } from "./devices";
+export { Team } from "./team";
+export { Cta } from "./cta";
+export { LogoWall } from "./logo-wall";
+export { Footer } from "./footer";
+export { MeetingNotesLandingPage } from "./meeting-notes-landing-page";

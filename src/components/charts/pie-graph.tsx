@@ -5,11 +5,8 @@ import { CheckIcon, ChevronDownIcon } from "lucide-react"
 import { animate } from "motion/react"
 import { Popover } from "radix-ui"
 import { Label, Pie, PieChart, Sector } from "recharts"
-import { cn } from "cn"
-import type {
-  PieSectorDataItem,
-  PieSectorShapeProps,
-} from "recharts/types/polar/Pie"
+import { cn } from "@/src/lib/utils"
+import type { PieSectorShapeProps } from "recharts/types/polar/Pie"
 
 import {
   Card,
@@ -17,14 +14,14 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/src/components/ui/card"
+} from "@/src/components/ui/primitives/card"
 import {
   ChartContainer,
   ChartStyle,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/src/components/ui/chart"
+} from "@/src/components/ui/primitives/chart"
 export const description = "An interactive pie chart"
 
 const desktopData = [
@@ -258,7 +255,7 @@ export function ChartPieInteractive() {
       <CardHeader className="flex-row items-start space-y-0 pb-0">
         <div className="flex py-0 my-0 justify-between">
           <div>
-            <CardTitle className="font-bold">Radar Chart - Dots</CardTitle>
+            <CardTitle className="font-semibold">Radar Chart - Dots</CardTitle>
             <CardDescription>
               Showing total visitors for
             </CardDescription>

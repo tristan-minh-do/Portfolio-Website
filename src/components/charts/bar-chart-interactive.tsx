@@ -9,15 +9,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/src/components/ui/card"
+} from "@/src/components/ui/primitives/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/src/components/ui/chart"
-
-export const description = "An interactive bar chart"
+} from "@/src/components/ui/primitives/chart"
 
 const chartData = [
   { date: "2024-04-01", desktop: 222, mobile: 150 },

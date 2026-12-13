@@ -20,5 +20,5 @@ import { cn } from "@/src/lib/utils";
 
 ${slice}
 `;
-fs.writeFileSync("src/components/templates/saas/product/document-ui.tsx", out);
+fs.writeFileSync("src/components/templates/documents/product/document-ui.tsx", out);
 console.log("wrote", out.length);
