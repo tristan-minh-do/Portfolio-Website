@@ -9,7 +9,7 @@ interface CalEmbedOptions {
     };
   };
   hideEventTypeDetails?: boolean;
-  layout?: "month_view" | "week_view" | "day_view" | any;
+  layout?: "month_view" | "week_view";
 }
 
 export const useCalEmbed = (options: CalEmbedOptions) => {
@@ -19,7 +19,7 @@ export const useCalEmbed = (options: CalEmbedOptions) => {
       cal("ui", {
         styles: options.styles,
         hideEventTypeDetails: options.hideEventTypeDetails,
-        layout: options.layout,
+        layout: options.layout as "month_view" | "week_view" | undefined,
       });
     })();
   }, [options]);

@@ -1,22 +1,13 @@
 "use client"
 
-import { TrendingUp } from "lucide-react"
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts"
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/src/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/primitives/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  type ChartConfig,
-} from "@/src/components/ui/chart"
+  type ChartConfig } from "@/src/components/ui/primitives/chart"
 
 export const description = "A radar chart with dots"
 
@@ -43,7 +34,7 @@ export function ChartRadarDots() {
       className="bg-transparent shadow-none ring-0"
     >
       <CardHeader className="items-center pb-0">
-        <CardTitle className="font-bold">Radar Chart - Dots</CardTitle>
+        <CardTitle className="font-semibold">Radar Chart - Dots</CardTitle>
         <CardDescription>
           Showing total visitors for the last 6 months
         </CardDescription>

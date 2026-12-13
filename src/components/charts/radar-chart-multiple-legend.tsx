@@ -10,7 +10,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/src/components/ui/card"
+} from "@/src/components/ui/primitives/card"
 import {
   ChartContainer,
   ChartLegend,
@@ -18,7 +18,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/src/components/ui/chart"
+} from "@/src/components/ui/primitives/chart"
 
 export const description = "A radar chart with a legend"
 

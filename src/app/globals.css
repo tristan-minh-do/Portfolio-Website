@@ -6,6 +6,17 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
+  Design system exceptions (intentional, do not flatten):
+  - Decorative page watermarks use text-page-header (100–280px)
+  - Navbar, Cal.com, meeting-notes, and pill controls stay rounded-full
+  - Source Serif 4 is product-kit editorial mock UI only
+  - Geist Mono / DM Mono are code, terminals, charts, and metadata
+  - Inference Kestrel --brand #0099ff is product artwork
+  - PillButton blue conic glow is an animation treatment
+  - Charts, terminals, device frames, folders, and 3D marquees keep local radii
+*/
+
+/*
   Tailwind v4 defaults border color to currentColor.
   Restore the v3 gray-200 default so bare `border` classes stay light.
 */
@@ -22,41 +33,142 @@
 
 :root {
   color-scheme: light;
+
+  /* Match /about/work (cited) + original agency chrome */
+  --background: #f7f7f7;
+  --foreground: #111111;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f4;
+  --surface-elevated: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f7f7f7;
+  --secondary-foreground: #111111;
+  --muted: #8b8b8b;
+  --muted-foreground: #6b6b6b;
+  --accent: #1a5cff;
+  --accent-foreground: #ffffff;
+  --destructive: #ff6464;
+  --ring: #171717;
+  --border: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --input: #e5e5e5;
+
+  --natural-black: #000000;
+  --natural-white: #ffffff;
+  --heading: #343434;
+  --charcoal: #1e1d19;
+  --offwhite: #f0efec;
+  --brand: #1a5cff;
+  --ink: #111111;
+  --paper: #ffffff;
+  --panel: #f4f4f4;
+  --body: #3a3a3a;
+  --on-ink: #ffffff;
+  --bar: #ececec;
+
+  /* About/Work type colors */
+  --type-heading: #404040;
+  --type-body: #525252;
+  --type-muted: #737373;
+
   --divide: var(--color-gray-300);
   --canvas: var(--color-neutral-400);
   --canvas-fill: var(--color-neutral-300);
   --dots: var(--color-gray-300);
-  --line: var(--color-neutral-200);
+  --line: #e5e5e5;
 }
 
 .dark {
   color-scheme: dark;
+
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --surface: #1a1a1a;
+  --surface-muted: #131313;
+  --surface-elevated: #1a1a1a;
+  --card: #1a1a1a;
+  --card-foreground: #ededed;
+  --popover: #1a1a1a;
+  --popover-foreground: #ededed;
+
+  --primary: #ededed;
+  --primary-foreground: #0a0a0a;
+  --secondary: #131313;
+  --secondary-foreground: #ededed;
+  --muted: #9a9a9a;
+  --muted-foreground: #9a9a9a;
+  --accent: #3d8bff;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ff6464;
+  --ring: #ededed;
+  --border: rgb(255 255 255 / 0.09);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --input: rgb(255 255 255 / 0.12);
+
+  --natural-black: #ededed;
+  --natural-white: #1a1a1a;
+  --heading: #ededed;
+  --charcoal: #0a0a0a;
+  --offwhite: #161616;
+  --brand: #3d8bff;
+  --ink: #ededed;
+  --paper: #0a0a0a;
+  --panel: #131313;
+  --body: #c9c9c9;
+  --on-ink: #0a0a0a;
+  --bar: #2a2a2a;
+
+  --type-heading: #d4d4d4;
+  --type-body: #a3a3a3;
+  --type-muted: #a3a3a3;
+
   --divide: var(--color-neutral-800);
   --canvas: var(--color-neutral-200);
   --canvas-fill: var(--color-neutral-800);
   --dots: var(--color-neutral-800);
-  --line: var(--color-neutral-700);
+  --line: rgb(255 255 255 / 0.09);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: #ffcc00;
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
 
   --color-natural-black: var(--natural-black);
   --color-natural-white: var(--natural-white);
-
-  --color-muted-foreground: var(--muted);
-
-  --color-primary: #ffcc00;
-  --color-secondary: var(--secondary);
   --color-heading: var(--heading);
   --color-charcoal: var(--charcoal);
   --color-charcoal-900: #202020;
   --color-charcoal-800: #29292e;
   --color-charcoal-700: #343434;
   --color-offwhite: var(--offwhite);
-
-  --color-brand: #f17463;
+  --color-brand: var(--brand);
   --color-divide: var(--divide);
   --color-canvas: var(--canvas);
   --color-canvas-fill: var(--canvas-fill);
@@ -82,6 +194,45 @@
 
   --spacing-container: 1440px;
 
+  /* One reading scale — leftover text-display / page-title utilities match h1 */
+  --text-display: 1.5rem;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 400;
+
+  --text-page-title: 1.5rem;
+  --text-page-title--line-height: 1.15;
+  --text-page-title--letter-spacing: -0.02em;
+  --text-page-title--font-weight: 400;
+
+  --text-section-title: 1.5rem;
+  --text-section-title--line-height: 1.15;
+  --text-section-title--letter-spacing: -0.02em;
+  --text-section-title--font-weight: 400;
+
+  --text-subsection: 1.125rem;
+  --text-subsection--line-height: 1.3;
+  --text-subsection--letter-spacing: -0.015em;
+  --text-subsection--font-weight: 500;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-small--font-weight: 400;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0;
+  --text-label--font-weight: 400;
+
+  /* Decorative oversized page watermarks — not part of the reading scale */
   --text-page-header: 100px;
   --text-page-header--line-height: 8.75rem;
   --text-page-header-md: 200px;
@@ -152,6 +303,120 @@
 body {
   background: var(--color-background);
   color: var(--color-foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/*
+  Canonical type — /about/work.
+  Only .type-* classes lock size. Bare h1–h4, quotes, cards, and mock UI
+  keep their own classes. Add .type-deco on watermarks.
+*/
+@layer components {
+  .font-heading {
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .type-h1,
+  .type-h2 {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.5rem !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.15 !important;
+    text-wrap: balance;
+    color: var(--type-heading);
+  }
+
+  .type-h3,
+  .type-subtitle {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.125rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.3 !important;
+    text-wrap: balance;
+    color: var(--type-heading);
+  }
+
+  .type-h4 {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.4 !important;
+    text-wrap: balance;
+    color: var(--type-heading);
+  }
+
+  .type-p {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.6 !important;
+    text-wrap: pretty;
+    color: var(--type-body);
+  }
+
+  .type-caption {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.5 !important;
+    color: var(--type-muted);
+  }
+
+  .type-subcaption {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.4 !important;
+    color: var(--type-muted);
+  }
+
+  .type-button {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.1 !important;
+  }
+
+  .type-nav {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.1 !important;
+  }
+
+  .type-deco {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  @media (min-width: 768px) {
+    .type-h1,
+    .type-h2 {
+      font-size: 2.25rem !important;
+    }
+
+    .type-p {
+      font-size: 1.125rem !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .type-h1,
+    .type-h2 {
+      font-size: 3rem !important;
+    }
+  }
 }
 
 html {
