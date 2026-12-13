@@ -1,11 +1,11 @@
 import { getSEO } from "@/src/lib/seo";
-import { AboutSection } from "@/src/components/agency-template/about";
-import { BentoTwo } from "@/src/components/agency-template/bento-two";
-import { Hero } from "@/src/components/agency-template/hero";
-import { CTA } from "@/src/components/_block/cta";
-import { Projects } from "@/src/components/agency-template/projects";
-import { Footer } from "../components/agency-template/footer";
-import { NavBar } from "../components/ai_saas-starter-landing-page/navbar";
+import { AboutSection } from "@/src/components/agency/about";
+import { BentoTwo } from "@/src/components/agency/bento-two";
+import { Hero } from "@/src/components/agency/hero";
+import { CTA } from "@/src/components/blocks/cta";
+import { Projects } from "@/src/components/agency/projects";
+import { Footer } from "../components/agency/footer";
+import { NavBar } from "../components/saas/navbar";
 
 export const metadata = getSEO({
   title: "Design and Development Agency",

@@ -32,23 +32,26 @@ const chartData = [
 const chartConfig = {
   desktop: {
     label: "Desktop",
-    color: "var(--chart-1)",
+    color: "#8fbbea",
   },
 } satisfies ChartConfig
 
 export function ChartRadarDots() {
   return (
-    <Card>
-      <CardHeader className="items-center">
-        <CardTitle>Radar Chart - Dots</CardTitle>
+    <Card
+      style={{ background: "transparent" }}
+      className="bg-transparent shadow-none ring-0"
+    >
+      <CardHeader className="items-center pb-0">
+        <CardTitle className="font-bold">Radar Chart - Dots</CardTitle>
         <CardDescription>
           Showing total visitors for the last 6 months
         </CardDescription>
       </CardHeader>
-      <CardContent className="pb-0">
+      <CardContent className="flex min-h-0 flex-1 items-center justify-center pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square h-full max-h-[220px] w-full"
         >
           <RadarChart data={chartData}>
             <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
@@ -57,23 +60,17 @@ export function ChartRadarDots() {
             <Radar
               dataKey="desktop"
               fill="var(--color-desktop)"
-              fillOpacity={0.6}
+              fillOpacity={0.7}
+              stroke="none"
               dot={{
                 r: 4,
+                fill: "#4d8fd4",
                 fillOpacity: 1,
               }}
             />
           </RadarChart>
         </ChartContainer>
       </CardContent>
-      <CardFooter className="flex-col gap-2 text-sm">
-        <div className="flex items-center gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
-        </div>
-        <div className="flex items-center gap-2 leading-none text-muted-foreground">
-          January - June 2024
-        </div>
-      </CardFooter>
     </Card>
   )
 }

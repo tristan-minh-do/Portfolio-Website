@@ -29,11 +29,13 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const dotRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeRef = useRef(0);
+  const draggingRef = useRef(false);
   const animationRef = useRef<ReturnType<typeof animate> | null>(null);
   const x = useMotionValue(0);
   const lineWidth = useMotionValue(0);
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(0);
   const [line, setLine] = useState({ left: 0, width: 0 });
 
@@ -106,11 +108,28 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
 
   useEffect(() => () => animationRef.current?.stop(), []);
 
+  useEffect(() => {
+    if (paused || reduceMotion || count <= 1) return;
+
+    const id = window.setInterval(() => {
+      if (draggingRef.current) return;
+      go((activeRef.current + 1) % count);
+    }, 2500);
+
+    return () => window.clearInterval(id);
+  }, [paused, reduceMotion, count]);
+
   return (
     <section
       aria-roledescription="carousel"
       aria-label="Changelog from my journey"
-      className="w-full bg-white font-sans md:px-10 dark:bg-neutral-950"
+      className="w-full bg-background font-sans md:px-10"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+      }}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
@@ -123,7 +142,7 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
       }}
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pt-30 text-center md:px-8">
-        <h2 className="mb-4 max-w-4xl text-3xl font-bold text-neutral-800 sm:text-4xl lg:text-5xl dark:text-white">
+        <h2 className="mb-4 max-w-4xl text-2xl font-normal text-balance text-neutral-700 md:text-4xl lg:text-5xl dark:text-neutral-300">
           Changelog from my journey
         </h2>
         <p className="lg:max-w-xl max-w-md text-sm text-neutral-700 md:text-base dark:text-neutral-300">
@@ -165,51 +184,61 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
       </div>
 
       <div className="mx-auto max-w-xl md:max-w-3xl lg:max-w-7xl px-4 md:px-8 lg:px-10">
+        {/* Keep carousel clip, but pad inside so shadows aren't cut off */}
         <div ref={viewportRef} className="mt-10 overflow-hidden">
-          <motion.div
-            className="flex w-full cursor-grab touch-pan-y active:cursor-grabbing"
-            style={{ x }}
-            drag="x"
-            dragConstraints={{
-              left: -Math.max(0, count - 1) * viewportWidth,
-              right: 0,
-            }}
-            dragElastic={0.08}
-            dragMomentum={false}
-            onDragStart={() => animationRef.current?.stop()}
-            onDragEnd={(_, info) => {
-              const width = viewportRef.current?.offsetWidth || 1;
-              const projected = -x.get() - info.velocity.x * 0.2;
-              go(Math.round(projected / width));
-            }}
-          >
-            {data.map((item, index) => (
-              <div
-                key={item.title}
-                role="tabpanel"
-                id={`timeline-slide-${index}`}
-                aria-labelledby={`timeline-stop-${index}`}
-                aria-hidden={index !== active}
-                inert={index !== active}
-                className={cn("w-full text-center min-w-full px-10 pb-10 lg:px-20 lg:pb-20 shrink-0 select-none",active? "": "display-none")}
-              >
-                {item.content}
-              </div>
-            ))}
-          </motion.div>
+          <div className="px-1 py-6">
+            <motion.div
+              className="flex w-full cursor-grab touch-pan-y active:cursor-grabbing"
+              style={{ x }}
+              drag="x"
+              dragConstraints={{
+                left: -Math.max(0, count - 1) * viewportWidth,
+                right: 0,
+              }}
+              dragElastic={0.08}
+              dragMomentum={false}
+              onDragStart={() => {
+                draggingRef.current = true;
+                animationRef.current?.stop();
+              }}
+              onDragEnd={(_, info) => {
+                draggingRef.current = false;
+                const width = viewportRef.current?.offsetWidth || 1;
+                const projected = -x.get() - info.velocity.x * 0.2;
+                go(Math.round(projected / width));
+              }}
+            >
+              {data.map((item, index) => (
+                <div
+                  key={item.title}
+                  role="tabpanel"
+                  id={`timeline-slide-${index}`}
+                  aria-labelledby={`timeline-stop-${index}`}
+                  aria-hidden={index !== active}
+                  inert={index !== active}
+                  className={cn(
+                    "w-full min-w-full shrink-0 select-none px-10 pb-6 text-center lg:px-20 lg:pb-10",
+                    index !== active && "pointer-events-none",
+                  )}
+                >
+                  {item.content}
+                </div>
+              ))}
+            </motion.div>
+          </div>
         </div>
 
-        <div className="mt-2 flex items-center justify-between">
+        <div className="relative z-10 mt-2 flex items-center justify-between overflow-visible py-3">
           <p className="text-sm tabular-nums text-neutral-500 dark:text-neutral-400" aria-live="polite">
             {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </p>
-          <div className="flex gap-2">
+          <div className="flex gap-2 overflow-visible p-1">
             <button
               type="button"
               aria-label="Previous year"
               disabled={active === 0}
               onClick={() => go(active - 1)}
-              className="flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
+              className="flex size-11 items-center justify-center rounded-full bg-white text-neutral-800 shadow-sm transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
             >
               <IconArrowLeft className="size-5" />
             </button>
@@ -218,7 +247,7 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
               aria-label="Next year"
               disabled={active === count - 1}
               onClick={() => go(active + 1)}
-              className="flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
+              className="flex size-11 items-center justify-center rounded-full bg-white text-neutral-800 shadow-sm transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
             >
               <IconArrowRight className="size-5" />
             </button>
@@ -282,12 +311,12 @@ function TimelineStop({
           />
         </motion.span>
       </span>
-      <span className="relative px-1 text-center text-xs leading-tight font-bold sm:text-sm md:text-base">
+      <span className="relative px-1 text-center text-xs leading-tight font-normal sm:text-sm md:text-base">
         <span className="text-neutral-500">{title}</span>
         <motion.span
           aria-hidden
           style={{ opacity: emphasis }}
-          className="absolute inset-0 text-neutral-900 dark:text-white"
+          className="absolute inset-0 text-neutral-700 dark:text-neutral-300"
         >
           {title}
         </motion.span>
