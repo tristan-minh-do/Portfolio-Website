@@ -3,7 +3,7 @@ import { cn } from "@/src/lib/utils";
 import { motion, MotionValue } from "motion/react";
 import React from "react";
 import { DiaTextReveal } from "@/src/components/ui/dia-text-reveal";
-import { SparklesCore } from "@/src/components/ui/sparkles";
+import { PillButton } from "../ai-visibility/ui";
 
 const transition = {
   duration: 0,
@@ -25,7 +25,7 @@ export const GoogleGeminiEffect = ({
     <div className={cn("sticky top-40", className)}>
       <p
         className={cn(
-          "pb-1 text-center text-4xl font-bold md:pb-4 md:text-5xl xl:text-7xl",
+          "pb-1 text-center text-2xl font-normal text-balance md:pb-4 md:text-4xl lg:text-5xl",
           title
             ? "bg-gradient-to-b from-neutral-100 to-neutral-300 bg-clip-text text-transparent"
             : "text-neutral-200",
@@ -50,26 +50,25 @@ export const GoogleGeminiEffect = ({
           `Scroll this component and see the bottom SVG come to life wow this
         works!`}
       </p>
-      <div className="pointer-events-none mt-2 relative mx-auto h-40 w-full max-w-[40rem]">
-        <div className="absolute inset-x-20 top-0 h-[2px] w-3/4 bg-gradient-to-r from-transparent via-indigo-500 to-transparent blur-sm" />
-        <div className="absolute inset-x-20 top-0 h-px w-3/4 bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
-        <div className="absolute inset-x-60 top-0 h-[5px] w-1/4 bg-gradient-to-r from-transparent via-sky-500 to-transparent blur-sm" />
-        <div className="absolute inset-x-60 top-0 h-px w-1/4 bg-gradient-to-r from-transparent via-sky-500 to-transparent" />
-        <SparklesCore
-          background="transparent"
-          minSize={0.4}
-          maxSize={1}
-          particleDensity={1200}
-          className="h-full w-full"
-          particleColor="#FFFFFF"
-        />
-        <div className="absolute inset-0 h-full w-full bg-black [mask-image:radial-gradient(350px_200px_at_top,transparent_20%,white)]" />
+      <div className="relative mx-auto mt-2 w-full max-w-md md:max-w-xl">
+        <div className="pointer-events-none relative h-10 w-full">
+          <div className="absolute inset-x-10 top-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-500 to-transparent blur-sm md:inset-x-0" />
+          <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500 to-transparent md:inset-x-0" />
+          <div className="absolute top-0 left-[30%] h-[5px] w-2/5 bg-gradient-to-r from-transparent via-sky-500 to-transparent blur-sm md:left-1/4 md:w-1/2" />
+          <div className="absolute top-0 left-[30%] h-px w-2/5 bg-gradient-to-r from-transparent via-sky-500 to-transparent md:left-1/4 md:w-1/2" />
+        </div>
+        <div className="relative z-30 flex justify-center -mt-5">
+          <PillButton href="#start" className="pointer-events-auto">
+            Check your visibility
+          </PillButton>
+        </div>
       </div>
-      <div className="pointer-events-none absolute top-[calc(50vh-5rem)] left-0 aspect-[1440/890] w-full -translate-y-[58%] md:top-[-5rem] md:translate-y-0 lg:top-[-10rem]">
+      <div className="pointer-events-none absolute top-[calc(50vh-5rem)] left-0 aspect-[1440/890] w-full -translate-y-[58%] md:top-[5rem] md:translate-y-0 lg:top-[-5rem] xl:top-[-10rem]">
         <div className="absolute inset-0 z-30 flex items-center justify-center">
-          <button className="pointer-events-auto z-30 mx-auto mt-8 w-fit rounded-full bg-white px-2 py-1 text-xs font-bold text-black md:mt-24 md:px-4 md:py-2 md:text-base">
-            ui.aceternity.com
-          </button>
+          <div
+            aria-hidden
+            className="mt-8 size-40 shrink-0 rounded-full border border-sky-700/30 bg-neutral-800/80 shadow-[0_0_32px_rgba(3,105,161,0.4)] md:mt-24 md:size-52 lg:size-56"
+          />
         </div>
         <svg
           viewBox="0 0 1440 890"

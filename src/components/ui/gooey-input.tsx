@@ -8,6 +8,7 @@ import {
   useMemo,
   useCallback,
   type ChangeEvent,
+  type ReactNode,
 } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/src/lib/utils";
@@ -20,14 +21,21 @@ function GooeyFilter({
   blur: number;
 }) {
   return (
-    <svg className="absolute hidden h-0 w-0" aria-hidden>
+    <svg className="pointer-events-none absolute h-0 w-0" aria-hidden>
       <defs>
-        <filter id={filterId} x="-50%" y="-50%" width="200%" height="200%">
+        <filter
+          id={filterId}
+          x="-50%"
+          y="-50%"
+          width="200%"
+          height="200%"
+          colorInterpolationFilters="sRGB"
+        >
           <feGaussianBlur in="SourceGraphic" stdDeviation={blur} result="blur" />
           <feColorMatrix
             in="blur"
             type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -10"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
             result="goo"
           />
           <feComposite in="SourceGraphic" in2="goo" operator="atop" />
@@ -37,10 +45,19 @@ function GooeyFilter({
   );
 }
 
-function SearchIcon({ layoutId }: { layoutId: string }) {
+type GooeyGlyphKind = "email" | "search" | "message" | "password" | "name";
+
+function GooeyGlyph({
+  layoutId,
+  children,
+}: {
+  layoutId: string;
+  children: ReactNode;
+}) {
   return (
     <motion.svg
       layoutId={layoutId}
+      transition={layoutTransition}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
@@ -50,20 +67,118 @@ function SearchIcon({ layoutId }: { layoutId: string }) {
       strokeWidth={2}
       className="size-4 shrink-0"
     >
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.3-4.3" />
+      {children}
     </motion.svg>
   );
 }
 
-const transition = {
-  duration: 0.4,
+function SearchIcon({ layoutId }: { layoutId: string }) {
+  return (
+    <GooeyGlyph layoutId={layoutId}>
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </GooeyGlyph>
+  );
+}
+
+function EmailIcon({ layoutId }: { layoutId: string }) {
+  return (
+    <GooeyGlyph layoutId={layoutId}>
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </GooeyGlyph>
+  );
+}
+
+function MessageIcon({ layoutId }: { layoutId: string }) {
+  return (
+    <GooeyGlyph layoutId={layoutId}>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </GooeyGlyph>
+  );
+}
+
+function PasswordIcon({ layoutId }: { layoutId: string }) {
+  return (
+    <GooeyGlyph layoutId={layoutId}>
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </GooeyGlyph>
+  );
+}
+
+function NameIcon({ layoutId }: { layoutId: string }) {
+  return (
+    <GooeyGlyph layoutId={layoutId}>
+      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </GooeyGlyph>
+  );
+}
+
+function EyeIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2}
+      className="size-4 shrink-0"
+    >
+      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+function EyeOffIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2}
+      className="size-4 shrink-0"
+    >
+      <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+      <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+      <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+      <path d="m2 2 20 20" />
+    </svg>
+  );
+}
+
+function GooeyFieldIcon({ kind, layoutId }: { kind: GooeyGlyphKind; layoutId: string }) {
+  if (kind === "email") return <EmailIcon layoutId={layoutId} />;
+  if (kind === "message") return <MessageIcon layoutId={layoutId} />;
+  if (kind === "password") return <PasswordIcon layoutId={layoutId} />;
+  if (kind === "name") return <NameIcon layoutId={layoutId} />;
+  return <SearchIcon layoutId={layoutId} />;
+}
+
+/** Soft liquid spring — low bounce so the goo morph doesn't hitch. */
+const springTransition = {
   type: "spring" as const,
-  bounce: 0.25,
+  stiffness: 320,
+  damping: 30,
+  mass: 0.85,
+};
+
+const layoutTransition = {
+  type: "spring" as const,
+  stiffness: 380,
+  damping: 32,
+  mass: 0.7,
 };
 
 const iconBubbleVariants = {
-  collapsed: { scale: 0, opacity: 0 },
+  collapsed: { scale: 0.65, opacity: 0 },
   expanded: { scale: 1, opacity: 1 },
 };
 
@@ -87,10 +202,15 @@ export interface GooeyInputProps {
   expandedWidth?: number;
   /** Horizontal offset when expanded (px), aligns detached bubble */
   expandedOffset?: number;
+  /** Fill the parent instead of using fixed pixel widths */
+  fluid?: boolean;
   /** Gaussian blur amount for the gooey SVG filter */
   gooeyBlur?: number;
   value?: string;
   defaultValue?: string;
+  id?:string;
+  type?:string;
+  icon?: GooeyGlyphKind;
   onValueChange?: (value: string) => void;
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
@@ -99,11 +219,15 @@ export interface GooeyInputProps {
 export function GooeyInput({
   placeholder = "Type to search...",
   className,
+  type="email",
+  icon,
+  id,
   classNames,
   collapsedWidth = 115,
   expandedWidth = 200,
   expandedOffset = 50,
-  gooeyBlur = 5,
+  fluid = false,
+  gooeyBlur = 4,
   value: valueProp,
   defaultValue = "",
   onValueChange,
@@ -114,12 +238,28 @@ export function GooeyInput({
   const safeId = reactId.replace(/:/g, "");
   const filterId = `gooey-filter-${safeId}`;
   const iconLayoutId = `gooey-input-icon-${safeId}`;
-  const inputLayoutId = `gooey-input-field-${safeId}`;
+  const iconKind: GooeyGlyphKind =
+    icon ??
+    (type === "email"
+      ? "email"
+      : type === "search"
+        ? "search"
+        : type === "message"
+          ? "message"
+          : type === "password"
+            ? "password"
+            : type === "text"
+              ? "name"
+              : "search");
 
   const inputRef = useRef<HTMLInputElement>(null);
   const prevExpandedRef = useRef(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [gooActive, setGooActive] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+  const isPassword = type === "password";
+  const inputType = isPassword && showPassword ? "text" : type;
 
   const isControlled = valueProp !== undefined;
   const searchText = isControlled ? valueProp : uncontrolledValue;
@@ -145,18 +285,35 @@ export function GooeyInput({
   useEffect(() => {
     if (isExpanded) {
       inputRef.current?.focus();
-    } else if (prevExpandedRef.current) {
+      prevExpandedRef.current = true;
+      // Wait until the spring has settled before dropping the filter.
+      const clearGoo = window.setTimeout(() => setGooActive(false), 520);
+      return () => window.clearTimeout(clearGoo);
+    }
+
+    setGooActive(true);
+    setShowPassword(false);
+    if (prevExpandedRef.current) {
       setSearchText("");
     }
-    prevExpandedRef.current = isExpanded;
+    prevExpandedRef.current = false;
   }, [isExpanded, setSearchText]);
 
   const buttonVariants = useMemo(
-    () => ({
-      collapsed: { width: collapsedWidth, marginLeft: 0 },
-      expanded: { width: expandedWidth, marginLeft: expandedOffset },
-    }),
-    [collapsedWidth, expandedWidth, expandedOffset],
+    () =>
+      fluid
+        ? {
+            collapsed: { width: "100%", marginLeft: 0 },
+            expanded: {
+              width: `calc(100% - ${expandedOffset}px)`,
+              marginLeft: expandedOffset,
+            },
+          }
+        : {
+            collapsed: { width: collapsedWidth, marginLeft: 0 },
+            expanded: { width: expandedWidth, marginLeft: expandedOffset },
+          },
+    [collapsedWidth, expandedOffset, expandedWidth, fluid],
   );
 
   const handleExpand = useCallback(() => {
@@ -174,13 +331,14 @@ export function GooeyInput({
     if (!searchText) setExpanded(false);
   }, [searchText, setExpanded]);
 
-  const surfaceClass =
-    "bg-foreground text-background shadow-sm ring-1 ring-border/60";
+  // No ring/shadow under the goo filter — they blur into a muddy halo and cost frames.
+  const surfaceClass = "bg-neutral-800 text-white";
 
   return (
     <div
       className={cn(
         "relative flex items-center justify-center",
+        fluid && "w-full min-w-0",
         className,
         classNames?.root,
       )}
@@ -189,50 +347,70 @@ export function GooeyInput({
 
       <div
         className={cn(
-          "relative flex h-10 items-center justify-center",
+          "relative flex h-10 items-center justify-center will-change-transform",
+          fluid && "w-full",
           classNames?.filterWrap,
         )}
-        style={{ filter: `url(#${filterId})` }}
+        style={gooActive ? { filter: `url(#${filterId})` } : undefined}
       >
         <motion.div
-          className={cn("flex h-10 items-center justify-center", classNames?.buttonRow)}
+          className={cn(
+            "flex h-10 items-center justify-center",
+            fluid && "w-full",
+            classNames?.buttonRow,
+          )}
           variants={buttonVariants}
           initial="collapsed"
           animate={isExpanded ? "expanded" : "collapsed"}
-          transition={transition}
+          transition={springTransition}
         >
           <button
             type="button"
             disabled={disabled}
             onClick={handleExpand}
             className={cn(
-              "flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-medium outline-none transition-[color,box-shadow] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+              "flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
               surfaceClass,
+              !gooActive && "shadow-sm ring-1 ring-border/60",
               classNames?.trigger,
             )}
           >
-            {!isExpanded ? (
-              <SearchIcon layoutId={iconLayoutId} />
-            ) : null}
-            <motion.input
-              layoutId={inputLayoutId}
+            {!isExpanded ? <GooeyFieldIcon kind={iconKind} layoutId={iconLayoutId} /> : null}
+            <input
               ref={inputRef}
-              type="search"
+              type={inputType}
               enterKeyHint="search"
               autoComplete="off"
+              id={id}
               value={searchText}
               onChange={handleChange}
               onBlur={handleBlur}
               disabled={disabled || !isExpanded}
               placeholder={placeholder}
               className={cn(
-                "h-full min-w-0 flex-1 bg-transparent text-sm text-background outline-none",
+                "h-full min-w-0 flex-1 bg-transparent text-sm text-white outline-none scheme-dark",
+                "[&::-ms-reveal]:hidden [&::-ms-clear]:hidden",
                 isExpanded
-                  ? "placeholder:text-background/50 dark:placeholder:text-background/45"
-                  : "pointer-events-none placeholder:text-background/80 dark:placeholder:text-background/70",
+                  ? "placeholder:text-white/50"
+                  : "pointer-events-none placeholder:text-white/80",
                 classNames?.input,
               )}
             />
+            {isPassword && isExpanded ? (
+              <span
+                role="button"
+                tabIndex={-1}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowPassword((visible) => !visible);
+                }}
+                className="relative z-10 shrink-0 cursor-pointer text-white"
+              >
+                {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+              </span>
+            ) : null}
           </button>
         </motion.div>
 
@@ -244,16 +422,17 @@ export function GooeyInput({
           variants={iconBubbleVariants}
           initial="collapsed"
           animate={isExpanded ? "expanded" : "collapsed"}
-          transition={transition}
+          transition={springTransition}
         >
           <div
             className={cn(
               "flex size-10 items-center justify-center rounded-full",
               surfaceClass,
+              !gooActive && "shadow-sm ring-1 ring-border/60",
               classNames?.bubbleSurface,
             )}
           >
-            <SearchIcon layoutId={iconLayoutId} />
+            <GooeyFieldIcon kind={iconKind} layoutId={iconLayoutId} />
           </div>
         </motion.div>
       </div>

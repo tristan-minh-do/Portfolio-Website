@@ -1,73 +1,280 @@
 "use client"
 
-import { TrendingUp } from "lucide-react"
+import * as React from "react"
+import { CheckIcon, ChevronDownIcon } from "lucide-react"
+import { animate } from "motion/react"
+import { Popover } from "radix-ui"
 import { Label, Pie, PieChart, Sector } from "recharts"
-import type { PieSectorShapeProps } from "recharts/types/polar/Pie"
+import { cn } from "cn"
+import type {
+  PieSectorDataItem,
+  PieSectorShapeProps,
+} from "recharts/types/polar/Pie"
 
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/src/components/ui/card"
 import {
   ChartContainer,
+  ChartStyle,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
 } from "@/src/components/ui/chart"
+export const description = "An interactive pie chart"
 
-export const description = "A donut chart with an active sector"
-
-const chartData = [
-  { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
-  { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
-  { browser: "firefox", visitors: 187, fill: "var(--color-firefox)" },
-  { browser: "edge", visitors: 173, fill: "var(--color-edge)" },
-  { browser: "other", visitors: 90, fill: "var(--color-other)" },
+const desktopData = [
+  { month: "january", desktop: 186, fill: "var(--color-january)" },
+  { month: "february", desktop: 305, fill: "var(--color-february)" },
+  { month: "march", desktop: 237, fill: "var(--color-march)" },
+  { month: "april", desktop: 173, fill: "var(--color-april)" },
+  { month: "may", desktop: 209, fill: "var(--color-may)" },
 ]
+
+const monthColors = {
+  january: "#d6e9f8",
+  february: "#b7d4f2",
+  march: "#8fbbea",
+  april: "#6aa3e0",
+  may: "#4d8fd4",
+} as const
 
 const chartConfig = {
   visitors: {
     label: "Visitors",
   },
-  chrome: {
-    label: "Chrome",
-    color: "var(--chart-1)",
+  desktop: {
+    label: "Desktop",
   },
-  safari: {
-    label: "Safari",
-    color: "var(--chart-2)",
+  mobile: {
+    label: "Mobile",
   },
-  firefox: {
-    label: "Firefox",
-    color: "var(--chart-3)",
+  january: {
+    label: "January",
+    color: monthColors.january,
   },
-  edge: {
-    label: "Edge",
-    color: "var(--chart-4)",
+  february: {
+    label: "February",
+    color: monthColors.february,
   },
-  other: {
-    label: "Other",
-    color: "var(--chart-5)",
+  march: {
+    label: "March",
+    color: monthColors.march,
+  },
+  april: {
+    label: "April",
+    color: monthColors.april,
+  },
+  may: {
+    label: "May",
+    color: monthColors.may,
   },
 } satisfies ChartConfig
 
-const ACTIVE_INDEX = 0
+const FOCUS_EASE = [0.22, 1, 0.36, 1] as const
+const FOCUS_DURATION = 0.65
+const FOCUS_POP = 10
 
-export function ChartPieDonutActive() {
+type FocusFrame = {
+  extras: number[]
+  count: number
+}
+const FOCUS_RING_GAP = 2
+const FOCUS_RING_THICKNESS = 13
+
+function FocusedSector({
+  extra,
+  outerRadius = 0,
+  ...props
+}: PieSectorShapeProps & { extra: number }) {
+  const grown = outerRadius + extra
+  const scale = extra / FOCUS_POP
+  const ringInner = grown + FOCUS_RING_GAP * scale
+  const ringOuter = ringInner + FOCUS_RING_THICKNESS * scale
+
   return (
-    <Card className="flex flex-col">
-      <CardHeader className="items-center pb-0">
-        <CardTitle>Pie Chart - Donut Active</CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
+    <g>
+      <Sector {...props} outerRadius={grown} />
+      {scale > 0.02 ? (
+        <Sector {...props} innerRadius={ringInner} outerRadius={ringOuter} />
+      ) : null}
+    </g>
+  )
+}
+
+function monthOption(key: string) {
+  const config = chartConfig[key as keyof typeof chartConfig]
+  if (!config || !("color" in config)) return null
+  return config
+}
+
+function MonthMenu({
+  months,
+  value,
+  onValueChange,
+}: {
+  months: string[]
+  value: string
+  onValueChange: (month: string) => void
+}) {
+  const selected = monthOption(value)
+
+  return (
+    <Popover.Root modal={false}>
+      <Popover.Trigger
+        className="ml-auto flex h-8 w-[9.5rem] items-center justify-between gap-1.5 rounded-full border border-(--line) bg-(--card) pr-2.5 pl-3 font-sans text-[13px] font-medium tracking-[-0.01em] text-(--ink) shadow-none outline-none"
+        aria-label="Select a value"
+      >
+        <span className="flex min-w-0 items-center gap-1.5">
+          {selected ? (
+            <span
+              className="size-2.5 shrink-0 rounded-full"
+              style={{ backgroundColor: selected.color }}
+            />
+          ) : null}
+          <span className="truncate">{selected?.label ?? "Select month"}</span>
+        </span>
+        <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          align="end"
+          sideOffset={6}
+          onOpenAutoFocus={(event) => event.preventDefault()}
+          className="z-[80] w-[9.5rem] rounded-2xl bg-white p-1 font-sans text-[13px] font-medium tracking-[-0.01em] text-[#111111] shadow-lg ring-1 ring-black/10 outline-none dark:bg-[#1a1a1a] dark:text-[#ededed] dark:ring-white/10"
+        >
+          {months.map((key) => {
+            const option = monthOption(key)
+            if (!option) return null
+
+            const active = key === value
+
+            return (
+              <Popover.Close asChild key={key}>
+                <button
+                  type="button"
+                  className={cn(
+                    "flex w-full items-center gap-2 rounded-full px-2.5 py-1.5 text-left outline-none hover:bg-[#f4f4f4] focus-visible:bg-[#f4f4f4] dark:hover:bg-white/10 dark:focus-visible:bg-white/10",
+                    active && "bg-[#f4f4f4] dark:bg-white/10"
+                  )}
+                  onClick={() => onValueChange(key)}
+                >
+                  <span
+                    className="size-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: option.color }}
+                  />
+                  <span className="flex-1">{option.label}</span>
+                  {active ? (
+                    <CheckIcon className="size-3.5 shrink-0" />
+                  ) : (
+                    <span className="size-3.5 shrink-0" />
+                  )}
+                </button>
+              </Popover.Close>
+            )
+          })}
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}
+
+export function ChartPieInteractive() {
+  const id = "pie-interactive"
+  const [activeMonth, setActiveMonth] = React.useState(desktopData[0].month)
+
+  const activeIndex = React.useMemo(
+    () => desktopData.findIndex((item) => item.month === activeMonth),
+    [activeMonth]
+  )
+  const months = React.useMemo(() => desktopData.map((item) => item.month), [])
+  const focusRef = React.useRef<FocusFrame>({
+    extras: desktopData.map((_, index) => (index === activeIndex ? FOCUS_POP : 0)),
+    count: desktopData[activeIndex]?.desktop ?? 0,
+  })
+  const [focus, setFocus] = React.useState<FocusFrame>(focusRef.current)
+  const focusReady = React.useRef(false)
+
+  React.useEffect(() => {
+    const toExtras = desktopData.map((_, index) =>
+      index === activeIndex ? FOCUS_POP : 0
+    )
+    const toCount = desktopData[activeIndex]?.desktop ?? 0
+
+    if (!focusReady.current) {
+      focusReady.current = true
+      return
+    }
+
+    const fromExtras = focusRef.current.extras
+    const fromCount = focusRef.current.count
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+
+    if (reduceMotion) {
+      const next = { extras: toExtras, count: toCount }
+      focusRef.current = next
+      setFocus(next)
+      return
+    }
+
+    const controls = animate(0, 1, {
+      duration: FOCUS_DURATION,
+      ease: FOCUS_EASE,
+      onUpdate: (progress) => {
+        const next = {
+          extras: fromExtras.map(
+            (start, index) => start + (toExtras[index] - start) * progress
+          ),
+          count: fromCount + (toCount - fromCount) * progress,
+        }
+        focusRef.current = next
+        setFocus(next)
+      },
+    })
+
+    return () => controls.stop()
+  }, [activeIndex])
+
+  const renderPieShape = React.useCallback(
+    (props: PieSectorShapeProps) => (
+      <FocusedSector {...props} extra={focus.extras[props.index] ?? 0} />
+    ),
+    [focus]
+  )
+
+  return (
+    <Card
+      data-chart={id}
+      style={{ background: "transparent" }}
+      className="flex flex-col bg-transparent shadow-none ring-0"
+    >
+      <ChartStyle id={id} config={chartConfig} />
+      <CardHeader className="flex-row items-start space-y-0 pb-0">
+        <div className="flex py-0 my-0 justify-between">
+          <div>
+            <CardTitle className="font-bold">Radar Chart - Dots</CardTitle>
+            <CardDescription>
+              Showing total visitors for
+            </CardDescription>
+          </div>
+          <MonthMenu
+            months={months}
+            value={activeMonth}
+            onValueChange={setActiveMonth}
+          />
+        </div>
       </CardHeader>
-      <CardContent className="flex-1 pb-0">
+      <CardContent className="flex flex-1 justify-center -mt-5">
         <ChartContainer
+          id={id}
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square w-full max-w-[300px] [&_.recharts-pie-sector]:cursor-pointer"
         >
           <PieChart>
             <ChartTooltip
@@ -75,34 +282,50 @@ export function ChartPieDonutActive() {
               content={<ChartTooltipContent hideLabel />}
             />
             <Pie
-              data={chartData}
-              dataKey="visitors"
-              nameKey="browser"
+              data={desktopData}
+              dataKey="desktop"
+              nameKey="month"
               innerRadius={60}
               strokeWidth={5}
-              shape={({
-                index,
-                outerRadius = 0,
-                ...props
-              }: PieSectorShapeProps) =>
-                index === ACTIVE_INDEX ? (
-                  <Sector {...props} outerRadius={outerRadius + 10} />
-                ) : (
-                  <Sector {...props} outerRadius={outerRadius} />
-                )
-              }
-            />
+              shape={renderPieShape}
+              onClick={(_, index) => {
+                const month = desktopData[index]?.month
+                if (month) setActiveMonth(month)
+              }}
+            >
+              <Label
+                content={({ viewBox }) => {
+                  if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                    return (
+                      <text
+                        x={viewBox.cx}
+                        y={viewBox.cy}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                      >
+                        <tspan
+                          x={viewBox.cx}
+                          y={viewBox.cy}
+                          className="fill-foreground text-3xl font-bold"
+                        >
+                          {Math.round(focus.count).toLocaleString()}
+                        </tspan>
+                        <tspan
+                          x={viewBox.cx}
+                          y={(viewBox.cy || 0) + 24}
+                          className="fill-muted-foreground"
+                        >
+                          Visitors
+                        </tspan>
+                      </text>
+                    )
+                  }
+                }}
+              />
+            </Pie>
           </PieChart>
         </ChartContainer>
       </CardContent>
-      <CardFooter className="flex-col gap-2 text-sm">
-        <div className="flex items-center gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
-        </div>
-        <div className="leading-none text-muted-foreground">
-          Showing total visitors for the last 6 months
-        </div>
-      </CardFooter>
     </Card>
   )
 }

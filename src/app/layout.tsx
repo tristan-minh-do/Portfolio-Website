@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Inter, DM_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 
-import { THEME } from "@/src/components/agency-template/theme";
+import { THEME } from "@/src/components/agency/theme";
 import { cn } from "@/src/lib/utils";
 
 import "./globals.css";

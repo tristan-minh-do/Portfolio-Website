@@ -1,34 +1,29 @@
-import { Fonts } from "@/src/components/inference-landing-page/ui";
-import { Hero } from "@/src/components/inference-landing-page/hero";
-import { Features } from "@/src/components/inference-landing-page/features";
-import { Workflows } from "@/src/components/inference-landing-page/workflows";
-import { Network } from "@/src/components/inference-landing-page/network";
-import { Developers } from "@/src/components/inference-landing-page/developers";
-import { Catalog } from "@/src/components/inference-landing-page/catalog";
-import { Pricing } from "@/src/components/inference-landing-page/pricing";
-import { Cta } from "@/src/components/inference-landing-page/cta";
-import { Footer } from "@/src/components/inference-landing-page/footer";
-import { BentoOne } from "@/src/components/agency-template/bento-one";
-import { LogoCloud } from "@/src/components/agency-template/logo-cloud";
-import { NavBar, NavBarAlt } from "@/src/components/ai_saas-starter-landing-page/navbar";
+"use client";
 
-export default function InferenceLandingPage() {
+import { cn } from "@/src/lib/utils";
+import { THEME, TOKENS } from "@/src/components/ai-visibility/ui";
+import { NavBar, NavBarAlt } from "@/src/components/saas/navbar";
+import { Footer } from "@/src/components/agency/footer";
+import { ProjectDocuments } from "@/src/components/saas/project";
+import CTAWithMasonryImages from "@/src/components/blocks/cta-with-features";
+import MacbookScrollDemo from "@/src/components/blocks/macbook-scroll-demo";
+import FeatureSectionWithHorizontalSkeletons from "@/src/components/blocks/feature-section-with-horizontal-skeletons";
+import HeroParallaxDemo from "@/src/components/blocks/hero-parallax-demo";
+import { Devices } from "@/src/components/meeting-notes/devices";
+
+
+export default function WebDevPage() {
   return (
-    <div className="w-full bg-[#0a0a0a]">
-      <Fonts />
-      <main>
-        <NavBar />
-        <Hero />
-        <Features />
-        <Workflows />
-        <Network />
-        <Developers />
-        <Catalog />
-        <LogoCloud />
-        <BentoOne />
-        <Pricing />
-        <Cta />
-      </main>
+    <div
+      style={TOKENS}
+      className={cn(THEME, "min-h-dvh w-full bg-background text-(--ink) antialiased scheme-light selection:bg-(--ink)/10 dark:scheme-dark")}
+    >
+        <NavBarAlt />
+        <HeroParallaxDemo /> 
+        <MacbookScrollDemo classes="z-1"/>
+        <ProjectDocuments />
+        <FeatureSectionWithHorizontalSkeletons />
+
       <Footer />
     </div>
   );

@@ -13,11 +13,11 @@ import {
 } from "@tabler/icons-react";
 import { cn } from "@/src/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
-import type { ImageProps } from "next/image";
+import Image, { ImageProps } from "next/image";
 import { useOutsideClick } from "@/src/components/ui/use-outside-click";
 
 interface CarouselProps {
-  items: React.ReactNode[];
+  items: React.ReactElement[];
   initialScroll?: number;
 }
 
@@ -91,23 +91,18 @@ export const Carousel = ({ items, initialScroll = 0 }: CarouselProps) => {
       value={{ onCardClose: handleCardClose, currentIndex }}
     >
       <div className="relative w-full">
-        <div
-          className="flex w-full overflow-x-scroll overscroll-x-auto scroll-smooth py-10 [scrollbar-width:none] md:py-20"
-          ref={carouselRef}
-          onScroll={checkScrollability}
-        >
+        <div className="relative mb-5">
           <div
-            className={cn(
-              "absolute right-0 z-[1000] h-auto w-[5%] overflow-hidden bg-gradient-to-l",
-            )}
-          ></div>
-
-          <div
-            className={cn(
-              "flex flex-row justify-start gap-4 pl-4",
-              "mx-auto max-w-7xl", // remove max-w-4xl if you want the carousel to span the full width of its container
-            )}
+            className="flex w-full overflow-x-scroll overscroll-x-auto scroll-smooth rounded-2xl [scrollbar-width:none]"
+            ref={carouselRef}
+            onScroll={checkScrollability}
           >
+            <div
+              className={cn(
+                "flex flex-row justify-start gap-4",
+                "mx-auto max-w-7xl", // remove max-w-4xl if you want the carousel to span the full width of its container
+              )}
+            >
             {items.map((item, index) => (
               <motion.div
                 initial={{
@@ -129,18 +124,19 @@ export const Carousel = ({ items, initialScroll = 0 }: CarouselProps) => {
                 {item}
               </motion.div>
             ))}
+            </div>
           </div>
         </div>
         <div className="mr-10 flex justify-end gap-2">
           <button
-            className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 disabled:opacity-50"
+            className="relative z-40 cursor-pointer flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-background shadow-md disabled:opacity-50"
             onClick={scrollLeft}
             disabled={!canScrollLeft}
           >
             <IconArrowNarrowLeft className="h-6 w-6 text-gray-500" />
           </button>
           <button
-            className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 disabled:opacity-50"
+            className="relative z-40 flex cursor-pointer h-10 w-10 items-center justify-center rounded-full bg-white shadow-md dark:bg-background disabled:opacity-50"
             onClick={scrollRight}
             disabled={!canScrollRight}
           >
@@ -182,7 +178,7 @@ export const Card = ({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  useOutsideClick(containerRef as React.RefObject<HTMLDivElement>, () => handleClose());
+  useOutsideClick(containerRef, () => handleClose());
 
   const handleOpen = () => {
     setOpen(true);
@@ -210,23 +206,23 @@ export const Card = ({
               exit={{ opacity: 0 }}
               ref={containerRef}
               layoutId={layout ? `card-${card.title}` : undefined}
-              className="relative z-[60] mx-auto my-10 h-fit max-w-5xl rounded-3xl bg-white p-4 font-sans md:p-10 dark:bg-neutral-900"
+              className="relative z-[60] mx-auto my-10 h-fit max-w-5xl rounded-3xl bg-white p-4 font-sans md:px-10 dark:bg-neutral-900"
             >
               <button
-                className="sticky top-4 right-0 ml-auto flex h-8 w-8 items-center justify-center rounded-full bg-black dark:bg-white"
+                className="sticky top-5 right-0 mt-5 ml-auto flex h-8 w-8 items-center justify-center rounded-full bg-black dark:bg-white"
                 onClick={handleClose}
               >
                 <IconX className="h-6 w-6 text-neutral-100 dark:text-neutral-900" />
               </button>
               <motion.p
                 layoutId={layout ? `category-${card.title}` : undefined}
-                className="text-base font-medium text-black dark:text-white"
+                className="text-xs relative font-medium text-black dark:text-white"
               >
                 {card.category}
               </motion.p>
               <motion.p
                 layoutId={layout ? `title-${card.title}` : undefined}
-                className="mt-4 text-2xl font-semibold text-neutral-700 md:text-5xl dark:text-white"
+                className=" text-2xl font-semibold text-neutral-700 md:text-4xl dark:text-white"
               >
                 {card.title}
               </motion.p>
@@ -238,9 +234,9 @@ export const Card = ({
       <motion.button
         layoutId={layout ? `card-${card.title}` : undefined}
         onClick={handleOpen}
-        className="relative z-10 flex h-80 w-56 flex-col items-start justify-start overflow-hidden rounded-3xl bg-gray-100 md:h-[40rem] md:w-96 dark:bg-neutral-900"
+        className="relative z-10 flex h-80 w-56 flex-col items-start justify-start overflow-hidden rounded-2xl bg-gray-100 md:h-[40rem] md:w-96 dark:bg-neutral-900 "
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-full bg-gradient-to-b from-black/50 via-transparent to-transparent" />
+        <div className="absolute inset-0 z-30 cursor-pointer rounded-2xl bg-gradient-to-b from-black/50 via-transparent to-transparent shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)]" />
         <div className="relative z-40 p-8">
           <motion.p
             layoutId={layout ? `category-${card.category}` : undefined}
@@ -274,12 +270,19 @@ export const BlurImage = ({
   alt,
   fill: _fill,
   blurDataURL: _blurDataURL,
-  placeholder: _placeholder,
   ...rest
 }: ImageProps) => {
   const [isLoading, setLoading] = useState(true);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth > 0) setLoading(false);
+  }, [src]);
+
   return (
     <img
+      ref={imgRef}
       className={cn(
         "h-full w-full transition duration-300",
         isLoading ? "blur-sm" : "blur-0",
