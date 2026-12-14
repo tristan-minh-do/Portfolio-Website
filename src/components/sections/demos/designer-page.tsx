@@ -12,7 +12,6 @@ import { FrequentlyAskedQuestionsAccordion } from "./frequently-asked-questions-
 
 export function DesignerPage() {
   useEffect(() => {
-    console.log("CLIENT HYDRATION COMPLETE");
     document.documentElement.dataset.designerMounted = "true";
   }, []);
 

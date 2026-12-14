@@ -22,10 +22,12 @@ export function DevAIPage() {
       )}
     >
       <NavBar />
-      <HeroWithGeneratedPrompt />
-      <Answers />
-      <ProductPanel />
-      <Testimonials />
+      <main id="top" className="overflow-x-clip overflow-y-visible">
+        <HeroWithGeneratedPrompt />
+        <Answers />
+        <ProductPanel />
+        <Testimonials />
+      </main>
       <Footer />
       <RouteReady />
     </div>

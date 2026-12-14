@@ -22,7 +22,6 @@ export function LoginFormWithGradient() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("submitted");
   };
   return (
     <Container className="py-30 md:py-40">
