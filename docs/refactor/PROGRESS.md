@@ -11,7 +11,7 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 | Branch | `portfolio-refactor` |
 | Starting commit | `5a8aba2` — *preserve working portfolio before architectural refactor of project* |
 | Parent / safety tip | Same SHA as `master` at start |
-| Current tip | `aa1aa52` |
+| Current tip | see latest commit below |
 | Package manager | npm (`package-lock.json`) |
 | Secrets | `.env.local` present — **never commit** (covered by `.gitignore` `.env*`) |
 | Destructive git | Forbidden (`reset --hard`, `clean -fd`, force push) |
