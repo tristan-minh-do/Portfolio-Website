@@ -22,13 +22,14 @@
 - [x] Agency Cal button → `CONSTANTS.CALCOM_LINK`; drop unused `LOGIN_LINK`
 - [x] `ACCEPTANCE.md` evidence map
 - [x] Radix product modals documented as already focus-trapping
+- [x] `test:visual-spot` (pixelmatch) + first report (originals not overwritten)
 
 ## Now / next
 
+- [ ] Explain/stabilize blender + vibeData spot-check deltas
 - [ ] Additional Phase 4 moves only with clear importer maps
 - [ ] Computed-style gated token swaps for inference `#0a0a0a` (optional, HIGH risk)
 - [ ] Local Lighthouse JSON when system Chrome available
-- [ ] Full visual re-diff vs originals before sign-off
 - [ ] Flip every `ACCEPTANCE.md` row → finalize FINAL_REPORT
 
 ## Parking lot (high risk — do not start lightly)

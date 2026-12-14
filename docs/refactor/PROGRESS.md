@@ -27,6 +27,7 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 | Token consistency | Blender done; inference hex parked |
 | Functional e2e | Contact labels, theme toggle, desktop Contact nav |
 | Cal.com links | Agency button uses `CONSTANTS.CALCOM_LINK` |
+| Visual spot-check | `test:visual-spot` tooling; report shows home/nav expected delta; blender/vibeData open |
 | Acceptance map | `ACCEPTANCE.md` (not all proven) |
 | Acceptance | **Not complete** |
 
@@ -36,10 +37,10 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 
 ## Next safe action
 
-1. Full visual regression pass vs originals when approaching sign-off.
+1. Manually inspect blender/vibeData spot-check diffs; stabilize capture or document noise — never auto-regen originals to hide fails.
 2. Optional computed-style proof for one inference `#0a0a0a` surface.
 3. Keep dual compare-sliders / kit footers / globals rewrite parked.
-4. Keep updating `ACCEPTANCE.md` evidence; do not mark goal complete until every row is proven.
+4. Keep updating `ACCEPTANCE.md`; do not mark goal complete until every row is proven.
 
 ## Blockers
 

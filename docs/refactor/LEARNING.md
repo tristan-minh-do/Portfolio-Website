@@ -60,6 +60,18 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L11 — Spot visual compare without burning the originals
+
+**Problem:** Acceptance needs baseline review, but auto-updating screenshots would hide regressions.
+
+**Why it matters:** Originals must stay the frozen source of truth; tooling should write side-by-side current/diff artifacts + a JSON report.
+
+**What changed:** `npm run test:visual-spot` captures a small route set, crops to overlapping height when pages drift, runs pixelmatch, writes `baselines/spot-check/report.json`. PNGs are gitignored; originals untouched.
+
+**Interview angle:** Separate “detect drift” from “accept new truth”; never let CI overwrite golden images by default.
+
+---
+
 ## L10 — One Cal.com link constant
 
 **Problem:** Agency chat button hardcoded the same Cal link string already stored in `lib/links.ts`, while `LOGIN_LINK` was unused.
