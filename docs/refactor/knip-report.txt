@@ -3,15 +3,12 @@ Unused files (2)
 src/lib/db.ts    
 src/lib/source.ts
 Unused dependencies (1)
-tw-animate-css  package.json:47:6
+tw-animate-css  package.json:48:6
 Unused devDependencies (2)
-@tailwindcss/typography  package.json:54:6
-tailwindcss              package.json:63:6
-Unused exports (2)
-siteConfig      src/lib/seo.ts:3:14
-citedFontsHref  src/theme.ts:51:14 
-Duplicate exports (1)
-PageLoaderProvider|NavigationLoader  src/components/ui/animation/page-loader.tsx
+@tailwindcss/typography  package.json:55:6
+tailwindcss              package.json:64:6
+Unused exports (1)
+siteConfig  src/lib/seo.ts:3:14
 Configuration hints (11)
 docs/refactor/**                          Remove from knip.json → ignore (no matches)                              
 tests/**                                  Remove from knip.json → ignore (no issues)                               
@@ -24,4 +21,4 @@ fumadocs-ui                               Remove from knip.json → ignoreDepend
 source.config.ts                          Remove redundant pattern from knip.json → entry                          
 .mdx                                      Compiled extension excluded by knip.json → project (imports not followed)
 .css                                      Compiled extension excluded by knip.json → project (imports not followed)
-[MDX] generated files in 213.2369ms
+[MDX] generated files in 203.36829999999998ms

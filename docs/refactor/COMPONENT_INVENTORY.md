@@ -59,6 +59,24 @@ Living inventory. Aceternity-derived pieces are marked. Expand as refactors touc
 
 Reusable marketing blocks under `components/sections/{content,cta,demos,features,forms,hero}`. Prefer importing these over copying into kits when behavior matches.
 
+| Area | Barrel | Notable exports in use |
+|------|--------|------------------------|
+| cta | `sections/cta` | `CTA`, `WaitlistCTA`, masonry/right-gradient CTAs |
+| content | `sections/content` | `useGenerateReveal`, `VisionPage`, `BlogContentWithToc`, carousel |
+| demos | `sections/demos` | `DesignerPage`, FAQ, logos, gallery `CompareSliderDemo` |
+| features | `sections/features` | sticky/stacked/bento pieces, `FeyCards`, `FolderIllustration`, `cards`/`Card` |
+| forms | `sections/forms` | `AuthPage`, `ContactPage`, `PricingWithSwitch` |
+| hero | `sections/hero` | `HeroWithGeneratedPrompt`, `HeroSectionWithHub` |
+
+### Intentional dual CompareSlider demos
+
+| Path | Used by | Notes |
+|------|---------|-------|
+| `sections/demos/compare-slider.tsx` | Vision fullscreen carousel | Absolute/container-sized demo wrapper |
+| `ui/data-display/compare-slider.tsx` | VibeData page | Full-width section wrapper; different bend/blur defaults |
+
+Do **not** merge without proving visual parity — hashes differ by design.
+
 ---
 
 Update this table when moving or consolidating components; see `FILE_MOVES.md`.

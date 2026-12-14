@@ -14,14 +14,20 @@ No deletions yet. Static analysis hits require manual verification before remova
 | 2026-05-14 | One-off `scripts/*.mjs` (36 files) | Not in package.json; archived | Migration leftovers | archived under `docs/refactor/archived-scripts/` | pending |
 | 2026-05-14 | npm `@tsparticles/*`, `dotted-map`, `next-view-transitions`, `react-wrap-balancer`, `mini-svg-data-uri`, `@base-ui/react` | Knip + no src imports | Unused runtime deps | typecheck+lint+build | pending |
 
+| 2026-05-14 | `FeatureSectionBentoSkeletons()` wrapper | No importers; skeletons/`Card` still used via misc cards | Dead section wrapper | typecheck+lint+smoke | pending |
+| 2026-05-14 | `GenerateReveal` component | Only `useGenerateReveal` imported | Dead wrapper | typecheck+lint | pending |
+| 2026-05-14 | `MeshGradient` re-export from `sections/forms` | Consumers import `ui/effects` | Misplaced barrel export | typecheck | pending |
+| 2026-05-14 | `export` on `siteConfig` | Only used inside `seo.ts` | Narrow export surface | typecheck | pending |
+
 ## Candidates (not deleted — keep)
 
 | Path | Status | Notes |
 |------|--------|-------|
-| Neon packages / `neon.ts` / `lib/db.ts` | Keep | Upcoming backend; intentional |
-| `fumadocs-ui`, blog MDX, `lib/source.ts`, `mdx-components.tsx` | Keep | Content pipeline / conventions |
-| Feature kit `index.ts` barrels | Keep | Public kit surfaces; Knip under-counts deep imports |
-| `prettier-plugin-tailwindcss` | Keep | Used in `.prettierrc` |
+| Neon packages / `neon.ts` / `lib/db.ts` / `lib/source.ts` | Keep | Upcoming backend / fumadocs loader |
+| `fumadocs-ui`, blog MDX, `mdx-components.tsx` | Keep | Content pipeline / conventions |
+| Feature kit `index.ts` barrels | Keep | Public kit surfaces |
+| `prettier-plugin-tailwindcss`, Tailwind CSS packages | Keep | CSS/`@import` / Prettier (Knip false positives) |
+| Dual `compare-slider` demos | Keep | Intentionally different wrappers/defaults |
 | Uncertain unused deps | Hold | Re-verify before next uninstall wave |
 
 ## Rules

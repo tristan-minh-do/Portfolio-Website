@@ -47,6 +47,12 @@ export default function RootLayout({
         data-scroll-behaviour="smooth"
       >
         <body className="bg-background text-foreground relative font-sans antialiased">
+          <a
+            href="#top"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:ring-2 focus:ring-ring"
+          >
+            Skip to content
+          </a>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true}>
             <PageLoaderProvider>{children}</PageLoaderProvider>
           </ThemeProvider>
