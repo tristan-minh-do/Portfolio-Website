@@ -9,8 +9,8 @@ Goal remains **incomplete** until every row is `proven` with current evidence. D
 | Animations preserved | **partial** | No intentional animation removals; nav entrance re-homed client-side (see L9) |
 | Responsive behavior preserved | **partial** | Multi-viewport baselines; mobile nav e2e at 390×844 |
 | Content preserved | **proven** | No content rewrite batches |
-| Baseline comparisons reviewed | **partial** | Spot-check report reviewed; home delta explained by nav SSR fix; project-page deltas still open |
-| No unexplained visual regressions | **partial** | Spot-check 0/8 at strict 0.2% — home explained; blender/vibeData still unexplained at 4–16% |
+| Baseline comparisons reviewed | **partial** | Spot-check + band analysis in `VISUAL_DIFF_NOTES.md`; originals frozen |
+| No unexplained visual regressions | **partial** | Home/blender mid-body largely preserved; hero/footer/vibeData mid-demo bands still open |
 | Important routes load | **proven** | `test:e2e` smoke |
 | Important interactions work | **partial** | Nav Escape, skip link, contact labels, theme toggle, desktop Contact link |
 | Imports resolve | **proven** | `typecheck` |
