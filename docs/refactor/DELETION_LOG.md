@@ -4,7 +4,8 @@ No deletions yet. Static analysis hits require manual verification before remova
 
 | Date | Path / dependency | Evidence | Reason | Verification | Recovery commit |
 |------|-------------------|----------|--------|--------------|-----------------|
-| — | — | — | — | — | — |
+| 2026-05-14 | Dead `CtaButton` + PRESS helpers in `cta-with-right-gradient-and-animation.tsx` | eslint unused; CTA uses `PillButton` only | Remove dead local UI | lint+typecheck exit 0 | pending |
+| 2026-05-14 | Unused `IconArrowRight` import in `cta-with-masonry-images.tsx` | eslint unused | Cleanup | lint exit 0 | pending |
 
 ## Candidates (not deleted)
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { type CSSProperties, type ReactNode } from "react";
+import React, { type CSSProperties } from "react";
 import { motion, useTransform, useMotionValue, useAnimationFrame, useReducedMotion } from "motion/react";
 
 import { cn } from "@/src/lib/utils";
@@ -126,12 +126,6 @@ function LogoMark({ node }: { node: LogoNode }) {
   );
 }
 
-const PRESS = { scale: 0.96 } as const;
-const PRESS_TRANSITION = {
-  duration: 0.12,
-  ease: [0.23, 1, 0.32, 1] as const,
-};
-
 function OrbitDiagram() {
   const rotate = useMotionValue(0);
   const counterRotate = useTransform(() => -rotate.get());
@@ -189,39 +183,6 @@ function OrbitDiagram() {
         ))}
       </motion.div>
     </div>
-  );
-}
-
-function CtaButton({
-  href,
-  children,
-  variant,
-}: {
-  href: string;
-  children: ReactNode;
-  variant: "solid" | "outline";
-}) {
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <motion.a
-      href={href}
-      whileTap={shouldReduceMotion ? undefined : PRESS}
-      transition={PRESS_TRANSITION}
-      className={cn(
-        "relative inline-flex min-h-11 items-center justify-center rounded-full px-3.5 py-2 text-base font-medium sm:min-h-9 sm:py-1.5 sm:text-sm",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--cta-ink)",
-        variant === "solid" && "bg-(--cta-ink) text-(--cta-card)",
-        variant === "outline" &&
-          "bg-transparent text-(--cta-ink) shadow-[0_0_0_1px_oklch(0.28_0.02_67/0.22)] dark:shadow-[0_0_0_1px_oklch(1_0_0/0.18)]",
-      )}
-    >
-      {children}
-      <span
-        aria-hidden="true"
-        className="pointer-fine:hidden absolute top-1/2 left-1/2 size-[max(100%,2.75rem)] -translate-1/2"
-      />
-    </motion.a>
   );
 }
 

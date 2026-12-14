@@ -12,6 +12,10 @@
 
 # testing
 /coverage
+/docs/refactor/playwright-report/
+/docs/refactor/test-results/
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/

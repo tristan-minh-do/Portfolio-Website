@@ -2,7 +2,6 @@
 
 import React from "react";
 
-import { IconArrowRight } from "@tabler/icons-react";
 import NoiseBackgroundDemo from "../../ui/effects/noise-background";
 
 const images = [

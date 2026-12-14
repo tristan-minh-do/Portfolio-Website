@@ -1,0 +1,870 @@
+{
+  "capturedAt": "2026-12-14T12:16:29.005Z",
+  "base": "http://127.0.0.1:3000",
+  "items": [
+    {
+      "route": "/",
+      "viewport": "360x800",
+      "file": "home__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/about/designer",
+      "viewport": "360x800",
+      "file": "about__designer__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/about/vision",
+      "viewport": "360x800",
+      "file": "about__vision__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "360x800",
+      "file": "about__work__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "viewport": "360x800",
+      "file": "auth__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "360x800",
+      "file": "contact__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/miscellaneous",
+      "viewport": "360x800",
+      "file": "miscellaneous__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/meeting-notes-landing-page",
+      "viewport": "360x800",
+      "file": "meeting-notes-landing-page__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "360x800",
+      "file": "projects__devAI__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/blenderPlugin",
+      "viewport": "360x800",
+      "file": "projects__devAI__blenderPlugin__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/dandelion",
+      "viewport": "360x800",
+      "file": "projects__devAI__dandelion__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/vibeData",
+      "viewport": "360x800",
+      "file": "projects__devAI__vibeData__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes",
+      "viewport": "360x800",
+      "file": "projects__productDes__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/pulse",
+      "viewport": "360x800",
+      "file": "projects__productDes__pulse__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/rollWell",
+      "viewport": "360x800",
+      "file": "projects__productDes__rollWell__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/urborist",
+      "viewport": "360x800",
+      "file": "projects__productDes__urborist__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "360x800",
+      "file": "projects__webDev__360x800.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "360x800",
+      "file": "this-route-does-not-exist-404__360x800.png",
+      "status": 404
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "file": "home__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/about/designer",
+      "viewport": "390x844",
+      "file": "about__designer__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/about/vision",
+      "viewport": "390x844",
+      "file": "about__vision__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "390x844",
+      "file": "about__work__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "viewport": "390x844",
+      "file": "auth__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "390x844",
+      "file": "contact__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/miscellaneous",
+      "viewport": "390x844",
+      "file": "miscellaneous__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/meeting-notes-landing-page",
+      "viewport": "390x844",
+      "file": "meeting-notes-landing-page__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "390x844",
+      "file": "projects__devAI__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/blenderPlugin",
+      "viewport": "390x844",
+      "file": "projects__devAI__blenderPlugin__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/dandelion",
+      "viewport": "390x844",
+      "file": "projects__devAI__dandelion__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/vibeData",
+      "viewport": "390x844",
+      "file": "projects__devAI__vibeData__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes",
+      "viewport": "390x844",
+      "file": "projects__productDes__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/pulse",
+      "viewport": "390x844",
+      "file": "projects__productDes__pulse__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/rollWell",
+      "viewport": "390x844",
+      "file": "projects__productDes__rollWell__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/urborist",
+      "viewport": "390x844",
+      "file": "projects__productDes__urborist__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "390x844",
+      "file": "projects__webDev__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "390x844",
+      "file": "this-route-does-not-exist-404__390x844.png",
+      "status": 404
+    },
+    {
+      "route": "/",
+      "viewport": "430x932",
+      "file": "home__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/about/designer",
+      "viewport": "430x932",
+      "file": "about__designer__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/about/vision",
+      "viewport": "430x932",
+      "file": "about__vision__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "430x932",
+      "file": "about__work__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "viewport": "430x932",
+      "file": "auth__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "430x932",
+      "file": "contact__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/miscellaneous",
+      "viewport": "430x932",
+      "file": "miscellaneous__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/meeting-notes-landing-page",
+      "viewport": "430x932",
+      "file": "meeting-notes-landing-page__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "430x932",
+      "file": "projects__devAI__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/blenderPlugin",
+      "viewport": "430x932",
+      "file": "projects__devAI__blenderPlugin__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/dandelion",
+      "viewport": "430x932",
+      "file": "projects__devAI__dandelion__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/vibeData",
+      "viewport": "430x932",
+      "file": "projects__devAI__vibeData__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes",
+      "viewport": "430x932",
+      "file": "projects__productDes__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/pulse",
+      "viewport": "430x932",
+      "file": "projects__productDes__pulse__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/rollWell",
+      "viewport": "430x932",
+      "file": "projects__productDes__rollWell__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/urborist",
+      "viewport": "430x932",
+      "file": "projects__productDes__urborist__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "430x932",
+      "file": "projects__webDev__430x932.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "430x932",
+      "file": "this-route-does-not-exist-404__430x932.png",
+      "status": 404
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "file": "home__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/about/designer",
+      "viewport": "768x1024",
+      "file": "about__designer__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/about/vision",
+      "viewport": "768x1024",
+      "file": "about__vision__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "768x1024",
+      "file": "about__work__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "viewport": "768x1024",
+      "file": "auth__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "768x1024",
+      "file": "contact__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/miscellaneous",
+      "viewport": "768x1024",
+      "file": "miscellaneous__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/meeting-notes-landing-page",
+      "viewport": "768x1024",
+      "file": "meeting-notes-landing-page__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "768x1024",
+      "file": "projects__devAI__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/blenderPlugin",
+      "viewport": "768x1024",
+      "file": "projects__devAI__blenderPlugin__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/dandelion",
+      "viewport": "768x1024",
+      "file": "projects__devAI__dandelion__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/vibeData",
+      "viewport": "768x1024",
+      "file": "projects__devAI__vibeData__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes",
+      "viewport": "768x1024",
+      "file": "projects__productDes__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/pulse",
+      "viewport": "768x1024",
+      "file": "projects__productDes__pulse__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/rollWell",
+      "viewport": "768x1024",
+      "file": "projects__productDes__rollWell__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/urborist",
+      "viewport": "768x1024",
+      "file": "projects__productDes__urborist__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "768x1024",
+      "file": "projects__webDev__768x1024.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "768x1024",
+      "file": "this-route-does-not-exist-404__768x1024.png",
+      "status": 404
+    },
+    {
+      "route": "/",
+      "viewport": "1024x768",
+      "file": "home__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/about/designer",
+      "viewport": "1024x768",
+      "file": "about__designer__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/about/vision",
+      "viewport": "1024x768",
+      "file": "about__vision__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "1024x768",
+      "file": "about__work__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "viewport": "1024x768",
+      "file": "auth__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "1024x768",
+      "file": "contact__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/miscellaneous",
+      "viewport": "1024x768",
+      "file": "miscellaneous__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/meeting-notes-landing-page",
+      "viewport": "1024x768",
+      "file": "meeting-notes-landing-page__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "1024x768",
+      "file": "projects__devAI__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/blenderPlugin",
+      "viewport": "1024x768",
+      "file": "projects__devAI__blenderPlugin__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/dandelion",
+      "viewport": "1024x768",
+      "file": "projects__devAI__dandelion__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/vibeData",
+      "viewport": "1024x768",
+      "file": "projects__devAI__vibeData__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes",
+      "viewport": "1024x768",
+      "file": "projects__productDes__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/pulse",
+      "viewport": "1024x768",
+      "file": "projects__productDes__pulse__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/rollWell",
+      "viewport": "1024x768",
+      "file": "projects__productDes__rollWell__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/urborist",
+      "viewport": "1024x768",
+      "file": "projects__productDes__urborist__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "1024x768",
+      "file": "projects__webDev__1024x768.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "1024x768",
+      "file": "this-route-does-not-exist-404__1024x768.png",
+      "status": 404
+    },
+    {
+      "route": "/",
+      "viewport": "1280x800",
+      "file": "home__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/about/designer",
+      "viewport": "1280x800",
+      "file": "about__designer__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/about/vision",
+      "viewport": "1280x800",
+      "file": "about__vision__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "1280x800",
+      "file": "about__work__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "viewport": "1280x800",
+      "file": "auth__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "1280x800",
+      "file": "contact__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/miscellaneous",
+      "viewport": "1280x800",
+      "file": "miscellaneous__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/meeting-notes-landing-page",
+      "viewport": "1280x800",
+      "file": "meeting-notes-landing-page__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "1280x800",
+      "file": "projects__devAI__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/blenderPlugin",
+      "viewport": "1280x800",
+      "file": "projects__devAI__blenderPlugin__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/dandelion",
+      "viewport": "1280x800",
+      "file": "projects__devAI__dandelion__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/vibeData",
+      "viewport": "1280x800",
+      "file": "projects__devAI__vibeData__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes",
+      "viewport": "1280x800",
+      "file": "projects__productDes__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/pulse",
+      "viewport": "1280x800",
+      "file": "projects__productDes__pulse__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/rollWell",
+      "viewport": "1280x800",
+      "file": "projects__productDes__rollWell__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/urborist",
+      "viewport": "1280x800",
+      "file": "projects__productDes__urborist__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "1280x800",
+      "file": "projects__webDev__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "1280x800",
+      "file": "this-route-does-not-exist-404__1280x800.png",
+      "status": 404
+    },
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "file": "home__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/about/designer",
+      "viewport": "1440x900",
+      "file": "about__designer__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/about/vision",
+      "viewport": "1440x900",
+      "file": "about__vision__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "1440x900",
+      "file": "about__work__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "viewport": "1440x900",
+      "file": "auth__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "1440x900",
+      "file": "contact__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/miscellaneous",
+      "viewport": "1440x900",
+      "file": "miscellaneous__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/meeting-notes-landing-page",
+      "viewport": "1440x900",
+      "file": "meeting-notes-landing-page__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "1440x900",
+      "file": "projects__devAI__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/blenderPlugin",
+      "viewport": "1440x900",
+      "file": "projects__devAI__blenderPlugin__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/dandelion",
+      "viewport": "1440x900",
+      "file": "projects__devAI__dandelion__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/vibeData",
+      "viewport": "1440x900",
+      "file": "projects__devAI__vibeData__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes",
+      "viewport": "1440x900",
+      "file": "projects__productDes__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/pulse",
+      "viewport": "1440x900",
+      "file": "projects__productDes__pulse__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/rollWell",
+      "viewport": "1440x900",
+      "file": "projects__productDes__rollWell__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/urborist",
+      "viewport": "1440x900",
+      "file": "projects__productDes__urborist__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "1440x900",
+      "file": "projects__webDev__1440x900.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "1440x900",
+      "file": "this-route-does-not-exist-404__1440x900.png",
+      "status": 404
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "file": "home__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/about/designer",
+      "viewport": "1920x1080",
+      "file": "about__designer__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/about/vision",
+      "viewport": "1920x1080",
+      "file": "about__vision__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "1920x1080",
+      "file": "about__work__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "viewport": "1920x1080",
+      "file": "auth__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "1920x1080",
+      "file": "contact__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/miscellaneous",
+      "viewport": "1920x1080",
+      "file": "miscellaneous__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/meeting-notes-landing-page",
+      "viewport": "1920x1080",
+      "file": "meeting-notes-landing-page__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "1920x1080",
+      "file": "projects__devAI__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/blenderPlugin",
+      "viewport": "1920x1080",
+      "file": "projects__devAI__blenderPlugin__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/dandelion",
+      "viewport": "1920x1080",
+      "file": "projects__devAI__dandelion__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI/vibeData",
+      "viewport": "1920x1080",
+      "file": "projects__devAI__vibeData__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes",
+      "viewport": "1920x1080",
+      "file": "projects__productDes__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/pulse",
+      "viewport": "1920x1080",
+      "file": "projects__productDes__pulse__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/rollWell",
+      "viewport": "1920x1080",
+      "file": "projects__productDes__rollWell__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/productDes/urborist",
+      "viewport": "1920x1080",
+      "file": "projects__productDes__urborist__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "1920x1080",
+      "file": "projects__webDev__1920x1080.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "1920x1080",
+      "file": "this-route-does-not-exist-404__1920x1080.png",
+      "status": 404
+    }
+  ]
+}

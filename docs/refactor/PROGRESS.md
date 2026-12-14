@@ -25,7 +25,7 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 | 0 — Repo safety | Complete |
 | 1 — Audit + docs scaffold | Complete |
 | 1b — Pre-existing TS build break | Fixed (type-only imports); build green |
-| 2 — Visual/functional baseline | In progress (Playwright next) |
+| 2 — Visual/functional baseline | Core complete (144 shots + smoke); richer states pending |
 | 3–14 | Pending |
 
 ## Tooling inventory
@@ -69,14 +69,14 @@ Originally blocked `tsc` / `next build` via missing React type imports in CTA se
 | Commit | Notes |
 |--------|-------|
 | `5a8aba2` | Start of refactor branch |
-| *(pending)* | docs/refactor + CTA type-import fix + `typecheck` script |
+| `690b531` | docs/refactor + CTA type-import fix + `typecheck` script |
 
 ## Next safe action
 
-1. Commit docs + type-import checkpoint.
-2. Install Playwright; capture route screenshots at required viewports.
-3. Continue LOW-risk cleanup (unused lint warnings) with verification.
+1. Commit Phase 2 Playwright harness + original baselines.
+2. Clear pre-existing lint warnings (LOW risk).
+3. Begin Phase 3–5: architecture lock + low-risk consolidation (unused exports), avoid HIGH-risk CSS/DOM until visual compare workflow is used on affected routes.
 
 ## Blockers
 
-- Visual baseline blocked until Playwright is set up and a local server is available for screenshots.
+- None blocking continued low/medium-risk refactor. Dark/hover/section baselines still incomplete (documented).

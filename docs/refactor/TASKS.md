@@ -25,17 +25,20 @@ Status: `todo` | `doing` | `done` | `blocked`
 
 ## Phase 2
 
-- [ ] Install Playwright + config
-- [ ] Dev/server for screenshots
-- [ ] Capture routes at listed viewports
-- [ ] Functional test inventory
-- [ ] Console error baseline
-- [ ] Stabilize reduced-motion / fonts for visual tests
+- [x] Install Playwright + config
+- [x] Capture routes at listed viewports (144 originals)
+- [x] Route smoke tests (18/18)
+- [x] Functional test inventory (draft in TESTING.md)
+- [x] Console pageerror baseline via smoke (clean)
+- [x] Stabilize reduced-motion / fonts for static baselines
+- [ ] Section/nav/hover/dark baselines
+- [ ] Normal-motion animation frames
 
 ## Phase 3+
 
-- [ ] Finalize proposed architecture against evidence
-- [ ] Prioritize first LOW-risk code batch (tsc import fix)
+- [x] Draft architecture (ARCHITECTURE.md) — refine as moves happen
+- [x] First LOW-risk code batch (tsc import fix)
+- [ ] Clear remaining lint warnings
 - [ ] Continue per REFACTOR_PLAN
 
 ## Parking lot (do not start early)
