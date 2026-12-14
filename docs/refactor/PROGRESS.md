@@ -11,7 +11,7 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 | Branch | `portfolio-refactor` |
 | Starting commit | `5a8aba2` — *preserve working portfolio before architectural refactor of project* |
 | Parent / safety tip | Same SHA as `master` at start |
-| Current tip | `46a3a11` |
+| Current tip | `aa1aa52` |
 | Package manager | npm (`package-lock.json`) |
 | Secrets | `.env.local` present — **never commit** (covered by `.gitignore` `.env*`) |
 | Destructive git | Forbidden (`reset --hard`, `clean -fd`, force push) |
@@ -70,10 +70,11 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 | `0aaea77` | More `<main>` landmarks; strip debug console.log |
 | `99d22e0` | Sync PROGRESS tip |
 | `46a3a11` | Landmarks on vibeData/blender/productDes/vision |
+| `aa1aa52` | Miscellaneous `<main>` + progress sync |
 
 ## Acceptance (honest)
 
-**Not complete.** Visual identity preserved for changes made so far (deletions were unused). Full acceptance checklist in the goal brief remains open — especially deeper moves, a11y, measured perf, richer visual regression, FINAL_REPORT.
+**Not complete.** See `FINAL_REPORT.md` (WIP). Visual identity preserved for changes made so far (deletions were unused / landmark-only). Remaining: deeper moves, measured perf, fuller a11y, richer visual regression, complete inventory.
 
 ## Next safe action
 
