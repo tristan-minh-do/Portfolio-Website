@@ -5,7 +5,7 @@ import { CarouselNav } from "@/src/components/ui/primitives/carousel-nav";
 import { AnimatePresence, motion } from "motion/react";
 import { ImageProps } from "next/image";
 import { cn } from "@/src/lib/utils";
-import { useOutsideClick } from "@/src/components/ui/hooks/use-outside-click";
+import { useOutsideClick } from "@/src/hooks/use-outside-click";
 
 /**
  * Horizontal card carousel with an expanded card overlay.
