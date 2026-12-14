@@ -16,6 +16,18 @@ Prefer utilities:
 - `type-p`, `type-card`, `type-caption`, `type-subcaption`, `type-nav`, `type-deco`
 - Page watermarks: `text-page-header` / `-md` / `-lg` (decorative; intentionally huge)
 
+Underlying reading-scale tokens in `globals.css` `@theme` / CSS vars:
+
+| Token | Approx size |
+|-------|-------------|
+| `--text-display` / page-title / section-title | 1.5rem |
+| `--text-subsection` | 1.125rem |
+| `--text-body` | 1rem |
+| `--text-body-lg` | 1.125rem |
+| `--text-small` | 0.875rem |
+| `--text-label` | 0.75rem |
+| `--text-page-header*` | 100–280px (decorative only) |
+
 Fonts loaded in `src/app/layout.tsx`: Inter (`--font-inter`), Geist Mono, DM Mono. Source Serif 4 is product-kit editorial mock UI only.
 
 ## Motion

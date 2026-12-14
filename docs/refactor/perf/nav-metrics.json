@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-14T12:27:51.567Z",
+  "base": "http://127.0.0.1:3000",
+  "items": [
+    {
+      "route": "/",
+      "domContentLoaded": 144,
+      "loadEvent": 215,
+      "transferSize": 25335,
+      "encodedBodySize": 25035,
+      "first-paint": 176,
+      "first-contentful-paint": 176
+    },
+    {
+      "route": "/about/work",
+      "domContentLoaded": 130,
+      "loadEvent": 186,
+      "transferSize": 30044,
+      "encodedBodySize": 29744,
+      "first-paint": 140,
+      "first-contentful-paint": 140
+    },
+    {
+      "route": "/projects/webDev",
+      "domContentLoaded": 1013,
+      "loadEvent": 1209,
+      "transferSize": 39632,
+      "encodedBodySize": 39332,
+      "first-paint": 1064,
+      "first-contentful-paint": 1064
+    },
+    {
+      "route": "/projects/productDes/pulse",
+      "domContentLoaded": 921,
+      "loadEvent": 1045,
+      "transferSize": 49768,
+      "encodedBodySize": 49468,
+      "first-paint": 1008,
+      "first-contentful-paint": 1008
+    }
+  ]
+}
