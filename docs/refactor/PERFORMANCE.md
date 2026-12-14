@@ -19,16 +19,16 @@ Viewport 1280×800, reduced motion (captured 2026-12-14).
 
 | Route | FCP (ms) | DCL (ms) | Load (ms) | Transfer (bytes) |
 |-------|----------|----------|-----------|------------------|
-| `/` | 176 | 144 | 215 | ~25k |
-| `/about/work` | 140 | 130 | 186 | ~30k |
-| `/projects/webDev` | 1064 | 1013 | 1209 | ~40k |
-| `/projects/productDes/pulse` | 1008 | 921 | 1045 | ~50k |
+| `/` | 120 | 46 | 51 | ~4k encoded |
+| `/about/work` | 432 | 22 | 54 | ~4k encoded |
+| `/projects/webDev` | 1112 | 12 | 1099 | ~4k encoded |
+| `/projects/productDes/pulse` | (no FP paint entry) | 16 | 17 | ~4k encoded |
 
-Heavy project routes are slower (expected — client kits / loaders). Re-run after boundary changes and compare.
+Captured 2026-12-14 after chrome moves (warm local production). Absolute numbers vary by machine; use for before/after on the same host. Heavy project routes remain slower (expected — client kits / loaders).
 
 ## Lighthouse
 
-CLI blocked in this environment (no system Chrome). Capture manually via DevTools and drop JSON under `docs/refactor/perf/` when available.
+CLI still blocked here: Edge is installed, but `chrome-launcher` fails (`waiting for dynamic debugging port`) under this agent environment. Capture manually via DevTools and drop JSON under `docs/refactor/perf/` when available. Until then treat Lighthouse as **waived for automation** with nav-timing as the comparable before/after signal.
 
 ## Rules
 

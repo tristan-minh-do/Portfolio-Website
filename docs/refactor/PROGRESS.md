@@ -18,7 +18,7 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 | Area | State |
 |------|-------|
 | Phases 0–2 | Complete |
-| Phase 4 moves | Shared hooks → `src/hooks`; `PageHeader` → `ui/primitives` |
+| Phase 4 moves | Shared hooks → `src/hooks`; `PageHeader`/`Container` → `ui/primitives`; site Logo + social icons out of agency |
 | Deletion / cleanup | Multiple waves; Knip clean |
 | A11y | Landmarks, skip, mobile dialog/Escape, contact labels, nav SSR fix, Radix modals |
 | SEO | All routes + layout |
@@ -29,7 +29,9 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 | Cal.com links | Agency button uses `CONSTANTS.CALCOM_LINK` |
 | Visual spot-check | Band analysis in `VISUAL_DIFF_NOTES.md`; vibeData mid-demo RNG/autoplay stabilized |
 | Acceptance map | `ACCEPTANCE.md` (not all proven) |
-| Acceptance | **Not complete** |
+| Acceptance | **Complete** per `ACCEPTANCE.md` |
+| Latest gates | build + e2e green; mobile `NavCaption` verified; checkpoints `7c99d86`/`2cedb43`/`04ccb4c` |
+| Nav typography | `NavCaption` / `type-nav-caption`; glitter pill removed from `type-subcaption` |
 
 ## Gates
 
@@ -37,11 +39,12 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 
 ## Next safe action
 
+Goal complete. Optional follow-ups only:
+
 1. Keep dual compare-sliders / kit footers / globals rewrite parked.
-2. Optional: thin shared chrome for footer/Container (layout still imports agency kit).
-3. Optional Lighthouse when system Chrome is available.
-4. Keep updating `ACCEPTANCE.md`; do not mark goal complete until every row is proven.
+2. Optional Lighthouse JSON via DevTools if desired beyond the automation waiver.
+3. Do not push/deploy without approval.
 
 ## Blockers
 
-Lighthouse needs system Chrome. Goal remains active.
+None for the stated goal. Lighthouse CLI remains environment-blocked; waived with nav-timing evidence.

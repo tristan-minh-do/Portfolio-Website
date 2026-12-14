@@ -91,8 +91,12 @@ ui → lib (not features)
 | Violation | Resolution |
 |-----------|------------|
 | `ui/feedback` → `features/agency` for `PageHeader` | Moved to `ui/primitives/page-header`; agency barrel re-exports |
+| `layout/footer` → agency for `Container` | Moved to `ui/primitives/container`; agency barrel re-exports |
+| `layout/footer` → agency for Logo / social icons | Moved to `layout/site-logo` + `ui/icons/social`; agency barrels re-export |
 
-Remaining soft coupling: `layout/footer` and `sections/forms` still import agency kit chrome (Container, icons, Cal button) — intentional until a thinner shared chrome layer is justified.
+Remaining soft coupling (intentional):
+- `sections/forms` → agency `Button` for Cal.com schedule CTA (kit-styled embed trigger)
+- `layout/sidebar` → meeting-notes `Devices` demo on `/miscellaneous` collection page
 
 ## Extending safely
 

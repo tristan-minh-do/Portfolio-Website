@@ -58,6 +58,10 @@ Kit-private hooks stay under `features/*/hooks` (e.g. `useSafeReducedMotion`, `u
 | Notch | `ui/primitives/notch.tsx` | Decorative notch | |
 | Typography helpers | `ui/primitives/typography.tsx` | `projectIndexType` etc. | Class strings, not CSS rewrite |
 | PageHeader | `ui/primitives/page-header.tsx` | Decorative watermark heading | Shared; agency barrel re-exports |
+| Container | `ui/primitives/container.tsx` | Max-width page shell | Footer + agency pages |
+| Site Logo (image) | `layout/site-logo.tsx` | Light/dark `/logo*.webp` mark | Footer; agency barrel re-exports |
+| Social icons | `ui/icons/social.tsx` | Copyright + X/LinkedIn/Instagram SVGs | Footer + agency about |
+| NavCaption | `layout/navbar/nav-caption.tsx` | Mobile nav muted labels (`type-nav-caption`) | MobileNavMenu; no glitter/pill |
 
 ## UI data-display
 

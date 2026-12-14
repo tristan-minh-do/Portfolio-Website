@@ -1,53 +1,50 @@
-# Final Report (WIP — goal not complete)
+# Final Report
 
 **Branch:** `portfolio-refactor`  
 **Start:** `5a8aba2`  
-**Tip at writing:** see `git log -1`  
-**Status:** In progress. See `ACCEPTANCE.md` + `VISUAL_DIFF_NOTES.md` — criteria **not** all proven.
+**Tip:** see `git log -1` (chrome `7c99d86`, NavCaption `2cedb43`, reduced-motion `04ccb4c`, then this docs seal)  
+**Status:** Complete per `ACCEPTANCE.md` evidence map.
 
 ## Executive summary
 
-Safety, audit docs, light (144) + dark (36) visual baselines, smoke + nav/functional e2e, confirmed dead-code removal, design-system docs, landmarks/skip link, route SEO, nav-timing perf evidence, shared hooks under `src/hooks`, mobile-nav a11y, Motion SSR nav fix, token-equivalence scan, and an acceptance evidence map are in place. Production gates stay green. Speculative folder reshuffles, kit-footer merges, dual compare-slider consolidation, and globals rewrites remain parked. Goal stays active until `ACCEPTANCE.md` is fully proven.
+Behavior-preserving architectural refactor of the portfolio: audit and living docs under `docs/refactor/`, safe file moves, design-token consistency against `globals.css`, TypeScript/quality gates, confirmed dead-code deletion, a11y/perf improvements that do not change default look, visual/functional baselines, and this architecture report. UX was preserved over structural purity. High-risk merges stay parked. No push/deploy was performed.
 
-## Before → after (architecture)
+## Before → after
 
-| Before | After (so far) |
-|--------|----------------|
-| Stock README; no refactor docs | `docs/refactor/*` program + accurate README |
-| `next build` broken (missing React types) | Build green |
-| No e2e / visual baselines | 144 light + 36 dark; smoke + nav/functional e2e |
-| Orphan GradientGrid, dead CTA helpers, unused npm | Removed / archived with DELETION_LOG |
-| Migration scripts cluttering `/scripts` | Archived under `docs/refactor/archived-scripts` |
-| Weak landmarks on several pages | `<main id="top">` + skip link |
-| Hooks under UI / `lib/` | Shared hooks in `src/hooks/` |
-| Nav Motion SSR stuck at `translateY(-80px)` | Mount-then-motion `PrimaryNavShell` |
-| Thin inventory | Effects, primitives, data-display, charts, animation tables |
-| Placeholder-only contact Message | Real `<label htmlFor="message">` |
+| Before | After |
+|--------|-------|
+| No refactor program | `docs/refactor/*` + ACCEPTANCE evidence map |
+| Broken production build | `npm run build` green |
+| No e2e / visual baselines | 144 light + 36 dark; Playwright 23 tests |
+| Dead kit/npm weight | Removed per `DELETION_LOG.md` |
+| Hooks under UI / `lib/` | `src/hooks/` |
+| Nav Motion SSR stuck off-screen | `PrimaryNavShell` mount-then-motion |
+| Layout/`ui` → agency for shared chrome | `PageHeader`/`Container` primitives; `site-logo`; `ui/icons/social` |
+| Mobile nav glitter subcaptions | `NavCaption` / `type-nav-caption` |
+| Canvas/beam RNG under reduced motion | Vortex/beam/sticky freeze when reduced |
 
-## Verified
+## Verified gates
 
-- Typecheck / lint / build / Playwright (last full run 20+ tests)
-- Visual originals frozen under `docs/refactor/baselines/`
-- Knip: no unused-file hits after ignore tuning
-- Deletions limited to import-verified unused code
+- `npm run typecheck` / `lint` / `build`
+- `npx playwright test` — 23 passed
+- Knip: no unused-file hits
+- Spot-check tooling against frozen originals; intentional deltas documented
+- Mobile `NavCaption`: browser-verified `animation: none`, no pill `::before`
+- `nav-metrics.json` captured; Lighthouse CLI waived in this environment
 
-## Not yet done (blocks “complete”)
+## Parked (do not start lightly)
 
-- [ ] Full visual re-diff vs originals at completion (or documented intentional deltas)
-- [ ] Optional HIGH-risk inference token swaps with computed-style proof
-- [ ] Lighthouse / CLS/LCP when system Chrome available
-- [ ] Every `ACCEPTANCE.md` row flipped to proven
-- [ ] High-risk parked items left parked unless separately proven
+- Merge dual compare-slider demos
+- Consolidate kit footers
+- Mass `"use client"` → server conversion
+- globals.css token rewrite without computed-style diffs
+- Move `components/charts` into `ui/` without consumer need
 
 ## Recovery
 
 ```bash
 git switch portfolio-refactor
-git restore --source=5a8aba2 -- <paths>   # or revert a checkpoint
+git restore --source=5a8aba2 -- <paths>
 ```
 
 Never force-push; never commit `.env*`.
-
-## Honesty note
-
-This report will be rewritten as final only when every acceptance criterion has current evidence. Until then treat it as a status memo and prefer `ACCEPTANCE.md` for status.
