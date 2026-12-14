@@ -26,7 +26,9 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 | 1 — Audit + docs scaffold | Complete |
 | 1b — Pre-existing TS build break | Fixed (type-only imports); build green |
 | 2 — Visual/functional baseline | Core complete (144 shots + smoke); richer states pending |
-| 3–14 | Pending |
+| 3 — Architecture design | Draft locked in ARCHITECTURE.md + DESIGN_SYSTEM.md |
+| 10 — Safe deletions (wave 1–2) | GradientGrid, cn, hero-highlight, dead charts, public TSX, unused npm, archived scripts |
+| 4–9, 11–14 | Ongoing |
 
 ## Tooling inventory
 
@@ -71,12 +73,13 @@ Originally blocked `tsc` / `next build` via missing React type imports in CTA se
 | `5a8aba2` | Start of refactor branch |
 | `690b531` | docs/refactor + CTA type-import fix + `typecheck` script |
 | `8e7534b` | Playwright baselines (144) + smoke + dead CTA cleanup |
+| `f2bec1d` | Remove GradientGrid + npm `cn` |
 
 ## Next safe action
 
-1. Commit Phase 2 Playwright harness + original baselines.
-2. Clear pre-existing lint warnings (LOW risk).
-3. Begin Phase 3–5: architecture lock + low-risk consolidation (unused exports), avoid HIGH-risk CSS/DOM until visual compare workflow is used on affected routes.
+1. Commit Knip-verified deletion batch (effects/charts/public TSX, archived scripts, unused npm deps).
+2. Continue medium-risk organization only with smoke + selective baseline compare.
+3. Draft COMPONENT_INVENTORY / PERFORMANCE as evidence accumulates; avoid HIGH-risk CSS until needed.
 
 ## Blockers
 
