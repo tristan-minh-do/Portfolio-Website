@@ -1,13 +1,14 @@
 "use client";
-import { cn } from "@/src/lib/utils";
 
-export { agencyTheme as THEME } from "@/src/theme";
+import type { ReactNode } from "react";
+
+import { cn } from "@/src/lib/utils";
 
 export const Container = ({
   children,
   className,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }) => {
   return (

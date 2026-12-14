@@ -1,9 +1,9 @@
 "use client";
-import { cn } from "@/src/lib/utils";
+
 import Image from "next/image";
 import Link from "next/link";
 
-export { agencyTheme as THEME } from "@/src/theme";
+import { cn } from "@/src/lib/utils";
 
 export const Logo = ({ className }: { className?: string }) => {
   return (
