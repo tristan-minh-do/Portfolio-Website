@@ -17,32 +17,57 @@ const SIZE = {
   sm: "h-8 text-[13px]",
 } as const;
 
+const PRIMARY_SHADOW_LIGHT = [
+  "inset 0 1px 0 rgb(255 255 255 / 0.95)",
+  "inset 0 0 0 1px rgb(255 255 255 / 0.7)",
+  "0 1px 2px rgb(0 0 0 / 0.04)",
+  "0 0 0 1px rgb(0 0 0 / 0.06)",
+].join(", ");
+
+const PRIMARY_SHADOW_DARK = [
+  "inset 0 220px 4px -200px rgb(255 255 255 / 0.04)",
+  "inset 0 1px 0 rgb(255 255 255 / 0.24)",
+  "inset 0 0 0 1px rgb(255 255 255 / 0.16)",
+  "0 12px 12px -6px rgb(0 0 0 / 0.04)",
+  "0 6px 6px -3px rgb(0 0 0 / 0.08)",
+  "0 3px 3px -1.5px rgb(0 0 0 / 0.12)",
+  "0 1px 1px rgb(0 0 0 / 0.16)",
+  "0 0 0 1px #202020",
+].join(", ");
+
 const PRIMARY_STYLE: CSSProperties = {
-  background: "linear-gradient(#333333 0%, #202020 100%)",
-  boxShadow: [
-    "inset 0 220px 4px -200px rgb(255 255 255 / 0.04)",
-    "inset 0 1px 0 rgb(255 255 255 / 0.24)",
-    "inset 0 0 0 1px rgb(255 255 255 / 0.16)",
-    "0 12px 12px -6px rgb(0 0 0 / 0.04)",
-    "0 6px 6px -3px rgb(0 0 0 / 0.08)",
-    "0 3px 3px -1.5px rgb(0 0 0 / 0.12)",
-    "0 1px 1px rgb(0 0 0 / 0.16)",
-    "0 0 0 1px #202020",
-  ].join(", "),
+  ["--pill-shadow-light" as string]: PRIMARY_SHADOW_LIGHT,
+  ["--pill-shadow-dark" as string]: PRIMARY_SHADOW_DARK,
 };
 
-const LIGHT = "conic-gradient(#0a4bff 0deg, #3d8bff 110deg, #8fd3ff 200deg, #1a5cff 280deg, #0a4bff 360deg)";
+const GLOW =
+  "conic-gradient(#0a4bff 0deg, #3d8bff 110deg, #8fd3ff 200deg, #1a5cff 280deg, #0a4bff 360deg)";
 
 type PillProps = ComponentProps<typeof motion.a> & {
   variant?: "primary" | keyof typeof PILL;
   size?: keyof typeof SIZE;
+  /** Lock primary chrome to the dark look regardless of theme. */
+  tone?: "auto" | "dark";
 };
 
-export function PillButton({ variant = "primary", size = "md", className, children, ...props }: PillProps) {
+const PRIMARY_DARK =
+  "bg-[linear-gradient(#333333_0%,#202020_100%)] text-[#fafafa] shadow-[var(--pill-shadow-dark)]";
+const PRIMARY_LIGHT =
+  "bg-transparent text-[#202020] shadow-[var(--pill-shadow-light)]";
+
+export function PillButton({
+  variant = "primary",
+  size = "md",
+  tone = "auto",
+  className,
+  children,
+  ...props
+}: PillProps) {
   const reduce = useReducedMotion();
   const turn = useMotionValue(0);
   const spin = useRef<AnimationPlaybackControls | null>(null);
   const primary = variant === "primary";
+  const forceDark = primary && tone === "dark";
 
   const start = () => {
     if (!primary || reduce) return;
@@ -65,7 +90,15 @@ export function PillButton({ variant = "primary", size = "md", className, childr
         FOCUS,
         SIZE[size],
         primary
-          ? cn("text-[#fafafa]", size === "md" ? "px-6" : "px-4")
+          ? cn(
+              forceDark
+                ? PRIMARY_DARK
+                : cn(
+                    PRIMARY_LIGHT,
+                    "dark:bg-[linear-gradient(#333333_0%,#202020_100%)] dark:text-[#fafafa] dark:shadow-[var(--pill-shadow-dark)]",
+                  ),
+              size === "md" ? "px-6" : "px-4",
+            )
           : cn("gap-1.5 transition-colors duration-150", size === "md" ? "px-5" : "px-3.5", PILL[variant]),
         className,
       )}
@@ -78,14 +111,17 @@ export function PillButton({ variant = "primary", size = "md", className, childr
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] [mask-image:linear-gradient(#000_0%,transparent_56%)]"
           >
             <motion.span
-              style={{ rotate: turn, background: LIGHT }}
+              style={{ rotate: turn, background: GLOW }}
               className={cn(
-                "absolute left-1/2 rounded-full mix-blend-screen blur-[20px]",
+                "absolute left-1/2 rounded-full blur-[20px]",
+                forceDark
+                  ? "opacity-100 mix-blend-screen"
+                  : "opacity-15 mix-blend-multiply dark:opacity-100 dark:mix-blend-screen",
                 size === "md" ? "-top-10 -ml-[60px] size-[120px]" : "-top-8 -ml-12 size-24",
               )}
             />
           </span>
-          <span className="relative">{children as ReactNode}</span>
+          <span className="relative inline-flex items-center gap-1.5">{children as ReactNode}</span>
         </>
       ) : (
         (children as ReactNode)

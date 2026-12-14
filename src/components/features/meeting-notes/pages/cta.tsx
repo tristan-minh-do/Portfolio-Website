@@ -89,8 +89,8 @@ export function Cta() {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-10 rounded-[2rem] bg-(--m-panel) p-8 sm:gap-12 sm:p-10 lg:grid-cols-[6fr_5fr] lg:gap-8 lg:p-14">
         <div className="flex flex-col gap-6 sm:gap-7">
-          <p className="text-[0.6875rem] font-medium tracking-[0.18em] text-(--m-muted) uppercase">
-            Parley for Teams
+          <p className="type-subcaption">
+            Parley for teams
           </p>
           <h2
             id="parley-cta-heading"

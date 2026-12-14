@@ -189,7 +189,7 @@ export function Hero() {
         <SurfaceTabs active={active} onChange={setActive} baseId={baseId} />
       </div>
       <figure className="relative mt-5 w-full max-w-5xl">
-        <PageHeader className="pointer-events-none z-0 -top-[7.5rem] left-1/2 w-max -translate-x-1/2 opacity-100 dark:from-white/70 dark:to-white/0 dark:to-90% dark:from-[-500%] md:-top-[14rem] lg:-top-[12rem] dark:opacity-100 opacity-15">
+        <PageHeader className="pointer-events-none z-0 -top-[7.5rem] left-1/2 w-max -translate-x-1/2 opacity-100 dark:from-white/70 dark:to-white/0 dark:to-70% to-90% dark:from-[-500%] md:-top-[14rem] lg:-top-[12rem] dark:opacity-100 opacity-15">
           {current.project}
         </PageHeader>
         <div

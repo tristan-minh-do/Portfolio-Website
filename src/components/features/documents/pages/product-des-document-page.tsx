@@ -6,6 +6,7 @@ import { cn } from "@/src/lib/utils";
 import { citedTheme as THEME, parleyTheme } from "@/src/theme";
 import { NavBarAlt } from "@/src/components/layout/navbar";
 import { Footer } from "@/src/components/layout/footer";
+import { RouteReady } from "@/src/components/ui/animation/page-loader";
 
 import { ProductDocuments, type ProjectId } from "./product";
 
@@ -17,6 +18,7 @@ export function ProductDesDocumentPage({ project }: { project: ProjectId }) {
       <NavBarAlt />
       <ProductDocuments project={project} />
       <Footer />
+      <RouteReady />
     </div>
   );
 }

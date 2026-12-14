@@ -9,6 +9,7 @@ import { Footer } from "@/src/components/layout/footer";
 import HeroParallaxDemo from "@/src/components/ui/data-display/hero-parallax";
 import MacbookScrollDemo from "@/src/components/ui/data-display/macbook-scroll";
 import { FeatureSectionWithHorizontalSkeletons } from "@/src/components/sections/features";
+import { RouteReady } from "@/src/components/ui/animation/page-loader";
 import { ProjectDocuments } from "./project";
 
 export function WebDevPage() {
@@ -23,6 +24,7 @@ export function WebDevPage() {
       <ProjectDocuments />
       <FeatureSectionWithHorizontalSkeletons />
       <Footer />
+      <RouteReady />
     </div>
   );
 }

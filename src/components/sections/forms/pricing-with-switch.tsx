@@ -7,12 +7,12 @@ import React from "react";
 
 export function PricingWithSwitch() {
   return (
-    <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between py-20 md:py-40">
+    <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between py-20">
       <div className="relative">
         <h2 className="text-center type-h2">
           Simple pricing for your ease
         </h2>
-        <p className="mx-auto mt-2 px-20 max-w-[60rem] text-center text-base text-pretty text-(--muted) sm:text-[1.0625rem] sm:leading-7">
+        <p className="mx-auto mt-2 px-20 max-w-185 text-center text-base text-pretty text-(--muted) type-p sm:text-[1.0625rem] sm:leading-7">
           Every AI offers a wide range of services. You can choose the one that
           suits your needs. Select from your favourite plan and get started
           instantly.
@@ -32,9 +32,9 @@ export function Pricing() {
             key={tier.id}
             className={cn(
               tier.featured
-                ? "relative bg-[radial-gradient(164.75%_100%_at_50%_0%,#334155_0%,#0F172A_48.73%)] shadow-2xl"
-                : "bg-white dark:bg-black",
-              "flex h-full flex-col justify-between rounded-2xl px-6 py-8 sm:mx-8 lg:mx-0",
+                ? "relative bg-[radial-gradient(164.75%_100%_at_50%_0%,#334155_0%,#0F172A_48.73%)] "
+                : "bg-background",
+              "flex h-full flex-col justify-between rounded-2xl shadow-lg dark:shadow-[0_0_10px_2px_rgb(255,255,255,.1)] border-white px-6 py-8 sm:mx-8 lg:mx-0",
             )}
           >
             <div className="">

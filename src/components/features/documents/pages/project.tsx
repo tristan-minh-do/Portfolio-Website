@@ -439,7 +439,7 @@ export function ProjectDocuments() {
                       : "text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-100",
                   )}
                 >
-                  <span className="type-subcaption block">{item.kicker}</span>
+                  <span className="text-xs block">{item.kicker}</span>
                   <span className="block text-sm font-medium">{item.tab}</span>
                 </button>
               );

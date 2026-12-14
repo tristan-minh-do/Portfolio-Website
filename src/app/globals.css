@@ -36,6 +36,7 @@
 
   /* Match /about/work (cited) + original agency chrome */
   --background: #f7f7f7;
+  --background-dark: #0a0a0a;
   --foreground: #111111;
   --surface: #ffffff;
   --surface-muted: #f4f4f4;
@@ -88,6 +89,7 @@
   color-scheme: dark;
 
   --background: #0a0a0a;
+  --background-dark: #0a0a0a;
   --foreground: #ededed;
   --surface: #1a1a1a;
   --surface-muted: #131313;
@@ -137,6 +139,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-dark: var(--background-dark);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
@@ -245,6 +248,8 @@
   --font-dm-mono: var(--font-dm-mono);
 
   --animate-ripple: ripple var(--duration, 2s) ease calc(var(--i, 0) * 0.2s) infinite;
+  --animate-cell-ripple: cell-ripple var(--duration, 200ms) ease-out none 1
+    var(--delay, 0ms);
   --animate-first: moveVertical 30s ease infinite;
   --animate-second: moveInCircle 20s reverse infinite;
   --animate-third: moveInCircle 40s linear infinite;
@@ -298,6 +303,18 @@
       transform: translate(-50%, -50%) scale(0.9);
     }
   }
+
+  @keyframes cell-ripple {
+    0% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 0.4;
+    }
+  }
 }
 
 body {
@@ -320,10 +337,19 @@ body {
     letter-spacing: -0.02em;
   }
 
-  .type-h1,
+  .type-h1 {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 3rem !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.08 !important;
+    text-wrap: balance;
+    color: var(--type-heading);
+  }
+
   .type-h2 {
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-    font-size: 1.5rem !important;
+    font-size: 2.25rem !important;
     font-weight: 400 !important;
     letter-spacing: -0.02em !important;
     line-height: 1.15 !important;
@@ -362,6 +388,16 @@ body {
     color: var(--type-body);
   }
 
+  .card-p {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.85rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.5 !important;
+    text-wrap: pretty;
+    color: var(--type-muted);
+  }
+
   .type-caption {
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: 0.875rem !important;
@@ -372,12 +408,56 @@ body {
   }
 
   .type-subcaption {
+    position: relative;
+    z-index: 0;
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.25rem 0.625rem;
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: 0.75rem !important;
     font-weight: 400 !important;
     letter-spacing: 0 !important;
     line-height: 1.4 !important;
-    color: var(--type-muted);
+    color: transparent !important;
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent calc(50% - 0.75em),
+        var(--natural-white) calc(50%),
+        transparent calc(50% + 0.75em)
+      ),
+      linear-gradient(var(--type-muted), var(--type-muted));
+    background-size: 250% 100%, auto;
+    background-repeat: no-repeat, padding-box;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: type-subcaption-glimmer 3.2s linear infinite;
+  }
+
+  .type-subcaption::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgb(0 0 0/ 0.05);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05);
+  }
+
+  .dark .type-subcaption::before {
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .type-subcaption {
+      animation: none;
+      color: var(--type-muted) !important;
+      background-image: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
   }
 
   .type-button {
@@ -401,21 +481,47 @@ body {
   }
 
   @media (min-width: 768px) {
-    .type-h1,
+    .type-h1 {
+      font-size: 4rem !important;
+    }
+
     .type-h2 {
-      font-size: 2.25rem !important;
+      font-size: 2.65rem !important;
     }
 
     .type-p {
-      font-size: 1.125rem !important;
+      font-size: 1rem !important;
+    }
+
+    .card-p {
+      font-size: 0.87rem !important;
     }
   }
 
   @media (min-width: 1024px) {
-    .type-h1,
+    .type-h1 {
+      font-size: 5rem !important;
+    }
+
     .type-h2 {
       font-size: 3rem !important;
     }
+
+    .card-p {
+      font-size: 0.9rem !important;
+    }
+  }
+}
+
+@keyframes type-subcaption-glimmer {
+  0% {
+    background-position: 100% center;
+  }
+  38% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 0% center;
   }
 }
 

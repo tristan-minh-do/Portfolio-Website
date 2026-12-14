@@ -3,8 +3,9 @@ import { IconArrowRight, IconStarFilled } from "@tabler/icons-react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Fragment, useRef } from "react";
 import { cn } from "@/src/lib/utils";
-import { Button, EASE, LANDSCAPE_SRC, TOKENS } from "@/src/components/features/inference/ui";
+import { EASE, LANDSCAPE_SRC, TOKENS } from "@/src/components/features/inference/ui";
 import { Dashboard } from "@/src/components/features/inference/components";
+import { PillButton } from "@/src/components/ui/primitives/pill-button";
 
 const _NAV_LINKS = [
   { href: "#features", label: "Features" },
@@ -94,13 +95,15 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            {...reveal(0.65)}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.65 }}
             className="mt-10 flex flex-col items-center gap-6 sm:flex-row sm:gap-8"
           >
-            <Button href="#get-started" scheme="dark" size="lg" rounded>
+            <PillButton href="#get-started" tone="dark">
               Deploy a model
-              <IconArrowRight data-icon="inline-end" aria-hidden />
-            </Button>
+              <IconArrowRight className="size-4 shrink-0" aria-hidden />
+            </PillButton>
             <div className="flex items-center gap-3 text-left">
               <IconStarFilled
                 aria-hidden

@@ -6,6 +6,7 @@ import { citedTheme, citedTokens as TOKENS } from "@/src/theme";
 import { Fonts } from "@/src/components/features/ai-visibility/ui";
 import { NavBarAlt } from "@/src/components/layout/navbar";
 import { Footer } from "@/src/components/layout/footer";
+import { Container } from "@/src/components/features/agenforce/ui";
 import { HeroSectionWithHub } from "@/src/components/sections/hero";
 import StickyScrollRevealDemo from "@/src/components/ui/animation/sticky-scroll-reveal";
 import {
@@ -15,8 +16,60 @@ import {
   AnimatedBeamSingle } from "@/src/components/ui/animation/animated-beam";
 import CompareSliderDemo from "@/src/components/ui/data-display/compare-slider";
 import { PricingWithSwitch } from "@/src/components/sections/forms";
+import { RouteReady } from "@/src/components/ui/animation/page-loader";
 import { Hero } from "./hero";
 import { FeaturesTertiary } from "./features-tertiary";
+
+function SectionHeader({
+  id,
+  kicker,
+  title,
+  description,
+}: {
+  id?: string;
+  kicker: string;
+  title: string;
+  description?: string;
+}) {
+  return (
+    <header className="mx-auto max-w-2xl text-center">
+      <p className="type-subcaption">{kicker}</p>
+      <h2 id={id} className="type-h2 mt-1 text-pretty">{title}</h2>
+      {description ? (
+        <p className="type-p mt-2 max-w-100 justify-self-center text-(--muted) text-pretty">{description}</p>
+      ) : null}
+    </header>
+  );
+}
+
+function BeamCard({
+  title,
+  description,
+  children,
+  className,
+}: {
+  title: string;
+  description: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <article
+      className={cn(
+        "flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950",
+        className,
+      )}
+    >
+      <div className="flex min-h-0 flex-1 items-center justify-center px-4 pt-4">
+        {children}
+      </div>
+      <div className="px-6 pt-2 pb-8 text-center sm:px-8">
+        <h3 className="type-h3">{title}</h3>
+        <p className="card-p mx-auto mt-1 max-w-md text-pretty">{description}</p>
+      </div>
+    </article>
+  );
+}
 
 export function VibeDataPage() {
   return (
@@ -28,36 +81,106 @@ export function VibeDataPage() {
       <NavBarAlt />
       <Hero />
       <HeroSectionWithHub />
-      <StickyScrollRevealDemo />
 
-      {/* Research beams */}
-      <div className="min-h-dvh max-h-100dvh w-full grid grid-rows-3 grid-cols-1 lg:grid-cols-2 lg:grid-rows-2 lg-px:40">
-        <div className="lg:col-span-2 md:px-0  flex items-center flex-col justify-center md:mt-20 overflow-hidden" >
-          <AnimatedBeamDemo classNames="md:scale-[1.4]"/>
-          <h1 className="lg:pt-20 text-center type-h2 md:mt-0">Keep finished research</h1>
-          <p className=" text-center text-base text-pretty text-(--muted) md:text-lg font-medium sm:leading-7">Keep finished research</p>
-          <p className="mt-4 w-2/3 text-center text-[15px] leading-6 text-pretty text-(--muted) md:w-1/3 lg:w-1/4">Keep finished research helps you keep your research organized and easy to find. Keep your research organized and easy to find. Helps you keep your research organized and easy to find.</p>
-        </div>
-        <div className=" flex flex-col justify-start items-center pb-10">
-          <AnimatedBeamMultipleOutputDemo />
-          <p className="-mt-20 w-1/2 text-center text-[15px] leading-6 text-pretty text-(--muted)">Keep finished research helps you keep your research organized and easy to find. Keep your research organized and easy to find. Helps you keep your research organized and easy to find.</p>
-        </div>
-        <div className=" flex flex-col justify-center items-center">
-          <AnimatedBeamDouble />
-          <p className="w-1/2 text-center text-[15px] leading-6 text-pretty text-(--muted)">Keep finished research helps you keep your research organized and easy to find. Keep your research organized and easy to find. Helps you keep your research organized and easy to find.</p>
-          <AnimatedBeamSingle />
-        </div>
-      </div>
+      <section
+        id="workflow"
+        aria-labelledby="vibe-workflow-heading"
+        className="border-t border-neutral-200 py-16 sm:py-24 dark:border-neutral-800"
+      >
+        <Container>
+          <SectionHeader
+            id="vibe-workflow-heading"
+            kicker="Workflow"
+            title="How a note becomes a brief"
+            description="Scroll the cards. Each step stays in view while the work moves from a raw capture to something a writer can open."
+          />
+          <div className="mx-auto mt-10 max-w-5xl md:mt-14">
+            <StickyScrollRevealDemo />
+          </div>
+        </Container>
+      </section>
 
-      {/* Before / after */}
-      <div className="relative flex flex-col items-center justify-items-center min-h-dvh lg:mt-20">
-        <h2 className="px-5 pb-10 text-center type-h2">Comparing before and after states</h2>
-        <CompareSliderDemo />
-      </div>
+      <section
+        id="research"
+        aria-labelledby="vibe-research-heading"
+        className="border-t border-neutral-200 py-16 sm:py-24 dark:border-neutral-800"
+      >
+        <Container>
+          <SectionHeader
+            id="vibe-research-heading"
+            kicker="Research desk"
+            title="Keep finished research in one place"
+            description="Sources come in from the tools the team already uses. Folio files them once, then sends a brief back out."
+          />
+          <div className="mt-10 grid gap-6 md:mt-14 lg:grid-cols-2">
+            <BeamCard
+              className="lg:col-span-2"
+              title="Every source on one desk"
+              description="Drive, Docs, Notion, and chat land in the same stack, so a brief does not start with another round of interviews."
+            >
+              <AnimatedBeamDemo classNames="md:scale-[1.15]" />
+            </BeamCard>
+            <BeamCard
+              title="File once, send many ways"
+              description="A filed note can leave as a summary, a ticket, or a wiki draft without copying the same paragraph three times."
+            >
+              <AnimatedBeamMultipleOutputDemo className="h-[22rem] sm:h-[26rem]" />
+            </BeamCard>
+            <BeamCard
+              title="Ask, then send it back"
+              description="A person asks in plain words. The agent answers from the transcript, then hands the result to whoever owns the follow-up."
+            >
+              <div className="flex w-full flex-col items-center">
+                <AnimatedBeamDouble />
+                <AnimatedBeamSingle />
+              </div>
+            </BeamCard>
+          </div>
+        </Container>
+      </section>
 
-      <FeaturesTertiary />
-      <PricingWithSwitch />
+      <section
+        id="compare"
+        aria-labelledby="vibe-compare-heading"
+        className="border-t border-neutral-200 py-16 sm:py-24 dark:border-neutral-800"
+      >
+        <Container>
+          <SectionHeader
+            id="vibe-compare-heading"
+            kicker="Before and after"
+            title="Comparing before and after states"
+            description="Drag the divider to see the same page with the research already filed, instead of a wall of notes."
+          />
+          <div className="mt-10 md:mt-14">
+            <CompareSliderDemo />
+          </div>
+        </Container>
+      </section>
+
+      <section
+        id="guardrails"
+        aria-labelledby="vibe-guardrails-heading"
+        className="border-t border-neutral-200 dark:border-neutral-800"
+      >
+        <Container className="pt-16 sm:pt-24">
+          <SectionHeader
+            id="vibe-guardrails-heading"
+            kicker="Guardrails"
+            title="Approvals that keep you safe"
+            description="Agents can draft. People still decide what leaves the building."
+          />
+        </Container>
+        <FeaturesTertiary />
+      </section>
+
+      <section
+        id="pricing"
+        className="border-t border-neutral-200 dark:border-neutral-800"
+      >
+        <PricingWithSwitch />
+      </section>
       <Footer />
+      <RouteReady />
     </div>
   );
 }

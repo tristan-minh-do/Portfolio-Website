@@ -2,6 +2,7 @@
 
 import { Metering } from "@/src/components/features/inference/components";
 import { NavBar } from "@/src/components/layout/navbar";
+import { RouteReady } from "@/src/components/ui/animation/page-loader";
 
 import { Hero } from "./hero";
 import { Features } from "./features";
@@ -13,7 +14,7 @@ import { Footer } from "./footer";
 
 export function BlenderPluginPage() {
   return (
-    <div className="w-full bg-[#0a0a0a]">
+    <div className="w-full bg-[#0a0a0a] [&_h1]:text-white [&_h2]:text-white">
       <NavBar />
       <Hero />
       <Features />
@@ -23,6 +24,7 @@ export function BlenderPluginPage() {
       <Pricing />
       <Cta />
       <Footer />
+      <RouteReady />
     </div>
   );
 }

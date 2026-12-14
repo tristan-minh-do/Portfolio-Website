@@ -103,7 +103,7 @@ export const HeroParallax = ({
 export const Header = () => {
   return (
     <div className="max-w-7xl relative mx-auto py-20 md:py-40 px-4 w-full  left-0 top-0 z-1">
-      <h1 className={cn(projectIndexType.title, projectIndexType.titleColor)}>
+      <h1 className={cn("type-h1", projectIndexType.titleColor)}>
         The ultimate <br /> 
         <CanvasText
           text="development studio"

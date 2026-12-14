@@ -5,13 +5,15 @@ import { cn } from "@/src/lib/utils";
 /**
  * Site type scale from /about/work. CSS in globals.css locks size/weight.
  * Use these classes — do not invent heading sizes per page.
+ * `type-h1` is reserved for display heroes (blenderPlugin, webDev); use h2 elsewhere.
  */
 export const type = {
-  h1: "type-h1",
+  h1: "type-h2",
   h2: "type-h2",
   h3: "type-h3",
   h4: "type-h4",
   p: "type-p",
+  cardP: "card-p",
   subtitle: "type-subtitle",
   caption: "type-caption",
   subcaption: "type-subcaption",

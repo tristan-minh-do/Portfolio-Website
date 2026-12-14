@@ -8,6 +8,7 @@ import { ThemeProvider } from "next-themes";
 
 import { agencyTheme as THEME } from "@/src/theme";
 import { cn } from "@/src/lib/utils";
+import { PageLoaderProvider } from "@/src/components/ui/animation/page-loader";
 
 import "./globals.css";
 
@@ -49,7 +50,7 @@ export default function RootLayout({
       >
         <body className="bg-background text-foreground relative font-sans antialiased">
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true}>
-            {children}
+            <PageLoaderProvider>{children}</PageLoaderProvider>
           </ThemeProvider>
         </body>
       </html>

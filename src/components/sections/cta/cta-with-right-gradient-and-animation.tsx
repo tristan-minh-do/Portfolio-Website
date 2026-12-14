@@ -1,9 +1,10 @@
 "use client";
 
-import React, { CSSProperties, ReactNode } from "react";
+import React from "react";
 import { motion, useTransform, useMotionValue, useAnimationFrame, useReducedMotion } from "motion/react";
 
 import { cn } from "@/src/lib/utils";
+import { PillButton } from "@/src/components/ui/primitives/pill-button";
 
 type LogoNode = {
   name: string;
@@ -229,38 +230,31 @@ export function CTAWithRightGradientAndAnimation() {
     <section
       id="hiring"
       aria-labelledby="hiring-cta-heading"
-      className="overflow-visible bg-background py-16 scheme-light antialiased selection:bg-(--cta-ink)/10 selection:text-(--cta-ink) sm:py-20 [--cta-card:#ffffff] [--cta-ink:#1c1917] [--cta-muted:#78716c] [--cta-paper:#f5f5f4] dark:scheme-dark dark:[--cta-card:#1c1917] dark:[--cta-ink:#f5f5f4] dark:[--cta-muted:#a8a29e] dark:[--cta-paper:#0c0a09]"
+      className="overflow-visible bg-background py-16 scheme-light antialiased  sm:py-20 [--cta-card:#ffffff]  dark:scheme-dark dark:[--cta-card:#1c1917] "
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 overflow-visible rounded-[2rem] bg-(--cta-card) p-8 shadow-[0_0_0_1px_oklch(0.28_0.02_67/0.06),0_18px_50px_-20px_oklch(0.28_0.02_67/0.18)] sm:gap-12 sm:p-10 lg:grid-cols-[6fr_5fr] lg:gap-8 lg:p-14 dark:shadow-none dark:inset-ring dark:inset-ring-white/8">
+        <div className="grid items-center gap-10 overflow-visible rounded-[2rem] bg-background p-8 shadow-[0_0_0_1px_oklch(0.28_0.02_67/0.06),0_18px_50px_-20px_oklch(0.28_0.02_67/0.18)] sm:gap-12 sm:p-10 lg:grid-cols-[6fr_5fr] lg:gap-8 lg:p-14 dark:shadow-none dark:inset-ring dark:inset-ring-white/8">
           <div className="flex flex-col gap-6 sm:gap-7">
-            <p className="text-[0.6875rem] font-medium tracking-[0.18em] text-(--cta-muted) uppercase">
-              Recruiting
-            </p>
+            <p className="type-subcaption">Recruiting</p>
             <h2
               id="hiring-cta-heading"
               className="type-h2 max-w-[16ch] text-(--cta-ink)"
             >
               Keep every hire on one board
             </h2>
-            <div className="flex max-w-[48ch] flex-col gap-3 text-base text-pretty text-(--cta-muted) sm:text-sm sm:leading-6">
-              <p>
+            <div className="flex max-w-[48ch] flex-col gap-3">
+              <p className="type-p text-pretty">
                 Open a requisition in a day. Drop the sheet that only one
                 recruiter can read.
               </p>
-              <p>
+              <p className="type-p text-pretty">
                 Hiring managers, interviewers, and the tools they already use
                 sit in one place. Scorecards, feedback, and offer status stay
                 with the role.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <CtaButton href="#contact-sales" variant="outline">
-                Contact sales
-              </CtaButton>
-              <CtaButton href="#start-hiring" variant="solid">
-                Start hiring
-              </CtaButton>
+              <PillButton href="#contact-sales">Contact Sales</PillButton>
             </div>
           </div>
 

@@ -6,7 +6,7 @@ import React from "react";
 export default function TextAnimationBlurFadeInDemo() {
   return (
     <div className="mx-auto max-w-4xl p-4">
-      <Text className="mb-4 text-center type-h1">
+      <Text className="mb-4 text-center type-h2">
         Animations that stand out from the rest.
       </Text>
       <Text

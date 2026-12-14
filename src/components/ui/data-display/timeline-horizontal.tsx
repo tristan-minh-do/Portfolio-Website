@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/src/lib/utils";
-import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
+import { CarouselNav } from "@/src/components/ui/primitives/carousel-nav";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -224,26 +224,14 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
           <p className="text-sm tabular-nums text-neutral-500 dark:text-neutral-400" aria-live="polite">
             {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </p>
-          <div className="flex gap-2 overflow-visible p-1">
-            <button
-              type="button"
-              aria-label="Previous year"
-              disabled={active === 0}
-              onClick={() => go(active - 1)}
-              className="flex size-11 items-center justify-center rounded-full bg-white text-neutral-800 shadow-sm transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
-            >
-              <IconArrowLeft className="size-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next year"
-              disabled={active === count - 1}
-              onClick={() => go(active + 1)}
-              className="flex size-11 items-center justify-center rounded-full bg-white text-neutral-800 shadow-sm transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
-            >
-              <IconArrowRight className="size-5" />
-            </button>
-          </div>
+          <CarouselNav
+            onPrev={() => go(active - 1)}
+            onNext={() => go(active + 1)}
+            prevDisabled={active === 0}
+            nextDisabled={active === count - 1}
+            prevLabel="Previous year"
+            nextLabel="Next year"
+          />
         </div>
       </div>
     </section>

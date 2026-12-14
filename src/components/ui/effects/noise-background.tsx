@@ -228,14 +228,23 @@ const CTA_CLASS =
 export default function NoiseBackgroundDemo({
   href,
   label = "Start publishing →",
+  tone = "light",
   "aria-label": ariaLabel,
 }: {
   href?: string;
   label?: string;
+  /** Force the shared dark: chrome (ring + CTA) even when the site theme is light. */
+  tone?: "light" | "dark";
   "aria-label"?: string;
 } = {}) {
   return (
-    <div className="flex justify-center hover:scale-105 transition-all duration-200 ease-out cursor-pointer">
+    <div
+      className={cn(
+        "flex cursor-pointer justify-center transition-all duration-200 ease-out hover:scale-105",
+        // Local `.dark` so container + CTA use the same dark: styles as home.
+        tone === "dark" && "dark",
+      )}
+    >
       <NoiseBackground
         containerClassName="w-fit p-2 rounded-full mx-auto"
         gradientColors={[

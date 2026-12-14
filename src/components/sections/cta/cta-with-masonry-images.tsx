@@ -3,6 +3,7 @@
 import React from "react";
 
 import { IconArrowRight } from "@tabler/icons-react";
+import NoiseBackgroundDemo from "../../ui/effects/noise-background";
 
 const images = [
   {
@@ -38,14 +39,14 @@ export function CTAWithMasonryImages() {
         <h2 className="type-h2">
           Launch faster with production-ready UI blocks.
         </h2>
-        <p className="mt-6 max-w-lg text-base text-neutral-600 md:text-base dark:text-neutral-400">
+        <p className="type-p mt-6 max-w-lg">
           Ship polished landing pages in hours. Pick a block, customize it, and
           move from idea to launch without rebuilding layout primitives.
         </p>
-        <button className="group mt-8 flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 font-medium text-white shadow-[0px_0px_10px_0px_rgba(255,255,255,0.2)_inset] ring ring-white/20 ring-offset-2 ring-offset-blue-700 transition-all duration-200 ring-inset hover:shadow-[0px_0px_20px_0px_rgba(255,255,255,0.35)_inset] hover:ring-white/40 active:scale-98 dark:bg-blue-500 dark:ring-offset-blue-600">
-          <span>Get all CTA blocks</span>
-          <IconArrowRight className="mt-0.5 h-4 w-4 text-white transition-transform duration-200 group-hover:translate-x-1" />
-        </button>
+        <div className="justify-self-start mt-10">
+          <NoiseBackgroundDemo />
+        </div>
+
       </div>
 
       <div className="relative max-h-140 overflow-hidden rounded-2xl bg-white/60 mask-t-from-50% mask-b-from-50% p-3 dark:bg-neutral-950/50">

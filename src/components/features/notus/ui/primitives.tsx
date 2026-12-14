@@ -84,20 +84,13 @@ function TextShimmerCore({
 export const ShimmerText = React.memo(TextShimmerCore);
 
 export const Badge = ({ text }: { text: string }) => {
-  return (
-    <ShimmerText
-      duration={1.2}
-      className="text-sm font-normal [--base-color:var(--color-brand)] [--base-gradient-color:var(--color-white)] dark:[--base-color:var(--color-brand)] dark:[--base-gradient-color:var(--color-white)]"
-    >
-      {text}
-    </ShimmerText>
-  );
+  return <p className="type-subcaption">{text}</p>;
 };
 
 export const SubHeading = ({
   children,
   className,
-  as: Component = "h2",
+  as: Component = "p",
 }: {
   children: React.ReactNode;
   className?: string;
@@ -105,10 +98,7 @@ export const SubHeading = ({
 }) => {
   return (
     <Component
-      className={cn(
-        "text-center text-sm font-medium tracking-tight text-gray-600 md:text-sm lg:text-base dark:text-gray-300",
-        className,
-      )}
+      className={cn("type-p mx-auto max-w-lg text-center", className)}
     >
       {children}
     </Component>

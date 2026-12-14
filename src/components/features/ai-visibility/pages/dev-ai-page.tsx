@@ -7,6 +7,7 @@ import { NavBar } from "@/src/components/layout/navbar";
 import { Footer } from "@/src/components/layout/footer";
 
 import { HeroWithGeneratedPrompt } from "@/src/components/sections/hero";
+import { RouteReady } from "@/src/components/ui/animation/page-loader";
 import { ProductPanel } from "./product-panel";
 import { Testimonials } from "./testimonials";
 import { Answers } from "./answers";
@@ -26,6 +27,7 @@ export function DevAIPage() {
       <ProductPanel />
       <Testimonials />
       <Footer />
+      <RouteReady />
     </div>
   );
 }

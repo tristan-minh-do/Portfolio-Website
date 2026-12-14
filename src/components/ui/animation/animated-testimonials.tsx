@@ -1,7 +1,7 @@
 "use client";
-import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
+import { CarouselNav } from "@/src/components/ui/primitives/carousel-nav";
 
 type Testimonial = {
   quote: string;
@@ -117,7 +117,7 @@ export const AnimatedTestimonials = ({
             <p className="type-caption">
               {testimonials[active].designation}
             </p>
-            <motion.p className="type-p mt-8">
+            <motion.p className="type-p mt-8 text-pretty">
               {testimonials[active].quote.split(" ").map((word, index) => (
                 <motion.span
                   key={index}
@@ -143,20 +143,13 @@ export const AnimatedTestimonials = ({
               ))}
             </motion.p>
           </motion.div>
-          <div className="flex gap-4 pt-12 md:pt-0">
-            <button
-              onClick={handlePrev}
-              className="group/button flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 dark:bg-neutral-800"
-            >
-              <IconArrowLeft className="h-5 w-5 text-black transition-transform duration-300 group-hover/button:rotate-12 dark:text-neutral-400" />
-            </button>
-            <button
-              onClick={handleNext}
-              className="group/button flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 dark:bg-neutral-800"
-            >
-              <IconArrowRight className="h-5 w-5 text-black transition-transform duration-300 group-hover/button:-rotate-12 dark:text-neutral-400" />
-            </button>
-          </div>
+          <CarouselNav
+            onPrev={handlePrev}
+            onNext={handleNext}
+            prevLabel="Previous testimonial"
+            nextLabel="Next testimonial"
+            className="pt-12 md:pt-5 lg:pt-0"
+          />
         </div>
       </div>
     </div>

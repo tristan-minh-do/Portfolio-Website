@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
-import { Container, Heading, Subheading, Button, GradientDivider } from "@/src/components/features/agenforce/ui";
-import Link from "next/link";
+import { Container, Heading, Subheading, GradientDivider } from "@/src/components/features/agenforce/ui";
 import { LandingImages } from "@/src/components/features/agenforce/components";
+import { PillButton } from "@/src/components/ui/primitives/pill-button";
 
 export const Hero = () => {
   return (
@@ -19,11 +19,11 @@ export const Hero = () => {
           Deploy AI agents that plan, act through your tools, and report
           outcomes—without changing how your teams work.
         </Subheading>
-        <div className="flex items-center gap-6">
-          <Button className="shadow-brand">Start your free trial</Button>
-          <Button asChild variant="outline">
-            <Link href="#">View role based demos</Link>
-          </Button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <PillButton href="#">Start your free trial</PillButton>
+          <PillButton href="#" variant="outline">
+            View role based demos
+          </PillButton>
         </div>
         <LandingImages />
       </Container>

@@ -395,17 +395,8 @@ const AssistantMessage = ({
 
 export const NativeToolsIntegrationSkeleton = () => {
   return (
-    <>
-      <div className="relative mx-auto my-24 h-full w-full scale-[2] sm:scale-[1.5] md:scale-[1.2] lg:hidden">
-        <Image
-          src="/illustrations/native-tools-integration.svg"
-          alt="Native Tools Integration"
-          width={1200}
-          height={1200}
-          className="dark:invert dark:filter"
-        />
-      </div>
-      <motion.div className="relative mx-auto my-12 hidden h-full max-h-70 min-h-80 max-w-[67rem] grid-cols-2 p-4 lg:grid">
+    <div className="relative mx-auto mt-8 w-full overflow-hidden max-lg:h-[7rem] sm:max-lg:h-[11rem] md:max-lg:h-[14rem] lg:mt-12 lg:h-auto lg:overflow-visible">
+      <motion.div className="relative mx-auto grid h-80 w-[67rem] origin-top grid-cols-2 p-4 max-lg:left-1/2 max-lg:-translate-x-1/2 max-lg:scale-[0.34] sm:max-lg:scale-[0.55] md:max-lg:scale-[0.7] lg:my-12 lg:h-full lg:max-h-70 lg:min-h-80 lg:w-full lg:max-w-[67rem] lg:translate-x-0 lg:scale-100">
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-10">
             <TextIconBlock icon={<WindowIcon />} text="Meeting Summarizer">
@@ -448,7 +439,7 @@ export const NativeToolsIntegrationSkeleton = () => {
           <IconBlock icon={<OpenAILogo className="size-6" />} />
         </div>
       </motion.div>
-    </>
+    </div>
   );
 };
 const VerticalLine = (

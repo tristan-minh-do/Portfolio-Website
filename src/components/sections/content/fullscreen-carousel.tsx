@@ -4,7 +4,8 @@ import React, { useEffect, useState, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
 import { cn } from "@/src/lib/utils";
 
-import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
+import { CarouselNav } from "@/src/components/ui/primitives/carousel-nav";
+import { PageHeader } from "@/src/components/features/agency/ui";
 import { Globe } from "@/src/components/ui/data-display/globe";
 import { Ripple } from "@/src/components/ui/effects/ripple";
 import { ShootingStars } from "@/src/components/ui/effects/shooting-stars";
@@ -87,9 +88,9 @@ export function FullscreenCarousel() {
       <div className="absolute inset-0 overflow-visible">
         <StarsBackground className="pointer-events-none" />
         <ShootingStars className="pointer-events-none" />
-        <span className="type-deco pointer-events-none absolute top-25 left-1/2 z-0 -translate-x-1/2 bg-linear-to-b from-black to-gray-300/80 bg-clip-text text-center text-7xl leading-none font-bold whitespace-pre-wrap text-transparent sm:text-8xl dark:from-white dark:to-slate-900/10">
-          Globe
-        </span>
+        <PageHeader className="pointer-events-none top-16 left-1/2 z-0 w-max -translate-x-1/2 md:top-20 lg:top-8">
+          Global
+        </PageHeader>
         <div className="absolute top-28 left-1/2 z-10 aspect-square w-full max-w-150 -translate-x-1/2">
           <Ripple className="![mask-image:none]" mainCircleSize={550} numCircles={6} mainCircleOpacity={0.1}/>
           <Globe />
@@ -131,24 +132,12 @@ export function FullscreenCarousel() {
               />
             ))}
           </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              aria-label="Previous slide"
-              onClick={() => go(index - 1)}
-              className="hover:bg-white/20 dark:bg-white/10 dark:hover:bg-white/20 bg-white shadow-sm flex size-11 items-center justify-center rounded-full backdrop-blur-md"
-            >
-              <IconArrowLeft className="size-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next slide"
-              onClick={() => go(index + 1)}
-              className="hover:bg-white/20 dark:bg-white/10 dark:hover:bg-white/20 bg-white shadow-sm flex size-11 items-center justify-center rounded-full backdrop-blur-md"
-            >
-              <IconArrowRight className="size-5" />
-            </button>
-          </div>
+          <CarouselNav
+            onPrev={() => go(index - 1)}
+            onNext={() => go(index + 1)}
+            prevLabel="Previous slide"
+            nextLabel="Next slide"
+          />
         </div>
       </div>
     </section>

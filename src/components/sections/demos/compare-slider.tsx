@@ -345,8 +345,8 @@ export function CompareSliderDemo(props: Partial<Parameters<typeof CompareSlider
     <div className="absolute inset-0 flex items-center justify-center overflow-visible p-6 [container-type:size]">
       <CompareSlider
         label="Compare two landing pages"
-        before={<Shot src={asset("product-og.jpg")} alt="A product landing page" />}
-        after={<Shot src={asset("inference-og.webp")} alt="An inference landing page" />}
+        before={<Shot src={asset("product-landing-page-og.jpg")} alt="A product landing page" />}
+        after={<Shot src={asset("inference-landing-page-og.webp")} alt="An inference landing page" />}
         {...props}
       />
     </div>

@@ -25,7 +25,7 @@ export const GoogleGeminiEffect = ({
     <div className={cn("sticky top-40", className)}>
       <p
         className={cn(
-          "type-h1 pb-1 text-center md:pb-4",
+          "type-h2 pb-1 text-center md:pb-4",
           title
             ? "bg-gradient-to-b from-neutral-100 to-neutral-300 bg-clip-text text-transparent"
             : "text-neutral-200",
@@ -58,7 +58,7 @@ export const GoogleGeminiEffect = ({
           <div className="absolute top-0 left-[30%] h-px w-2/5 bg-gradient-to-r from-transparent via-sky-500 to-transparent md:left-1/4 md:w-1/2" />
         </div>
         <div className="relative z-30 flex justify-center -mt-5">
-          <PillButton href="#start" className="pointer-events-auto">
+          <PillButton href="#start" tone="dark" className="pointer-events-auto">
             Check your visibility
           </PillButton>
         </div>

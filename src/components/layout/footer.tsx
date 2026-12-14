@@ -2,8 +2,8 @@ import Link from "next/link";
 
 import { Container } from "@/src/components/features/agency/ui";
 import { CopyRightIcon, Instagram, LinkedIn, XformerlyTwitter } from "@/src/components/features/agency/ui";
-import { Button } from "@/src/components/features/agency/ui";
 import { Logo } from "@/src/components/features/agency/ui";
+import { BorderBeam } from "@/src/components/ui/effects/border-beam";
 
 const data = {
   Home: [
@@ -73,8 +73,15 @@ export const Footer = () => {
               <span className="type-caption">
                 We design and build websites that drive results
               </span>
-              <div>
-                <Button text="Get started" />
+              <div className="w-fit">
+                <BorderBeam>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center rounded-full bg-white/10 px-5 py-2 text-[13px] font-medium text-white ring-1 ring-white/15 backdrop-blur-sm transition-colors duration-150 hover:bg-white/15"
+                  >
+                    Contact me
+                  </Link>
+                </BorderBeam>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-0">

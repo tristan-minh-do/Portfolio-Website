@@ -12,7 +12,7 @@ export const BentoTwo = ({ disabelHeader = false }: { disabelHeader?: boolean })
       <Container className="flex flex-col gap-15 py-20 md:py-30">
         {!disabelHeader && (
           <h2 className="text-left type-h2">
-            Scaling Successful Companies
+            Scaling successful companies
           </h2>
         )}
         <div
