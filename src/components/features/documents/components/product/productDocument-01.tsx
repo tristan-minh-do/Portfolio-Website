@@ -121,7 +121,7 @@ export function PulseDocument() {
           <h2 className="mt-4 type-h2">
             The deploy was a second job
           </h2>
-          <div className="mt-8 space-y-6 text-[1.0625rem] leading-8 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-8 space-y-6 type-p text-neutral-600 dark:text-neutral-300">
             <p>
               A push was supposed to finish the work. For the people we watched, it opened another task: pick a region, read a log, and fix a sentence on the page that still described the last version.
             </p>
@@ -175,7 +175,7 @@ export function PulseDocument() {
           <h2 className="mt-4 type-h2">
             Where people stopped
           </h2>
-          <div className="mt-8 space-y-6 text-[1.0625rem] leading-8 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-8 space-y-6 type-p text-neutral-600 dark:text-neutral-300">
             <p>
               Five people who had shipped something in the last month deployed a sample app while talking. The transcript was less useful than the places they went quiet.
             </p>
@@ -185,7 +185,7 @@ export function PulseDocument() {
               <p className="type-subcaption">
                 Region
               </p>
-              <p className="mt-2 text-[1.0625rem] leading-8 text-neutral-700 dark:text-neutral-200">
+              <p className="mt-2 type-p text-neutral-700 dark:text-neutral-200">
                 The picker came before anything was live. Nobody could say what a visitor would gain from the choice, so they took the first row and then worried they had guessed.
               </p>
             </li>
@@ -193,7 +193,7 @@ export function PulseDocument() {
               <p className="type-subcaption">
                 Done
               </p>
-              <p className="mt-2 text-[1.0625rem] leading-8 text-neutral-700 dark:text-neutral-200">
+              <p className="mt-2 type-p text-neutral-700 dark:text-neutral-200">
                 The success line said the site was live, then offered four next steps. People asked which one meant they could close the tab.
               </p>
             </li>
@@ -201,7 +201,7 @@ export function PulseDocument() {
               <p className="type-subcaption">
                 Copy
               </p>
-              <p className="mt-2 text-[1.0625rem] leading-8 text-neutral-700 dark:text-neutral-200">
+              <p className="mt-2 type-p text-neutral-700 dark:text-neutral-200">
                 Empty states explained the product in a paragraph. People skipped the paragraph and looked for a command they already knew.
               </p>
             </li>
@@ -249,7 +249,7 @@ export function PulseDocument() {
           <h2 className="mt-4 type-h2">
             What stayed in front
           </h2>
-          <div className="mt-8 space-y-6 text-[1.0625rem] leading-8 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-8 space-y-6 type-p text-neutral-600 dark:text-neutral-300">
             <p>
               The path on the cover is the decision: add, commit, push, live. Region and generated copy are still in the product. They wait until someone asks.
             </p>

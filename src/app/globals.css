@@ -77,6 +77,9 @@
   --type-heading: #404040;
   --type-body: #525252;
   --type-muted: #737373;
+  --type-nav: #171717;
+  --type-subnav: #171717;
+  --type-nav-caption: var(--muted);
 
   --divide: var(--color-gray-300);
   --canvas: var(--color-neutral-400);
@@ -129,6 +132,9 @@
   --type-heading: #d4d4d4;
   --type-body: #a3a3a3;
   --type-muted: #a3a3a3;
+  --type-nav: #ffffff;
+  --type-subnav: #ffffff;
+  --type-nav-caption: var(--muted);
 
   --divide: var(--color-neutral-800);
   --canvas: var(--color-neutral-200);
@@ -413,6 +419,7 @@ body {
     display: inline-block;
     width: fit-content;
     max-width: 100%;
+    padding: 0.25rem 0.625rem;
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: 0.75rem !important;
     font-weight: 400 !important;
@@ -434,6 +441,21 @@ body {
     animation: type-subcaption-glimmer 3.2s linear infinite;
   }
 
+  .type-subcaption::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.05);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05);
+  }
+
+  .dark .type-subcaption::before {
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .type-subcaption {
       animation: none;
@@ -451,7 +473,7 @@ body {
     font-weight: 400 !important;
     letter-spacing: 0 !important;
     line-height: 1.4 !important;
-    color: var(--type-muted);
+    color: var(--type-nav-caption);
   }
 
   .type-button {
@@ -468,6 +490,16 @@ body {
     font-weight: 400 !important;
     letter-spacing: 0 !important;
     line-height: 1.1 !important;
+    color: var(--type-nav);
+  }
+
+  .type-subnav {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.8rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.2 !important;
+    color: var(--type-subnav);
   }
 
   .type-deco {
@@ -489,6 +521,11 @@ body {
 
     .card-p {
       font-size: 0.87rem !important;
+    }
+
+    .type-subnav {
+      font-size: 0.875rem !important;
+      line-height: 1.1 !important;
     }
   }
 

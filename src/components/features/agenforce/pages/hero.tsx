@@ -15,7 +15,7 @@ export const Hero = () => {
           Agents that do the work <br /> Approvals that keep you safe.
         </Heading>
 
-        <Subheading className="max-w-[46ch] py-8 text-base text-pretty text-(--muted) sm:text-[1.0625rem] sm:leading-7 md:text-[1.0625rem] dark:text-(--muted)">
+        <Subheading className="max-w-[46ch] mt-2 mb-5 text-pretty text-(--muted)">
           Deploy AI agents that plan, act through your tools, and report
           outcomes—without changing how your teams work.
         </Subheading>

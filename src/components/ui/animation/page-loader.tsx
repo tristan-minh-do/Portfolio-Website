@@ -125,8 +125,6 @@ function PageLoaderFrame({
   className?: string;
   label?: string | null;
 }) {
-  const reduce = useReducedMotion();
-
   return (
     <div
       role="status"
@@ -134,16 +132,10 @@ function PageLoaderFrame({
       aria-busy="true"
       aria-label={label?.trim() || "Loading"}
       className={cn(
-        "flex size-full items-center justify-center overflow-hidden bg-background/78 backdrop-blur-2xl",
+        "flex size-full items-center justify-center overflow-hidden bg-background/40 backdrop-blur-xl",
         className,
       )}
     >
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_42%,color-mix(in_oklab,var(--foreground)_8%,transparent),transparent_70%)]"
-        animate={reduce ? undefined : { opacity: [0.55, 0.9, 0.55] }}
-        transition={{ duration: 3.2, ease: "easeInOut", repeat: Infinity }}
-      />
       <div className="relative flex flex-col items-center gap-5">
         <LoaderMark />
         <LoaderStatus label={label} />

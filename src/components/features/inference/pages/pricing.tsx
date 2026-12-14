@@ -141,10 +141,11 @@ export function Pricing() {
     <Section id="pricing" labelledBy={`${id}-heading`} className="pb-10 lg:pb-20">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col items-center text-center">
-          <h2 id={`${id}-heading`} className="type-h2">
+          <p className="type-subcaption">Plans</p>
+          <h2 id={`${id}-heading`} className="type-h2 mt-1">
             Pricing
           </h2>
-          <p className="mt-5 max-w-[44ch] text-lg text-pretty text-(--paper)/60">
+          <p className="type-p mt-5 max-w-[44ch] text-(--paper)/60">
             Start free, pay for the tokens you serve, and reserve GPUs when your traffic is steady.
           </p>
           <BillingToggle billing={billing} onChange={setBilling} reduceMotion={reduceMotion} />
@@ -300,7 +301,7 @@ function PlanCard({ plan, billing, reduceMotion }: { plan: Plan; billing: Billin
             )}
           </AnimatePresence>
         </div>
-        <p className="mt-1.5 min-h-10 text-sm text-pretty text-(--paper)/50">{plan.blurb}</p>
+        <p className="type-p mt-1.5 min-h-10 text-(--paper)/50">{plan.blurb}</p>
         <p className="mt-6 text-4xl font-medium tracking-tight tabular-nums">
           <RollingNumber value={plan.price[billing]} reduceMotion={reduceMotion} />
         </p>
@@ -310,7 +311,7 @@ function PlanCard({ plan, billing, reduceMotion }: { plan: Plan; billing: Billin
       </div>
 
       <div className="flex flex-1 flex-col px-4 pt-5 pb-4">
-        <p className="text-sm text-(--paper)/55">{plan.intro}</p>
+        <p className="type-p text-(--paper)/55">{plan.intro}</p>
         <ul role="list" className="mt-3 flex-1 space-y-2.5">
           {plan.features.map((feature) => (
             <li key={feature.label} className="flex items-center gap-2.5 text-sm text-(--paper)/75">

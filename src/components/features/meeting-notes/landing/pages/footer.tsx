@@ -47,7 +47,7 @@ export function Footer() {
               markClassName="size-7"
             />
           </a>
-          <p className="max-w-[34ch] text-(--m-muted)">
+          <p className="type-p max-w-[34ch] text-(--m-muted)">
             Meeting notes that write themselves, on your own Mac.
           </p>
         </div>

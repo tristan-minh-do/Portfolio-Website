@@ -20,6 +20,7 @@ export const type = {
   navCaption: "type-nav-caption",
   button: "type-button",
   nav: "type-nav",
+  subnav: "type-subnav",
 } as const;
 
 export const projectIndexType = {

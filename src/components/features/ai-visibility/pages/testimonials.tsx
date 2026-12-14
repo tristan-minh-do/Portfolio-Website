@@ -134,7 +134,7 @@ function QuoteTile({ quote, index }: { quote: Quote; index: number }) {
         <blockquote
           className={cn(
             "space-y-3 text-pretty",
-            featured ? "mt-7 text-xl leading-[1.45] tracking-[-0.01em] text-white" : "text-[15px] leading-7 text-(--body)",
+            featured ? "mt-7 text-xl leading-[1.45] tracking-[-0.01em] text-white" : "type-p text-(--body)",
           )}
         >
           {quote.body.map((p) => (
@@ -171,9 +171,7 @@ export function Testimonials() {
     <section aria-labelledby="quotes-title" className="z-0 px-4 py-28 sm:px-6 sm:py-36">
       <div className="mx-auto max-w-[1120px]">
         <div className="flex flex-col items-center text-center">
-          <p className="rounded-full bg-(--panel) px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-(--muted) uppercase">
-            Customers
-          </p>
+          <p className="type-subcaption">Customers</p>
           <h2
             id="quotes-title"
             className={cn(projectIndexType.title, projectIndexType.titleColor, "mt-5")}

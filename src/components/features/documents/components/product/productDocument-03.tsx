@@ -119,7 +119,7 @@ export function UrboristDocument() {
           <h2 className="mt-4 type-h2">
             The page introduced the company
           </h2>
-          <div className="mt-8 space-y-6 text-[1.0625rem] leading-8 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-8 space-y-6 type-p text-neutral-600 dark:text-neutral-300">
             <p>
               The first version opened with a name and a sentence about the team. Visitors who already knew they needed the product scrolled, looking for what they could do.
             </p>
@@ -171,7 +171,7 @@ export function UrboristDocument() {
           <h2 className="mt-4 type-h2">
             Where the reading stopped
           </h2>
-          <div className="mt-8 space-y-6 text-[1.0625rem] leading-8 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-8 space-y-6 type-p text-neutral-600 dark:text-neutral-300">
             <p>
               Eight people read the draft on a laptop, from the first line until they clicked or left. We wrote down the last sentence each person could repeat.
             </p>
@@ -181,7 +181,7 @@ export function UrboristDocument() {
               <p className="type-subcaption">
                 Opening
               </p>
-              <p className="mt-2 text-[1.0625rem] leading-8 text-neutral-700 dark:text-neutral-200">
+              <p className="mt-2 type-p text-neutral-700 dark:text-neutral-200">
                 People could repeat the company name. They could not repeat what the product did. The sentence they needed sat under a heading called Platform.
               </p>
             </li>
@@ -189,7 +189,7 @@ export function UrboristDocument() {
               <p className="type-subcaption">
                 Proof
               </p>
-              <p className="mt-2 text-[1.0625rem] leading-8 text-neutral-700 dark:text-neutral-200">
+              <p className="mt-2 type-p text-neutral-700 dark:text-neutral-200">
                 A logo row at the bottom was remembered as decoration. A number placed beside the claim it supported was repeated back.
               </p>
             </li>
@@ -197,7 +197,7 @@ export function UrboristDocument() {
               <p className="type-subcaption">
                 Close
               </p>
-              <p className="mt-2 text-[1.0625rem] leading-8 text-neutral-700 dark:text-neutral-200">
+              <p className="mt-2 type-p text-neutral-700 dark:text-neutral-200">
                 The final screen introduced a second product. Two people asked if they had scrolled into a different site.
               </p>
             </li>
@@ -245,7 +245,7 @@ export function UrboristDocument() {
           <h2 className="mt-4 type-h2">
             One path through the page
           </h2>
-          <div className="mt-8 space-y-6 text-[1.0625rem] leading-8 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-8 space-y-6 type-p text-neutral-600 dark:text-neutral-300">
             <p>
               The first screen states the outcome. The name of the company waits until there is a reason to care who made it.
             </p>

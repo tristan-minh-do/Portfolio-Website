@@ -298,16 +298,14 @@ export function Features() {
   return (
     <section id="features" aria-labelledby="features-title" className="relative z-10 scroll-mt-20 px-4 pt-20 sm:px-6 md:pt-20">
       <div className="mx-auto flex max-w-[1080px] flex-col items-center text-center">
-        <p className="rounded-full bg-(--panel) px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-(--muted) uppercase">
-          Features
-        </p>
+        <p className="type-subcaption">Features</p>
         <h2
           id="features-title"
           className="mt-5 type-h2"
         >
           See what AI tells your buyers
         </h2>
-        <p className="mt-5 max-w-[46ch] text-base text-pretty text-(--muted) sm:text-[1.0625rem] sm:leading-7">
+        <p className="type-p mt-5 max-w-[46ch] text-(--muted)">
           Cited asks the questions your customers ask, in every major engine, every day. Then it shows you what to fix
           so the answer names you.
         </p>
@@ -351,7 +349,7 @@ export function Features() {
               />
               <p
                 className={cn(
-                  "relative z-10 mx-auto max-w-[40ch] text-[15px] leading-6 text-pretty",
+                  "type-p relative z-10 mx-auto max-w-[40ch]",
                   dark ? "text-[#a3a3a3]" : "text-(--muted)",
                 )}
               >

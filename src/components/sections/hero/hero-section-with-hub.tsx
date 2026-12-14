@@ -591,9 +591,10 @@ export function HeroSectionWithHub() {
           className="relative px-4 pt-16 sm:px-6 sm:pt-24"
         >
           <div className="flex flex-col items-center">
+            <p className="type-subcaption">Overview</p>
             <h1
               id="folio-hero-heading"
-              className="text-center type-h2"
+              className="type-h2 mt-1 text-center"
             >
               Keep finished research
               <br />

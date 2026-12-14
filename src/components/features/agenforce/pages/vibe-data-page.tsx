@@ -20,6 +20,16 @@ import { RouteReady } from "@/src/components/ui/animation/page-loader";
 import { Hero } from "./hero";
 import { FeaturesTertiary } from "./features-tertiary";
 
+/** Full-bleed on small screens; capped to Container width from md up. */
+function SectionRule() {
+  return (
+    <div
+      aria-hidden
+      className="mx-auto h-px w-full bg-neutral-200 dark:bg-neutral-800 md:max-w-7xl"
+    />
+  );
+}
+
 function SectionHeader({
   id,
   kicker,
@@ -83,10 +93,11 @@ export function VibeDataPage() {
       <Hero />
       <HeroSectionWithHub />
 
+      <SectionRule />
       <section
         id="workflow"
         aria-labelledby="vibe-workflow-heading"
-        className="border-t border-neutral-200 py-16 sm:py-24 dark:border-neutral-800"
+        className="py-16 sm:py-24"
       >
         <Container>
           <SectionHeader
@@ -101,10 +112,11 @@ export function VibeDataPage() {
         </Container>
       </section>
 
+      <SectionRule />
       <section
         id="research"
         aria-labelledby="vibe-research-heading"
-        className="border-t border-neutral-200 py-16 sm:py-24 dark:border-neutral-800"
+        className="py-16 sm:py-24"
       >
         <Container>
           <SectionHeader
@@ -140,10 +152,11 @@ export function VibeDataPage() {
         </Container>
       </section>
 
+      <SectionRule />
       <section
         id="compare"
         aria-labelledby="vibe-compare-heading"
-        className="border-t border-neutral-200 py-16 sm:py-24 dark:border-neutral-800"
+        className="py-16 sm:py-24"
       >
         <Container>
           <SectionHeader
@@ -158,11 +171,8 @@ export function VibeDataPage() {
         </Container>
       </section>
 
-      <section
-        id="guardrails"
-        aria-labelledby="vibe-guardrails-heading"
-        className="border-t border-neutral-200 dark:border-neutral-800"
-      >
+      <SectionRule />
+      <section id="guardrails" aria-labelledby="vibe-guardrails-heading">
         <Container className="pt-16 sm:pt-24">
           <SectionHeader
             id="vibe-guardrails-heading"
@@ -174,10 +184,8 @@ export function VibeDataPage() {
         <FeaturesTertiary />
       </section>
 
-      <section
-        id="pricing"
-        className="border-t border-neutral-200 dark:border-neutral-800"
-      >
+      <SectionRule />
+      <section id="pricing">
         <PricingWithSwitch />
       </section>
       </main>

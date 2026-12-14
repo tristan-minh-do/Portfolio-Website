@@ -119,7 +119,7 @@ export const MobileNavbar = ({ navItems }: { navItems: NavBarItemData[] }) => {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className="fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden bg-white text-xl text-zinc-600 dark:bg-black"
+            className="fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden bg-white text-xl text-zinc-600 dark:bg-black dark:text-white"
           >
             <div className="flex w-full shrink-0 items-center justify-between px-5 pt-5">
               <div className="text-black dark:text-white">
@@ -140,7 +140,7 @@ export const MobileNavbar = ({ navItems }: { navItems: NavBarItemData[] }) => {
               </div>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <div className="flex flex-col items-start justify-start gap-[14px] px-8 pt-10">
                 {navItems.map((navItem, idx) => (
                   <MobileNavEntry
@@ -151,12 +151,12 @@ export const MobileNavbar = ({ navItems }: { navItems: NavBarItemData[] }) => {
                 ))}
               </div>
 
-              <div className="flex w-full flex-row items-start gap-2.5 px-8 py-4">
-                <Button as={Link} href="/signup">
+              <div className="mt-auto flex w-full flex-row justify-between gap-3 px-8 py-4">
+                <Button as={Link} href="/signup" className="w-full">
                   Sign Up
                 </Button>
 
-                <Button variant="simple" as={Link} href="/auth">
+                <Button variant="simple" as={Link} href="/auth" className="w-full">
                   Login
                 </Button>
               </div>
@@ -213,7 +213,7 @@ export const MobileNavbarAlt = ({ navItems }: { navItems: NavBarItemData[] }) =>
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className="fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden bg-white text-xl text-zinc-600 dark:bg-black"
+            className="fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden bg-white text-xl text-zinc-600 dark:bg-black dark:text-white"
           >
             <div className="flex w-full shrink-0 items-center justify-between px-5 pt-5">
               <div className="text-black dark:text-white">
@@ -234,7 +234,7 @@ export const MobileNavbarAlt = ({ navItems }: { navItems: NavBarItemData[] }) =>
               </div>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <div className="flex flex-col items-start justify-start gap-[14px] px-8 pt-10">
                 {navItems.map((navItem, idx) => (
                   <MobileNavEntry
@@ -245,12 +245,12 @@ export const MobileNavbarAlt = ({ navItems }: { navItems: NavBarItemData[] }) =>
                 ))}
               </div>
 
-              <div className="flex w-full flex-row items-start gap-2.5 px-8 py-4">
-                <Button as={Link} href="/signup">
+              <div className="mt-auto flex w-full flex-row justify-between gap-3 px-8 py-4">
+                <Button as={Link} href="/signup" className="w-full">
                   Sign Up
                 </Button>
 
-                <Button variant="simple" as={Link} href="/auth">
+                <Button variant="simple" as={Link} href="/auth" className="w-full">
                   Login
                 </Button>
               </div>

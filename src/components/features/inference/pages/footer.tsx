@@ -55,7 +55,7 @@ export function Footer() {
               <KestrelMark className="size-7" />
               <span className="text-lg font-semibold tracking-tight">Kestrel</span>
             </Link>
-            <p className="mt-4 max-w-[30ch] text-base text-pretty text-(--paper)/50 sm:text-sm">
+            <p className="type-p mt-4 max-w-[30ch] text-(--paper)/50">
               Fast inference for open models, served close to every user.
             </p>
           </div>

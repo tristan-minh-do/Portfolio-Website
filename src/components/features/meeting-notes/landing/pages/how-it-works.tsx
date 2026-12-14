@@ -426,7 +426,7 @@ export function HowItWorks() {
                 <span className="mt-2 text-[0.9375rem] font-semibold text-(--m-ink)">
                   {step.title}
                 </span>
-                <span className="max-w-[36ch] text-sm leading-5 text-pretty text-(--m-muted)">
+                <span className="type-p max-w-[36ch] text-(--m-muted)">
                   {step.body}
                 </span>
               </div>

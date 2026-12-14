@@ -531,7 +531,7 @@ function Stats() {
               </span>
               {stat.unit && <span className="text-xl font-medium tracking-[-0.02em] text-(--muted)">{stat.unit}</span>}
             </dd>
-            <dd aria-hidden className="mt-3 max-w-[24ch] text-[15px] leading-6 text-pretty text-(--muted)">
+            <dd aria-hidden className="type-p mt-3 max-w-[24ch] text-(--muted)">
               {stat.label}
             </dd>
           </div>
@@ -553,7 +553,7 @@ export function Ladder() {
             >
               Go from indexed to recommended
             </h2>
-            <p className="mt-5 max-w-[42ch] text-base text-pretty text-(--muted) sm:text-[1.0625rem] sm:leading-7">
+            <p className="type-p mt-5 max-w-[42ch] text-(--muted)">
               Search engines find your pages. AI decides if it trusts them enough to say your name. Cited shows the
               step you are on for every prompt, and what moves you up.
             </p>
