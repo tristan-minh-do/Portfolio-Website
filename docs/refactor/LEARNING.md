@@ -60,6 +60,18 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L10 — One Cal.com link constant
+
+**Problem:** Agency chat button hardcoded the same Cal link string already stored in `lib/links.ts`, while `LOGIN_LINK` was unused.
+
+**Why it matters:** Drift risk when booking links change; dead exports clutter `lib/`.
+
+**What changed:** Button uses `CONSTANTS.CALCOM_LINK`; removed unused `LOGIN_LINK`; `as const` on the object.
+
+**Files:** `src/lib/links.ts`, `src/components/features/agency/ui/button.tsx`
+
+---
+
 ## L9 — Motion SSR `initial` left the navbar off-screen
 
 **Problem:** `motion.nav` with `initial={{ y: -80 }}` stamped `translateY(-80px)` into SSR HTML and never settled to `animate={{ y: 0 }}`, so the fixed primary nav stayed above the viewport. Mobile menu clicks also failed when hydration broke around that shell.

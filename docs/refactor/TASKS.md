@@ -18,14 +18,18 @@
 - [x] Contact form Message field uses real `<label htmlFor>`
 - [x] Knip re-run: no unused-file hits (hints only)
 - [x] Fix Motion SSR nav stuck off-screen; add `nav-a11y` e2e
+- [x] Functional e2e: contact labels, theme toggle, desktop Contact nav
+- [x] Agency Cal button → `CONSTANTS.CALCOM_LINK`; drop unused `LOGIN_LINK`
+- [x] `ACCEPTANCE.md` evidence map
+- [x] Radix product modals documented as already focus-trapping
 
 ## Now / next
 
-- [ ] Additional Phase 4 moves only with clear importer maps (avoid speculative reshuffles)
+- [ ] Additional Phase 4 moves only with clear importer maps
 - [ ] Computed-style gated token swaps for inference `#0a0a0a` (optional, HIGH risk)
 - [ ] Local Lighthouse JSON when system Chrome available
-- [ ] Modal focus trap / restore on product modals (deferred carefully)
-- [ ] Acceptance checklist evidence → finalize FINAL_REPORT
+- [ ] Full visual re-diff vs originals before sign-off
+- [ ] Flip every `ACCEPTANCE.md` row → finalize FINAL_REPORT
 
 ## Parking lot (high risk — do not start lightly)
 
