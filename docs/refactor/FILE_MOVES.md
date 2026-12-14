@@ -4,7 +4,7 @@ No production source moves yet. Log every move after it happens.
 
 | Date | From | To | Reason | References updated | Verification | Git checkpoint |
 |------|------|----|--------|--------------------|--------------|----------------|
-| 2026-12-14 | `src/components/ui/hooks/use-outside-click.tsx` | `src/hooks/use-outside-click.tsx` | Shared hook belongs in `hooks/`, not under UI effects | `apple-cards-carousel.tsx` | typecheck+lint | pending |
+| 2026-12-14 | `src/components/ui/hooks/use-outside-click.tsx` | `src/hooks/use-outside-click.tsx` | Shared hook belongs in `hooks/`, not under UI effects | `apple-cards-carousel.tsx` | typecheck+lint | b6b3e40 |
 
 ## Rules
 
