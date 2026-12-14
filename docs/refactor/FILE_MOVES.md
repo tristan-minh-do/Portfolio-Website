@@ -1,6 +1,6 @@
 # File Moves
 
-No production source moves yet. Log every move after it happens.
+Log every move after it happens.
 
 | Date | From | To | Reason | References updated | Verification | Git checkpoint |
 |------|------|----|--------|--------------------|--------------|----------------|
