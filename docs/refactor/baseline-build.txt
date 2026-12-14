@@ -1,0 +1,17 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
+
+> nextjs@0.1.0 build
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.mjs took 129ms
+[MDX] generated files in 99.79170000000022ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.0s
+  Running TypeScript ...
+src/components/sections/cta/cta-with-right-gradient-and-animation.tsx(181,63): error TS2304: Cannot find name 'CSSProperties'.
+src/components/sections/cta/cta-with-right-gradient-and-animation.tsx(201,13): error TS2304: Cannot find name 'ReactNode'.
+Failed to type check.
+

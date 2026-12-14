@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { type CSSProperties, type ReactNode } from "react";
 import { motion, useTransform, useMotionValue, useAnimationFrame, useReducedMotion } from "motion/react";
 
 import { cn } from "@/src/lib/utils";
