@@ -39,4 +39,4 @@ Blender with nav forced off-screen (simulating original SSR bug) still ~3.9% ove
 
 1. Home **body** is pixel-preserved; hero delta = intentional nav SSR fix; footer delta = footer chrome vs older goldens.
 2. Blender **below-hero structure** is preserved; hero media band is unstable vs frozen goldens (remote landscape / dashboard).
-3. VibeData mid-page demos still drift — document, don’t mask by raising tolerances blindly.
+3. VibeData mid-page still fails mid-body vs frozen goldens (~16%) after removing `Math.random` Motion timings / reduced-motion autoplay pause — remaining drift is kit demos (beams/sticky/compare) vs older captures, not RNG. Don’t raise tolerances to hide it; optional explicit golden regen later.
