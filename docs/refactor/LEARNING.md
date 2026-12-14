@@ -60,6 +60,18 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L12 — Random Motion timings break visual baselines
+
+**Problem:** VibeData `SkeletonTwo` used `Math.random()` for enter duration/delay, and `SkeletonFour` autoplayed tabs even under reduced motion.
+
+**Why it matters:** Full-page screenshots scroll the page, fire `whileInView`, and paint non-deterministic mid-body frames — spot-check “structure” failed even when layout was fine.
+
+**What changed:** Deterministic stagger + `useReducedMotion` (skip blur enter / pause autoplay). Normal-motion users still get staggered reveals; tests with `prefers-reduced-motion` settle immediately.
+
+**Files:** `agenforce/.../skeletons/second.tsx`, `four.tsx`
+
+---
+
 ## L11 — Spot visual compare without burning the originals
 
 **Problem:** Acceptance needs baseline review, but auto-updating screenshots would hide regressions.

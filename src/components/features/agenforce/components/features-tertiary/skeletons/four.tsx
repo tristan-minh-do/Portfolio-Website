@@ -3,12 +3,13 @@
 import { cn } from "@/src/lib/utils";
 
 import React, { useRef, useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { IconClipboardData, IconFeatherFilled, IconFileDotsFilled, IconFilter2Search, IconPointerUp } from "@tabler/icons-react";
 
 import { SalesforceIcon, HubspotIcon, SheetsIcon } from "../../../icons";
 
 export const SkeletonFour = () => {
+  const reduce = useReducedMotion();
   const items = [
     {
       title: "Brand & Style",
@@ -83,9 +84,10 @@ export const SkeletonFour = () => {
   const [selected, setSelected] = useState(items[0]);
 
   useEffect(() => {
+    if (reduce) return;
     startAutoplay();
     return () => stopAutoplay();
-  }, []);
+  }, [reduce]);
 
   const startAutoplay = () => {
     stopAutoplay();

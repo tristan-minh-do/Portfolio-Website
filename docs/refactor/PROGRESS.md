@@ -20,14 +20,14 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 | Phases 0–2 | Complete |
 | Phase 4 moves | Shared hooks → `src/hooks` |
 | Deletion / cleanup | Multiple waves; Knip clean |
-| A11y | Landmarks, skip, mobile dialog/Escape, contact labels, nav SSR fix, Radix modals noted |
+| A11y | Landmarks, skip, mobile dialog/Escape, contact labels, nav SSR fix, Radix modals |
 | SEO | All routes + layout |
 | Perf | `nav-metrics.json` |
 | Baselines | 144 light + 36 dark |
-| Token consistency | Blender done; inference hex parked |
+| Token consistency | Blender + inference `#0a0a0a` → `bg-background-dark` |
 | Functional e2e | Contact labels, theme toggle, desktop Contact nav |
 | Cal.com links | Agency button uses `CONSTANTS.CALCOM_LINK` |
-| Visual spot-check | Band analysis: home/blender mid-body preserved; hero/footer/vibeData demos open (`VISUAL_DIFF_NOTES.md`) |
+| Visual spot-check | Band analysis in `VISUAL_DIFF_NOTES.md`; vibeData mid-demo RNG/autoplay stabilized |
 | Acceptance map | `ACCEPTANCE.md` (not all proven) |
 | Acceptance | **Not complete** |
 
@@ -37,9 +37,9 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 
 ## Next safe action
 
-1. Optional: stabilize vibeData mid-demo capture or mask remote hero media for compare-only — never auto-regen originals.
-2. Optional computed-style proof for one inference `#0a0a0a` surface.
-3. Keep dual compare-sliders / kit footers / globals rewrite parked.
+1. Re-run `test:visual-spot` after vibeData skeleton determinism; document remaining deltas.
+2. Keep dual compare-sliders / kit footers / globals rewrite parked.
+3. Optional Lighthouse when system Chrome is available.
 4. Keep updating `ACCEPTANCE.md`; do not mark goal complete until every row is proven.
 
 ## Blockers

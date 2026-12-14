@@ -3,7 +3,7 @@
 import { cn } from "@/src/lib/utils";
 import Image from "next/image";
 import React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { LogoIcon } from "@/src/components/features/agenforce/ui";
 
@@ -11,27 +11,45 @@ export const SkeletonTwo = () => {
   return (
     <div className="flex-1 rounded-t-3xl gap-4 space-y-4 w-full h-full px-8 flex-col items-center justify-center">
       <div className="grid grid-cols-4 gap-2 justify-center max-w-md mx-auto">
-        <Item />
-        <Item src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1364" />
-        <Item src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1287" />
-        <Item />
+        <Item index={0} />
+        <Item
+          index={1}
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1364"
+        />
+        <Item
+          index={2}
+          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1287"
+        />
+        <Item index={3} />
       </div>
       <div className="grid grid-cols-5 gap-2">
-        <Item />
-        <Item src="https://images.unsplash.com/photo-1654110455429-cf322b40a906?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1760" />
-        <Item containerClassName="from-black/50 via-transparent to-black/50">
+        <Item index={4} />
+        <Item
+          index={5}
+          src="https://images.unsplash.com/photo-1654110455429-cf322b40a906?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1760"
+        />
+        <Item index={6} containerClassName="from-black/50 via-transparent to-black/50">
           <div className="h-full w-full bg-white dark:bg-neutral-900 rounded-[12px] flex items-center justify-center">
             <LogoIcon className="size-12" />
           </div>
         </Item>
-        <Item src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1760" />
-        <Item />
+        <Item
+          index={7}
+          src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1760"
+        />
+        <Item index={8} />
       </div>
       <div className="grid grid-cols-4 justify-center max-w-md mx-auto gap-2">
-        <Item />
-        <Item src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1287" />
-        <Item src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2670" />
-        <Item />
+        <Item index={9} />
+        <Item
+          index={10}
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1287"
+        />
+        <Item
+          index={11}
+          src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2670"
+        />
+        <Item index={12} />
       </div>
     </div>
   );
@@ -42,12 +60,15 @@ const Item = ({
   className: _className,
   containerClassName,
   src,
+  index = 0,
 }: {
   children?: React.ReactNode;
   className?: string;
   containerClassName?: string;
   src?: string;
+  index?: number;
 }) => {
+  const reduce = useReducedMotion();
   return (
     <div
       className={cn(
@@ -56,18 +77,26 @@ const Item = ({
       )}
     >
       <motion.div
-        initial={{
-          opacity: 0,
-          filter: "blur(10px)",
-        }}
+        initial={
+          reduce
+            ? false
+            : {
+                opacity: 0,
+                filter: "blur(10px)",
+              }
+        }
         whileInView={{
           opacity: 1,
           filter: "blur(0px)",
         }}
-        transition={{
-          duration: Math.random() * 0.8 + 0.2,
-          delay: Math.random() * 0.8 + 0.2,
-        }}
+        transition={
+          reduce
+            ? { duration: 0 }
+            : {
+                duration: 0.45,
+                delay: 0.05 * index,
+              }
+        }
         className={cn(
           "flex items-center justify-center w-full h-full  rounded-[12px] p-[1px] relative z-10",
           src && "bg-gradient-to-br from-blue-500 via-transparent to-blue-500",
