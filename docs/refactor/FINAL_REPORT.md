@@ -2,7 +2,7 @@
 
 **Branch:** `portfolio-refactor`  
 **Start:** `5a8aba2`  
-**Tip:** `fb246cf` (chrome `7c99d86`, NavCaption `2cedb43`, reduced-motion `04ccb4c`, docs seal `fb246cf`)  
+**Tip:** `4bdfd1e` on `portfolio-refactor` (from `5a8aba2`; key batches `7c99d86` / `2cedb43` / `04ccb4c` / `fb246cf`)  
 **Status:** Complete per `ACCEPTANCE.md` evidence map.
 
 ## Executive summary
