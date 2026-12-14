@@ -2,12 +2,12 @@
 
 **Branch:** `portfolio-refactor`  
 **Start:** `5a8aba2`  
-**Tip at writing:** `99e9bdb`+  
+**Tip at writing:** `7efa73f`  
 **Status:** In progress. Acceptance criteria **not** fully met.
 
 ## Executive summary
 
-Safety, audit docs, light + dark visual baselines, smoke tests, confirmed dead-code removal, design-system docs, `<main>` landmarks, focus-only skip link, and route-level SEO metadata are in place. Production gates (`typecheck`, `lint`, `build`, e2e smoke) are green. Large structural moves, measured Lighthouse numbers, fuller a11y, and complete inventory remain.
+Safety, audit docs, light + dark visual baselines, smoke tests, confirmed dead-code removal, design-system docs, `<main>` landmarks, focus-only skip link, route-level SEO metadata, nav-timing perf evidence, and the first `src/hooks/` move are in place. Production gates are green. Broader file moves, full Lighthouse, fuller a11y, and complete inventory remain.
 
 ## Before → after (architecture)
 
@@ -15,10 +15,11 @@ Safety, audit docs, light + dark visual baselines, smoke tests, confirmed dead-c
 |--------|----------------|
 | Stock README; no refactor docs | `docs/refactor/*` program + accurate README |
 | `next build` broken (missing React types) | Build green |
-| No e2e / visual baselines | Playwright smoke + 144 original screenshots |
-| Orphan GradientGrid, dead CTA helpers, unused npm (tsparticles, etc.) | Removed / archived with DELETION_LOG |
+| No e2e / visual baselines | 144 light + 12 dark originals; 18/18 smoke |
+| Orphan GradientGrid, dead CTA helpers, unused npm | Removed / archived with DELETION_LOG |
 | Migration scripts cluttering `/scripts` | Archived under `docs/refactor/archived-scripts` |
-| Weak landmarks on several pages | `<main id="top">` (or equivalent) on major shells |
+| Weak landmarks on several pages | `<main id="top">` + skip link |
+| Hooks under `components/ui/hooks` | Shared hook in `src/hooks/` |
 
 ## Verified
 

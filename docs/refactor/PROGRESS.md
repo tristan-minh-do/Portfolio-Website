@@ -10,7 +10,7 @@ Behavior-preserving architectural refactor of the portfolio website while preser
 |------|-------|
 | Branch | `portfolio-refactor` |
 | Start | `5a8aba2` |
-| Tip | `a04cca8` |
+| Tip | `7efa73f` |
 | Secrets | never commit `.env*` |
 | Push / destructive git | forbidden without approval |
 
