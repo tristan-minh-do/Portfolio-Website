@@ -703,7 +703,7 @@ function MobileWorkflow({
         </div>
         <ul
           role="list"
-          className="rounded-xl bg-[#0a0a0a] p-2 shadow-[0_1px_2px_rgba(0,0,0,0.6),0_4px_12px_-2px_rgba(0,0,0,0.55),0_16px_32px_-12px_rgba(0,0,0,0.7)]"
+          className="rounded-xl bg-background-dark p-2 shadow-[0_1px_2px_rgba(0,0,0,0.6),0_4px_12px_-2px_rgba(0,0,0,0.55),0_16px_32px_-12px_rgba(0,0,0,0.7)]"
         >
           {INPUTS.map((kind) => {
             const on = connected.includes(kind);
@@ -1125,7 +1125,7 @@ function TargetCard({
         >
           <span className="ml-1 text-xs text-(--paper)/40">support-agent</span>
         </MoveHeader>
-        <div className="relative isolate overflow-hidden rounded-xl bg-[#0a0a0a] shadow-[0_1px_2px_rgba(0,0,0,0.6),0_4px_12px_-2px_rgba(0,0,0,0.55),0_16px_32px_-12px_rgba(0,0,0,0.7)]">
+        <div className="relative isolate overflow-hidden rounded-xl bg-background-dark shadow-[0_1px_2px_rgba(0,0,0,0.6),0_4px_12px_-2px_rgba(0,0,0,0.55),0_16px_32px_-12px_rgba(0,0,0,0.7)]">
         {pulse && (
           <BackgroundGlow key={pulse.n} color={COLORS[pulse.kind]} reduceMotion={reduceMotion} />
         )}

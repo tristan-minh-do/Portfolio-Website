@@ -283,7 +283,7 @@ function PriceSwap({ value, reduceMotion }: { value: string; reduceMotion: boole
 function PlanCard({ plan, billing, reduceMotion }: { plan: Plan; billing: Billing; reduceMotion: boolean }) {
   return (
     <div className={cn("flex flex-col rounded-[14px]", plan.highlight && "bg-white/[0.04]")}>
-      <div className={cn("rounded-[14px] p-5", plan.highlight ? "bg-[#161616]" : "bg-[#0a0a0a]", INNER_SHADOW)}>
+      <div className={cn("rounded-[14px] p-5", plan.highlight ? "bg-[#161616]" : "bg-background-dark", INNER_SHADOW)}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="type-h3">{plan.name}</h3>
           <AnimatePresence initial={false}>
