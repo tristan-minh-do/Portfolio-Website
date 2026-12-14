@@ -70,6 +70,7 @@ Originally blocked `tsc` / `next build` via missing React type imports in CTA se
 |--------|-------|
 | `5a8aba2` | Start of refactor branch |
 | `690b531` | docs/refactor + CTA type-import fix + `typecheck` script |
+| `8e7534b` | Playwright baselines (144) + smoke + dead CTA cleanup |
 
 ## Next safe action
 
