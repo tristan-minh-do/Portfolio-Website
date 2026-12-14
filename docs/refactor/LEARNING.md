@@ -60,6 +60,18 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L6 — Skip link without visual redesign
+
+**Problem:** Keyboard users had no reliable way to jump past chrome to page content.
+
+**Why it matters:** Landmark + skip link is standard a11y; visible only on focus so the design stays unchanged.
+
+**What changed:** Root layout gained a `sr-only` / `focus:not-sr-only` “Skip to content” link targeting `#top`. Home `main` now has `id="top"` like other shells.
+
+**Files:** `src/app/layout.tsx`, `src/components/features/agency/pages/home-page.tsx`
+
+---
+
 ## L5 — Route-level `getSEO` metadata
 
 **Problem:** Only the home route exported Next.js `metadata`; other pages relied on the generic root layout title.

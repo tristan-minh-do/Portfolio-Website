@@ -11,7 +11,7 @@ import { BentoTwo } from "./bento-two";
 
 export function HomePage() {
   return (
-    <main>
+    <main id="top">
       <section className="flex max-w-screen overflow-x-hidden flex-col items-center justify-center">
         <NavBar />
         <Hero />

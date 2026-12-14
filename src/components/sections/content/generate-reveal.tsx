@@ -1,8 +1,7 @@
 "use client";
-import React, { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { animate, type AnimationPlaybackControls } from "motion/react";
 import { useReducedMotion } from "motion/react";
-import { cn } from "@/src/lib/utils";
 
 export type GenerateRevealOptions = {
   duration: number;
@@ -550,26 +549,4 @@ export function useGenerateReveal<T extends HTMLElement, H extends HTMLElement =
   }, [reduce, duration, delay, enabled]);
 
   return { targetRef, hostRef, revealed };
-}
-
-export function GenerateReveal({
-  children,
-  className,
-  duration,
-  delay,
-}: {
-  children: ReactNode;
-  className?: string;
-  duration?: number;
-  delay?: number;
-}) {
-  const { targetRef, hostRef, revealed } = useGenerateReveal<HTMLDivElement>({ duration, delay });
-
-  return (
-    <div ref={hostRef} className={cn("relative", className)}>
-      <div ref={targetRef} style={revealed ? undefined : { opacity: 0 }}>
-        {children}
-      </div>
-    </div>
-  );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteConfig = {
+const siteConfig = {
   name: "Aceternity",
   description:
     "We design and build websites that drive results and help your business grow. No Calls. No BS. Just Results.",
