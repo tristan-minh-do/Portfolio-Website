@@ -38,7 +38,7 @@ const data = {
 
 export const Footer = () => {
   return (
-    <footer className="bg-black  relative overflow-hidden">
+    <footer aria-label="Site footer" className="bg-black relative overflow-hidden">
       <div className="absolute inset-0 -left-128.75">
         <div className="absolute top-0 left-[387.07px] h-293.75 w-[720.16px] rounded-full bg-[#27251F] blur-[287.15px] opacity-20" />
       </div>
