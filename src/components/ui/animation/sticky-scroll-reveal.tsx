@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { useMotionValue, useMotionValueEvent, useScroll, useTransform, motion } from "motion/react";
+import { useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, motion } from "motion/react";
 import { cn } from "@/src/lib/utils";
 import { BorderBeam } from "@/src/components/ui/effects/border-beam";
 import { Vortex } from "@/src/components/ui/effects/vortex";
@@ -21,6 +21,7 @@ export const StickyScroll = ({
 }) => {
   const [activeCard, setActiveCard] = React.useState(0);
   const [scrollPercent, setScrollPercent] = useState(0);
+  const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const progress = useMotionValue(0);
   const dashOffset = useTransform(progress, [0, 1], [1, 0]);
@@ -87,6 +88,7 @@ export const StickyScroll = ({
       animate={{
         backgroundColor: backgroundColors[activeCard % backgroundColors.length],
       }}
+      transition={reduceMotion ? { duration: 0 } : undefined}
       className="relative h-[30rem] overflow-hidden rounded-3xl shadow-md shadow-black/30"
     >
       <Vortex
