@@ -61,10 +61,22 @@ function useLockBody(open: boolean) {
   }, [open]);
 }
 
+function useEscapeClose(open: boolean, onClose: () => void) {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+}
+
 export const MobileNavbar = ({ navItems }: { navItems: NavBarItemData[] }) => {
   const [open, setOpen] = useState(false);
   const showBackground = useNavbarBackground();
   useLockBody(open);
+  useEscapeClose(open, () => setOpen(false));
 
   return (
     <div
@@ -86,19 +98,29 @@ export const MobileNavbar = ({ navItems }: { navItems: NavBarItemData[] }) => {
         <Logo />
       </div>
 
-      <IoIosMenu
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-label="Open menu"
         className={cn(
-          "h-6 w-6 cursor-pointer",
+          "inline-flex cursor-pointer items-center justify-center",
           showBackground
             ? "text-black dark:text-white"
-            : "text-white mix-blend-difference"
+            : "text-white mix-blend-difference",
         )}
-        onClick={() => setOpen(!open)}
-      />
+        onClick={() => setOpen(true)}
+      >
+        <IoIosMenu className="h-6 w-6" aria-hidden />
+      </button>
 
       {open &&
         createPortal(
-          <div className="fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden bg-white text-xl text-zinc-600 dark:bg-black">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden bg-white text-xl text-zinc-600 dark:bg-black"
+          >
             <div className="flex w-full shrink-0 items-center justify-between px-5 pt-5">
               <div className="text-black dark:text-white">
                 <Logo />
@@ -107,10 +129,14 @@ export const MobileNavbar = ({ navItems }: { navItems: NavBarItemData[] }) => {
               <div className="flex items-center space-x-2">
                 <ModeToggle />
 
-                <IoIosClose
-                  className="h-8 w-8 text-black dark:text-white"
-                  onClick={() => setOpen(!open)}
-                />
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  className="inline-flex cursor-pointer items-center justify-center text-black dark:text-white"
+                  onClick={() => setOpen(false)}
+                >
+                  <IoIosClose className="h-8 w-8" aria-hidden />
+                </button>
               </div>
             </div>
 
@@ -146,6 +172,7 @@ export const MobileNavbarAlt = ({ navItems }: { navItems: NavBarItemData[] }) =>
   const [open, setOpen] = useState(false);
   const showBackground = useNavbarBackground();
   useLockBody(open);
+  useEscapeClose(open, () => setOpen(false));
 
   return (
     <div
@@ -167,19 +194,27 @@ export const MobileNavbarAlt = ({ navItems }: { navItems: NavBarItemData[] }) =>
         <Logo />
       </div>
 
-      <IoIosMenu
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-label="Open menu"
         className={cn(
-          "h-6 w-6 cursor-pointer",
-          showBackground
-            ? "text-black dark:text-white"
-            : "text-dark"
+          "inline-flex cursor-pointer items-center justify-center",
+          showBackground ? "text-black dark:text-white" : "text-dark",
         )}
-        onClick={() => setOpen(!open)}
-      />
+        onClick={() => setOpen(true)}
+      >
+        <IoIosMenu className="h-6 w-6" aria-hidden />
+      </button>
 
       {open &&
         createPortal(
-          <div className="fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden bg-white text-xl text-zinc-600 dark:bg-black">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden bg-white text-xl text-zinc-600 dark:bg-black"
+          >
             <div className="flex w-full shrink-0 items-center justify-between px-5 pt-5">
               <div className="text-black dark:text-white">
                 <Logo />
@@ -188,10 +223,14 @@ export const MobileNavbarAlt = ({ navItems }: { navItems: NavBarItemData[] }) =>
               <div className="flex items-center space-x-2">
                 <ModeToggle />
 
-                <IoIosClose
-                  className="h-8 w-8 text-black dark:text-white"
-                  onClick={() => setOpen(!open)}
-                />
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  className="inline-flex cursor-pointer items-center justify-center text-black dark:text-white"
+                  onClick={() => setOpen(false)}
+                >
+                  <IoIosClose className="h-8 w-8" aria-hidden />
+                </button>
               </div>
             </div>
 

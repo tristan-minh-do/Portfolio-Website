@@ -2,13 +2,23 @@
 
 Living inventory. Aceternity-derived pieces are marked. Expand as refactors touch files.
 
+## Shared hooks (`src/hooks`)
+
+| Hook | Path | Consumers |
+|------|------|-----------|
+| `useOutsideClick` | `hooks/use-outside-click.tsx` | Apple cards carousel |
+| `useCalEmbed` | `hooks/use-cal-embed.ts` | Home CTA Cal.com |
+| `useTypewriter` | `hooks/use-typewriter.ts` | Notus agentic skeletons |
+
+Kit-private hooks stay under `features/*/hooks` (e.g. `useSafeReducedMotion`, `useLiveSeries`).
+
 ## Layout
 
 | Component | Path | Purpose | Consumers | Notes |
 |-----------|------|---------|-----------|-------|
-| Footer | `components/layout/footer.tsx` | Site footer + Contact me BorderBeam | Most portfolio pages | Distinct from kit footers |
-| Navbar | `components/layout/navbar/*` | Primary nav | Root chrome | |
-| Sidebar | `components/layout/sidebar.tsx` | Secondary nav patterns | Selected demos | |
+| Footer | `components/layout/footer.tsx` | Site footer + Contact me BorderBeam | Most portfolio pages | Distinct from kit footers; `aria-label` |
+| Navbar | `components/layout/navbar/*` | Primary nav | Root chrome | `aria-label="Primary"`; mobile dialog + Escape |
+| Sidebar | `components/layout/sidebar.tsx` | Secondary nav patterns | `/miscellaneous` | |
 
 ## Kit footers (do not merge without visual proof)
 

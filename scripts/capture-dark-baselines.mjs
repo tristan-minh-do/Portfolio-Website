@@ -11,9 +11,21 @@ const OUT = path.join("docs", "refactor", "baselines", "original-dark");
 
 const ROUTES = [
   "/",
+  "/about/designer",
+  "/about/vision",
   "/about/work",
+  "/auth",
   "/contact",
+  "/miscellaneous",
+  "/meeting-notes-landing-page",
   "/projects/devAI",
+  "/projects/devAI/blenderPlugin",
+  "/projects/devAI/dandelion",
+  "/projects/devAI/vibeData",
+  "/projects/productDes",
+  "/projects/productDes/pulse",
+  "/projects/productDes/rollWell",
+  "/projects/productDes/urborist",
   "/projects/webDev",
   "/this-route-does-not-exist-404",
 ];

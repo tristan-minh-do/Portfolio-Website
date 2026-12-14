@@ -2,7 +2,7 @@
 
 ## Goal
 
-Behavior-preserving architectural refactor of the portfolio website while preserving visuals, animations, and functionality.
+Behavior-preserving architectural refactor while preserving visuals, animations, and functionality.
 
 ## Recovery
 
@@ -10,33 +10,34 @@ Behavior-preserving architectural refactor of the portfolio website while preser
 |------|-------|
 | Branch | `portfolio-refactor` |
 | Start | `5a8aba2` |
-| Tip | `3c5a2ef` |
-| Secrets | never commit `.env*` |
-| Push / destructive git | forbidden without approval |
+| Tip | see `git log -1` |
+| Secrets / push / destructive git | forbidden without approval |
 
 ## Status
 
 | Area | State |
 |------|-------|
 | Phases 0–2 | Complete |
-| Deletion waves | Ongoing / multiple complete |
-| A11y (landmarks, skip link, nav/footer names) | Partial |
-| SEO metadata | Complete for all routes |
-| Perf evidence | nav-metrics.json captured; Lighthouse blocked here |
-| Dark baselines | Subset (12) captured |
+| Phase 4 moves | `useOutsideClick`, `useCalEmbed`, `useTypewriter` → `src/hooks` |
+| Deletion / cleanup waves | Multiple complete |
+| A11y | Landmarks, skip link, nav/footer names, mobile menu buttons + Escape |
+| SEO | All routes + layout |
+| Perf | `nav-metrics.json` captured |
+| Dark baselines | 36 (all routes × 2 viewports) |
+| Token consistency | blender page `#0a0a0a` → `bg-background-dark` |
 | Acceptance | **Not complete** |
 
 ## Gates
 
-`typecheck` · `lint` · `build` · `test:e2e` — last verified green this session.
+`typecheck` · `lint` · `build` · `test:e2e` — verify after each batch.
 
 ## Next safe action
 
-1. Commit perf metrics + PERFORMANCE update.
-2. Prefer Phase 4 moves with full importer maps only.
-3. Expand dark baselines / mobile menu visual states when time allows.
-4. Do not merge dual compare-sliders or kit footers without visual proof.
+1. Commit this batch (hooks moves, mobile a11y, dark baselines, token fix).
+2. Continue importer-mapped Phase 4 moves only.
+3. Expand COMPONENT_INVENTORY for UI primitives/effects remaining gaps.
+4. Avoid dual compare-slider merge / kit footer consolidation / globals rewrite.
 
 ## Blockers
 
-Lighthouse CLI needs system Chrome. Goal remains active.
+Lighthouse needs system Chrome. Goal remains active.

@@ -5,6 +5,8 @@ Log every move after it happens.
 | Date | From | To | Reason | References updated | Verification | Git checkpoint |
 |------|------|----|--------|--------------------|--------------|----------------|
 | 2026-12-14 | `src/components/ui/hooks/use-outside-click.tsx` | `src/hooks/use-outside-click.tsx` | Shared hook belongs in `hooks/`, not under UI effects | `apple-cards-carousel.tsx` | typecheck+lint | b6b3e40 |
+| 2026-12-14 | `src/lib/useCalEmbed.ts` | `src/hooks/use-cal-embed.ts` | React hook misplaced under `lib/` | `sections/cta/cta.tsx` | pending | pending |
+| 2026-12-14 | `src/lib/use-typewriter.ts` | `src/hooks/use-typewriter.ts` | React hook misplaced under `lib/` | notus skeletons | pending | pending |
 
 ## Rules
 
