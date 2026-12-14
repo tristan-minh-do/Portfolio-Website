@@ -16,13 +16,15 @@ export function BlenderPluginPage() {
   return (
     <div className="w-full bg-[#0a0a0a] [&_h1]:text-white [&_h2]:text-white">
       <NavBar />
-      <Hero />
-      <Features />
-      <Developers />
-      <Metering />
-      <Workflows />
-      <Pricing />
-      <Cta />
+      <main id="top">
+        <Hero />
+        <Features />
+        <Developers />
+        <Metering />
+        <Workflows />
+        <Pricing />
+        <Cta />
+      </main>
       <Footer />
       <RouteReady />
     </div>
