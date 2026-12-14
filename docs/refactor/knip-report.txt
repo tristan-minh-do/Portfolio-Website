@@ -1,46 +1,41 @@
 npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
-Unused files (60)
+Unused files (54)
+docs/refactor/archived-scripts/check-missing-imports.mjs     
+docs/refactor/archived-scripts/clean-sibling-imports.mjs     
+docs/refactor/archived-scripts/clean-unused-imports.mjs      
+docs/refactor/archived-scripts/combine-tsx.mjs               
+docs/refactor/archived-scripts/convert-ui-tsx.mjs            
+docs/refactor/archived-scripts/extract-document-ui.mjs       
+docs/refactor/archived-scripts/extract-google-docs.mjs       
+docs/refactor/archived-scripts/find-unused-src.mjs           
+docs/refactor/archived-scripts/finish-remaining-cleanup.mjs  
+docs/refactor/archived-scripts/finish-remaining-splits.mjs   
+docs/refactor/archived-scripts/finish-splits.mjs             
+docs/refactor/archived-scripts/flatten-agenforce.mjs         
+docs/refactor/archived-scripts/flatten-kits.mjs              
+docs/refactor/archived-scripts/group-blocks.mjs              
+docs/refactor/archived-scripts/http-errors.mjs               
+docs/refactor/archived-scripts/lint-dump.mjs                 
+docs/refactor/archived-scripts/lint-summary.mjs              
+docs/refactor/archived-scripts/migrate-kits-to-features.mjs  
+docs/refactor/archived-scripts/move-templates.mjs            
+docs/refactor/archived-scripts/organize-remaining.mjs        
+docs/refactor/archived-scripts/prefix-unused.mjs             
+docs/refactor/archived-scripts/reextract-general-icons.mjs   
+docs/refactor/archived-scripts/reorg-components.mjs          
+docs/refactor/archived-scripts/reorg-ui.mjs                  
+docs/refactor/archived-scripts/repair-import-damage.mjs      
+docs/refactor/archived-scripts/repair-kits-and-fold-demos.mjs
+docs/refactor/archived-scripts/repair-remaining-imports.mjs  
+docs/refactor/archived-scripts/retarget-ui-imports.mjs       
+docs/refactor/archived-scripts/safe-clean-unused-imports.mjs 
+docs/refactor/archived-scripts/sanitize-kit-files.mjs        
+docs/refactor/archived-scripts/split-all-kits.mjs            
+docs/refactor/archived-scripts/split-combined-tsx.mjs        
+docs/refactor/archived-scripts/split-sections.mjs            
+docs/refactor/archived-scripts/trace-used-src.mjs            
 mdx-components.tsx                                           
 neon.ts                                                      
-public/icons/brand.tsx                                       
-public/illustrations/blur.tsx                                
-public/illustrations/lines.tsx                               
-scripts/check-missing-imports.mjs                            
-scripts/clean-sibling-imports.mjs                            
-scripts/clean-unused-imports.mjs                             
-scripts/combine-tsx.mjs                                      
-scripts/convert-ui-tsx.mjs                                   
-scripts/extract-document-ui.mjs                              
-scripts/extract-google-docs.mjs                              
-scripts/find-unused-src.mjs                                  
-scripts/finish-remaining-cleanup.mjs                         
-scripts/finish-remaining-splits.mjs                          
-scripts/finish-splits.mjs                                    
-scripts/flatten-agenforce.mjs                                
-scripts/flatten-kits.mjs                                     
-scripts/group-blocks.mjs                                     
-scripts/http-errors.mjs                                      
-scripts/lint-dump.mjs                                        
-scripts/lint-summary.mjs                                     
-scripts/migrate-kits-to-features.mjs                         
-scripts/move-templates.mjs                                   
-scripts/organize-remaining.mjs                               
-scripts/prefix-unused.mjs                                    
-scripts/reextract-general-icons.mjs                          
-scripts/reorg-components.mjs                                 
-scripts/reorg-ui.mjs                                         
-scripts/repair-import-damage.mjs                             
-scripts/repair-kits-and-fold-demos.mjs                       
-scripts/repair-remaining-imports.mjs                         
-scripts/retarget-ui-imports.mjs                              
-scripts/safe-clean-unused-imports.mjs                        
-scripts/sanitize-kit-files.mjs                               
-scripts/split-all-kits.mjs                                   
-scripts/split-combined-tsx.mjs                               
-scripts/split-sections.mjs                                   
-scripts/trace-used-src.mjs                                   
-src/components/charts/bar-chart-interactive.tsx              
-src/components/charts/radar-chart-multiple-legend.tsx        
 src/components/features/agency/icons/index.ts                
 src/components/features/agency/index.ts                      
 src/components/features/agenforce/index.ts                   
@@ -51,30 +46,5 @@ src/components/features/meeting-notes/index.ts
 src/components/features/notus/icons/index.ts                 
 src/components/features/notus/index.ts                       
 src/components/features/product/index.ts                     
-src/components/ui/effects/hero-highlight.tsx                 
 src/content/blog/designing-for-accessibility-first.mdx       
 src/content/blog/how-to-run-remote-teams-effectively.mdx     
-src/content/blog/lessons-from-successful-product-launches.mdx
-src/content/blog/quick-guide-to-performance-optimization.mdx 
-src/content/blog/the-rise-of-microservices-in-modern-web.mdx 
-src/content/blog/why-most-influencer-deals-go-unseen.mdx     
-src/lib/db.ts                                                
-src/lib/source.ts                                            
-Unused dependencies (12)
-@base-ui/react            package.json:15:6
-@neon/config              package.json:17:6
-@neon/env                 package.json:18:6
-@neondatabase/serverless  package.json:19:6
-@tsparticles/engine       package.json:23:6
-@tsparticles/react        package.json:24:6
-@tsparticles/slim         package.json:25:6
-dotted-map                package.json:31:6
-fumadocs-ui               package.json:34:6
-mini-svg-data-uri         package.json:37:6
-next-view-transitions     package.json:41:6
-react-wrap-balancer       package.json:49:6
-Unused devDependencies (2)
-@eslint/eslintrc             package.json:58:6
-prettier-plugin-tailwindcss  package.json:68:6
-Unlisted dependencies (1)
-@radix-ui/react-slot  src/components/features/agenforce/ui/button.tsx:2:22

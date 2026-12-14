@@ -1,0 +1,64 @@
+# Component Inventory
+
+Living inventory. Aceternity-derived pieces are marked. Expand as refactors touch files.
+
+## Layout
+
+| Component | Path | Purpose | Consumers | Notes |
+|-----------|------|---------|-----------|-------|
+| Footer | `components/layout/footer.tsx` | Site footer + Contact me BorderBeam | Most portfolio pages | Distinct from kit footers |
+| Navbar | `components/layout/navbar/*` | Primary nav | Root chrome | |
+| Sidebar | `components/layout/sidebar.tsx` | Secondary nav patterns | Selected demos | |
+
+## Kit footers (do not merge without visual proof)
+
+| Component | Path | Purpose |
+|-----------|------|---------|
+| Inference Footer | `features/inference/pages/footer.tsx` | Kestrel product footer |
+| Meeting Notes Footer | `features/meeting-notes/landing/pages/footer.tsx` | Parley landing footer |
+
+## UI effects (Aceternity / custom)
+
+| Component | Path | Aceternity? | Constraints |
+|-----------|------|-------------|-------------|
+| BackgroundRippleEffect | `ui/effects/background-ripple-effect.tsx` | Yes | Parent sizing; `fillContainer`; dark class for chrome |
+| BorderBeam | `ui/effects/border-beam.tsx` | Custom/Motion | Client; reduced motion |
+| Spotlight | `ui/effects/spotlight-new.tsx` | Yes | Absolute parent; sizing props |
+| NoiseBackgroundDemo | `ui/effects/noise-background.tsx` | Yes | CTA chip |
+| Lamp / Vortex / Aurora / Mesh / LiquidGlass / Stars / ShootingStars / 3D Marquee / Gemini / Ripple | `ui/effects/*` | Mostly yes | Preserve DOM contracts |
+
+## UI primitives
+
+| Component | Path | Purpose |
+|-----------|------|---------|
+| PillButton | `ui/primitives/pill-button.tsx` | Shared CTA pill + glow tones |
+| Card | `ui/primitives/card.tsx` | shadcn-style card |
+
+## Animation / feedback
+
+| Component | Path | Purpose |
+|-----------|------|---------|
+| PageLoaderProvider / RouteReady | `ui/animation/page-loader.tsx` | Route transition loader |
+| Text blur-fade | `ui/animation/text-animation-blur-fade-in.tsx` | Hero text |
+| NotFoundPage | `ui/feedback/not-found-page.tsx` | Full-viewport 404 |
+
+## Feature kits
+
+| Kit | Path | Role |
+|-----|------|------|
+| agency | `features/agency` | Home, projects listing chrome |
+| product | `features/product` | Marquee / productDes pages |
+| inference | `features/inference` | Blender plugin / Kestrel |
+| agenforce | `features/agenforce` | VibeData |
+| ai-visibility | `features/ai-visibility` | Work / DevAI |
+| documents | `features/documents` | WebDev / docs |
+| meeting-notes | `features/meeting-notes` | Pulse / Rollwell / Urborist / landing |
+| notus | `features/notus` | Shared kit primitives |
+
+## Sections
+
+Reusable marketing blocks under `components/sections/{content,cta,demos,features,forms,hero}`. Prefer importing these over copying into kits when behavior matches.
+
+---
+
+Update this table when moving or consolidating components; see `FILE_MOVES.md`.

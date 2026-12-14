@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/app/**/*.{ts,tsx}",
+    "src/components/**/*.{ts,tsx}",
+    "mdx-components.tsx",
+    "neon.ts",
+    "source.config.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "*.{ts,tsx,mjs}"],
+  "ignore": [
+    "docs/refactor/**",
+    "tests/**",
+    "scripts/**",
+    "src/content/blog/**",
+    "src/components/features/*/index.ts",
+    "src/components/features/*/icons/index.ts"
+  ],
+  "ignoreDependencies": [
+    "@neon/config",
+    "@neon/env",
+    "@neondatabase/serverless",
+    "fumadocs-ui",
+    "@eslint/eslintrc",
+    "prettier-plugin-tailwindcss"
+  ]
+}
