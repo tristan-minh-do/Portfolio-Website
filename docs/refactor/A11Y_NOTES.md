@@ -34,8 +34,15 @@ Audit notes for Phase 12. Visual redesign deferred.
 | E2E: open dialog + Escape + skip link | `tests/e2e/nav-a11y.spec.ts` |
 | Focus trap / restore focus on close | Deferred (avoid behavior churn) |
 
+## Product modals (Marquee)
+
+| Item | Status |
+|------|--------|
+| Radix Dialog focus trap + restore | Already present (`features/product/components/modals.tsx`) |
+| `Dialog.Title` (sr-only) + Close label | Done |
+| Auth email `aria-label` / invalid / live errors | Done |
+
 ## Next checks
 
-1. Modal focus return in product modals
-2. Decorative images already `alt=""` where appropriate — spot-check hero media
-3. Expand focus trap only if keyboard testing shows escape is insufficient
+1. Decorative images already `alt=""` where appropriate — spot-check hero media
+2. Expand mobile-nav focus trap only if keyboard testing shows Escape is insufficient

@@ -21,8 +21,10 @@ npm run dev
 npm run lint
 npm run typecheck
 npm run build
-npm run test:e2e          # Playwright route smoke (server on :3000)
+npm run test:e2e          # Playwright smoke + nav/functional (reuse :3000)
 npm run test:baselines    # Full-page visual baselines → docs/refactor/baselines/original
+npm run test:baselines:dark
+npm run knip
 ```
 
 ## Architecture
@@ -34,7 +36,8 @@ Application code lives under `src/`:
 - `components/sections` — shared marketing sections
 - `components/ui` — primitives, effects, animation
 - `components/features` — product kits (agency, product, inference, …)
-- `lib/` — shared utilities (`cn`)
+- `hooks/` — shared React hooks
+- `lib/` — utilities (`cn`, seo, links) — not hooks
 - `theme.ts` — server-safe kit theme class strings
 
 ## Refactor program

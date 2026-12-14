@@ -4,6 +4,8 @@ import Image from "next/image";
 
 import { getCalApi } from "@calcom/embed-react";
 
+import { CONSTANTS } from "@/src/lib/links";
+
 export { agencyTheme as THEME } from "@/src/theme";
 
 export const Button = ({
@@ -19,11 +21,16 @@ export const Button = ({
 }) => {
   return (
     <button
-      onClick={async () => {
-        const cal = await getCalApi();
-        cal("modal", {
-          calLink: "manu-arora-vesr9s/chat-with-manu-demo",
-        });
+      onClick={() => {
+        void getCalApi()
+          .then((cal) => {
+            cal("modal", {
+              calLink: CONSTANTS.CALCOM_LINK,
+            });
+          })
+          .catch(() => {
+            // Booking widget failed to load; keep the page usable.
+          });
       }}
       className={cn(
         "group relative flex w-fit cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-black/30 py-2 pr-4 pl-11 tracking-tight",

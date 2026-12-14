@@ -18,28 +18,28 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 | Area | State |
 |------|-------|
 | Phases 0–2 | Complete |
-| Phase 4 moves | `useOutsideClick`, `useCalEmbed`, `useTypewriter` → `src/hooks` |
-| Deletion / cleanup waves | Multiple complete; Knip clean (config hints only) |
-| A11y | Landmarks, skip link, nav/footer names, mobile menu + Escape, contact Message label, nav SSR motion fix, `nav-a11y` e2e |
+| Phase 4 moves | Shared hooks → `src/hooks` |
+| Deletion / cleanup | Multiple waves; Knip clean |
+| A11y | Landmarks, skip, mobile dialog/Escape, contact labels, nav SSR fix, Radix modals noted |
 | SEO | All routes + layout |
-| Perf | `nav-metrics.json` captured |
-| Dark baselines | 36 (all routes × 2 viewports) |
-| Light baselines | 144 |
-| Token consistency | blender `#0a0a0a` → `bg-background-dark`; inference kit hexes parked |
-| Inventory / design system | Expanded effects, primitives, data-display, charts, token scan |
+| Perf | `nav-metrics.json` |
+| Baselines | 144 light + 36 dark |
+| Token consistency | Blender done; inference hex parked |
+| Functional e2e | Contact labels, theme toggle, desktop Contact nav |
+| Cal.com links | Agency button uses `CONSTANTS.CALCOM_LINK` |
+| Acceptance map | `ACCEPTANCE.md` (not all proven) |
 | Acceptance | **Not complete** |
 
 ## Gates
 
-`typecheck` · `lint` · `build` · `test:e2e` — verify after each batch.
+`typecheck` · `lint` · `build` · `test:e2e`
 
 ## Next safe action
 
-1. Continue importer-mapped Phase 4 only when destination is clearer than status quo (charts stay put).
-2. Optional: computed-style proof for inference `bg-[#0a0a0a]` → `bg-background-dark` (HIGH risk — one surface at a time).
-3. Modal focus restore notes when keyboard-testing product modals.
-4. Keep dual compare-sliders / kit footers / globals rewrite parked.
-5. Refresh FINAL_REPORT evidence as batches land; do not mark goal complete until acceptance audit passes.
+1. Full visual regression pass vs originals when approaching sign-off.
+2. Optional computed-style proof for one inference `#0a0a0a` surface.
+3. Keep dual compare-sliders / kit footers / globals rewrite parked.
+4. Keep updating `ACCEPTANCE.md` evidence; do not mark goal complete until every row is proven.
 
 ## Blockers
 
