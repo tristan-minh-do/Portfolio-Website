@@ -24,6 +24,7 @@ Living document. **Current** = as of `5a8aba2`. **Proposed** evolves after Phase
 | `src/components/features/` | Kit-scoped pages and kit-private UI |
 | `src/components/charts/` | Chart widgets |
 | `src/lib/` | Shared utilities (`cn`, helpers) |
+| `src/hooks/` | Shared React hooks (e.g. `useOutsideClick`) |
 | `src/content/` | MDX / content collections |
 | `public/` | Static assets |
 | `src/theme.ts` | Server-safe theme class exports |
