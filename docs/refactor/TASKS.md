@@ -17,6 +17,7 @@
 - [x] COMPONENT_INVENTORY expanded (effects, primitives, data-display, charts, animation)
 - [x] Contact form Message field uses real `<label htmlFor>`
 - [x] Knip re-run: no unused-file hits (hints only)
+- [x] Fix Motion SSR nav stuck off-screen; add `nav-a11y` e2e
 
 ## Now / next
 

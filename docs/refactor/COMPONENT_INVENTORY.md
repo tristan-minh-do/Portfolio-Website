@@ -105,7 +105,7 @@ Stay under `components/charts` (not empty-move into ui) unless a clear shared ne
 | agenforce | `features/agenforce` | VibeData beams/compare | `VibeDataPage` |
 | ai-visibility | `features/ai-visibility` | Work / DevAI | `WorkPage`, `DevAIPage` |
 | documents | `features/documents` | WebDev / Pulse docs | `WebDevPage`, `ProductDesDocumentPage` |
-| meeting-notes | `features/meeting-notes` | ProductDes index + Parley landing | `ProductDesIndexPage`, `MeetingNotesLandingPage` |
+| meeting-notes | `features/meeting-notes` | ProductDes index + Parley landing | `ProductDesIndexPage`, `MeetingNotesLandingPage` — dual `pages/` vs `landing/` trees are intentional product vs marketing surfaces; do not merge blindly |
 | notus | `features/notus` | Shared kit primitives used inside Dandelion | — |
 
 ## Sections
