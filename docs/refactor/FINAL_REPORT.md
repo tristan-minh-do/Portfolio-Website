@@ -2,12 +2,12 @@
 
 **Branch:** `portfolio-refactor`  
 **Start:** `5a8aba2`  
-**Tip at writing:** `8c70432`  
+**Tip at writing:** `99e9bdb`+  
 **Status:** In progress. Acceptance criteria **not** fully met.
 
 ## Executive summary
 
-Safety, audit docs, visual/smoke baselines, confirmed dead-code removal, design-system docs, non-visual `<main>` landmarks, and route-level SEO metadata are in place. Production gates (`typecheck`, `lint`, `build`, e2e smoke) are green. Large structural moves, measured performance, full a11y, and richer visual regression remain.
+Safety, audit docs, light + dark visual baselines, smoke tests, confirmed dead-code removal, design-system docs, `<main>` landmarks, focus-only skip link, and route-level SEO metadata are in place. Production gates (`typecheck`, `lint`, `build`, e2e smoke) are green. Large structural moves, measured Lighthouse numbers, fuller a11y, and complete inventory remain.
 
 ## Before → after (architecture)
 

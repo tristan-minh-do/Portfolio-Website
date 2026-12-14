@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "test:baselines": "node scripts/capture-visual-baselines.mjs",
+    "test:baselines:dark": "node scripts/capture-dark-baselines.mjs",
     "knip": "knip"
   },
   "dependencies": {
