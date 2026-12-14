@@ -37,8 +37,8 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 
 ## Next safe action
 
-1. Re-run `test:visual-spot` after vibeData skeleton determinism; document remaining deltas.
-2. Keep dual compare-sliders / kit footers / globals rewrite parked.
+1. Keep dual compare-sliders / kit footers / globals rewrite parked.
+2. Optional: thin shared chrome for footer/Container (layout still imports agency kit).
 3. Optional Lighthouse when system Chrome is available.
 4. Keep updating `ACCEPTANCE.md`; do not mark goal complete until every row is proven.
 

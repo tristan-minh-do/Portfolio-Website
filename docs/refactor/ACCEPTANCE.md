@@ -24,8 +24,8 @@ Goal remains **incomplete** until every row is `proven` with current evidence. D
 | Confirmed dead code removed | **proven** | `DELETION_LOG.md` |
 | Uncertain deletions documented | **proven** | Candidates table in `DELETION_LOG.md` |
 | Clear component responsibilities | **partial** | Inventory expanded; oversized kits remain intentional |
-| Consistent folder structure | **partial** | hooks/lib split done; charts stay; high-risk merges parked |
-| Design tokens source of truth | **partial** | `globals.css` + documented exceptions; inference hex parked |
+| Consistent folder structure | **partial** | hooks/lib + PageHeader primitive; charts stay; high-risk merges parked |
+| Design tokens source of truth | **partial** | `globals.css` + blender/inference `#0a0a0a` → `background-dark` |
 | Appropriate error handling | **partial** | Forms preventDefault; Radix dialogs; no empty catches added |
 | No material perf regression | **partial** | `nav-metrics.json` baseline only; no Lighthouse |
 | Documentation complete | **partial** | Core docs present; FINAL_REPORT still WIP |

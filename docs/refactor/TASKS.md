@@ -23,13 +23,15 @@
 - [x] `ACCEPTANCE.md` evidence map
 - [x] Radix product modals documented as already focus-trapping
 - [x] `test:visual-spot` (pixelmatch) + first report (originals not overwritten)
+- [x] Explain spot-check bands (`VISUAL_DIFF_NOTES.md`); mid-body gate for structure
+- [x] VibeData skeleton RNG → deterministic + reduced-motion
+- [x] Inference nested `#0a0a0a` → `bg-background-dark`
+- [x] `PageHeader` → `ui/primitives` (fix ui→features boundary)
 
 ## Now / next
 
-- [x] Explain spot-check bands (`VISUAL_DIFF_NOTES.md`); mid-body gate for structure
-- [x] VibeData skeleton RNG → deterministic + reduced-motion (mid-body vs goldens still open)
+- [ ] Optional thin chrome layer for layout/footer agency imports
 - [ ] Additional Phase 4 moves only with clear importer maps
-- [ ] Computed-style gated token swaps for inference `#0a0a0a` (optional, HIGH risk)
 - [ ] Local Lighthouse JSON when system Chrome available
 - [ ] Flip every `ACCEPTANCE.md` row → finalize FINAL_REPORT
 
