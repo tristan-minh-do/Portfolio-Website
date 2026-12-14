@@ -60,6 +60,18 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L8 — Same hex ≠ always safe token swap
+
+**Problem:** Many kit surfaces use `bg-[#0a0a0a]`, which equals `--background-dark`.
+
+**Why it matters:** Light `--charcoal` is `#1e1d19`, not `#0a0a0a`. Blind “normalize to charcoal” would change light mode. Inference nested panels also couple hex to local shadow recipes.
+
+**What changed:** Only proven page-level cases (Blender) swapped to `bg-background-dark`. Inference kit hexes documented and left alone.
+
+**Interview angle:** Token migration needs theme-aware equivalence, not string equality alone.
+
+---
+
 ## L7 — Hooks belong in `src/hooks`, not `lib/`
 
 **Problem:** `useCalEmbed` and `useTypewriter` lived under `src/lib/` next to pure utilities.

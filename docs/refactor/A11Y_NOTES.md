@@ -10,7 +10,8 @@ Audit notes for Phase 12. Visual redesign deferred.
 | Primary nav landmark name | `NavBar` / `NavBarAlt` `aria-label="Primary"` |
 | Footer landmark name | `Footer` `aria-label="Site footer"` |
 | Page `<main id="top">` | Home + major feature/section shells |
-| Contact labels | `htmlFor` + labels on name/email/company |
+| Contact labels | `htmlFor` + labels on name/email/company/**message** |
+| Auth login labels | Radix `Label` + `htmlFor` on name/email/password fields |
 | Navbar semantics | `motion.nav` wrappers |
 
 ## Intentional / deferred

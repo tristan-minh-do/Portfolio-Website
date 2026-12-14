@@ -122,9 +122,12 @@ export function ContactFormGridWithDetails() {
           />
         </div>
         <div className="relative z-20 mb-4 w-full">
-          <p className="mb-2 inline-block text-sm font-medium text-neutral-600 dark:text-neutral-300">
+          <label
+            className="mb-2 inline-block text-sm font-medium text-neutral-600 dark:text-neutral-300"
+            htmlFor="message"
+          >
             Message
-          </p>
+          </label>
           <textarea
             id="message"
             rows={3}
