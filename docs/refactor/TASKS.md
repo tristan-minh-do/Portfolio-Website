@@ -26,7 +26,8 @@
 
 ## Now / next
 
-- [ ] Explain/stabilize blender + vibeData spot-check deltas
+- [x] Explain spot-check bands (`VISUAL_DIFF_NOTES.md`); mid-body gate for structure
+- [ ] Optional vibeData mid-demo stabilization (compare-only)
 - [ ] Additional Phase 4 moves only with clear importer maps
 - [ ] Computed-style gated token swaps for inference `#0a0a0a` (optional, HIGH risk)
 - [ ] Local Lighthouse JSON when system Chrome available

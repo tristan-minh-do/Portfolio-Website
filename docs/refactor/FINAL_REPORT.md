@@ -2,8 +2,8 @@
 
 **Branch:** `portfolio-refactor`  
 **Start:** `5a8aba2`  
-**Tip at writing:** `6cec3f3` (+ pending Cal constants / functional e2e / ACCEPTANCE)  
-**Status:** In progress. See `ACCEPTANCE.md` — criteria **not** all proven.
+**Tip at writing:** see `git log -1`  
+**Status:** In progress. See `ACCEPTANCE.md` + `VISUAL_DIFF_NOTES.md` — criteria **not** all proven.
 
 ## Executive summary
 

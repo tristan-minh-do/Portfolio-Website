@@ -66,12 +66,10 @@ Viewports: 360×800, 390×844, 430×932, 768×1024, 1024×768, 1280×800, 1440×
 
 - Command: `npm run test:visual-spot` (pixelmatch + pngjs)
 - Outputs: `docs/refactor/baselines/spot-check/report.json` (+ ignored PNG artifacts)
-- First run: **0/8 pass** at `maxDiffRatio` 0.002
-- Interpretation (do **not** auto-update originals):
-  - Home: originals were captured while primary nav Motion SSR left chrome off-screen; current includes visible nav after `PrimaryNavShell` fix — expected delta
-  - Contact: ~0.6% — likely AA / theme-icon noise
-  - Blender / VibeData: ~4–16% on overlap — needs manual review before any baseline regen; may include animation-frame / full-page height drift
-- Originals under `baselines/original/` stay frozen until an explicit regen decision
+- Details: `VISUAL_DIFF_NOTES.md`
+- Full-page: 0/8 at `maxDiffRatio` 0.002 (expected while goldens predate nav fix / kit hero media)
+- Mid-body structure (`1500–4000`): home+contact+blender pass on mobile; vibeData mid-demos fail; desktop home mid-body still noisy
+- Originals stay frozen until an explicit regen decision
 
 Still pending for richer coverage:
 

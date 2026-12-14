@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-14T12:48:02.146Z",
+  "capturedAt": "2026-12-14T12:54:44.345Z",
   "base": "http://127.0.0.1:3000",
   "maxDiffRatio": 0.002,
   "results": [
@@ -8,80 +8,144 @@
       "viewport": "390x844",
       "file": "home__390x844.png",
       "status": "fail",
-      "ratio": 0.06889163068064981,
-      "mismatched": 217763,
+      "structureStatus": "pass",
+      "ratio": 0.06772520919343868,
+      "mismatched": 214076,
       "note": "cropped overlap 390x8105 (was 390x8105 vs 390x8191)",
-      "maxDiffRatio": 0.002
+      "bands": {
+        "0-844": 0.270604,
+        "844-1500": 0,
+        "1500-4000": 0,
+        "4000-end": 0.078081
+      },
+      "maxDiffRatio": 0.002,
+      "midBodyMax": 0.01
     },
     {
       "route": "/contact",
       "viewport": "390x844",
       "file": "contact__390x844.png",
       "status": "fail",
-      "ratio": 0.0051612095553507,
-      "mismatched": 4535,
+      "structureStatus": "pass",
+      "ratio": 0.0051486906347092765,
+      "mismatched": 4524,
       "note": null,
-      "maxDiffRatio": 0.002
+      "bands": {
+        "0-844": 0.010545,
+        "844-1500": 0.000891,
+        "1500-4000": 0.002802,
+        "4000-end": null
+      },
+      "maxDiffRatio": 0.002,
+      "midBodyMax": 0.01
     },
     {
       "route": "/projects/devAI/blenderPlugin",
       "viewport": "390x844",
       "file": "projects__devAI__blenderPlugin__390x844.png",
       "status": "fail",
-      "ratio": 0.039404776264844524,
-      "mismatched": 166603,
+      "structureStatus": "pass",
+      "ratio": 0.039396971137585474,
+      "mismatched": 166570,
       "note": null,
-      "maxDiffRatio": 0.002
+      "bands": {
+        "0-844": 0.24685,
+        "844-1500": 0.320818,
+        "1500-4000": 0.003085,
+        "4000-end": 0.000091
+      },
+      "maxDiffRatio": 0.002,
+      "midBodyMax": 0.01
     },
     {
       "route": "/projects/devAI/vibeData",
       "viewport": "390x844",
       "file": "projects__devAI__vibeData__390x844.png",
       "status": "fail",
-      "ratio": 0.04193787225225089,
-      "mismatched": 165962,
+      "structureStatus": "fail",
+      "ratio": 0.041738748095306685,
+      "mismatched": 165174,
       "note": null,
-      "maxDiffRatio": 0.002
+      "bands": {
+        "0-844": 0.007148,
+        "844-1500": 0.00002,
+        "1500-4000": 0.162282,
+        "4000-end": 0.001915
+      },
+      "maxDiffRatio": 0.002,
+      "midBodyMax": 0.01
     },
     {
       "route": "/",
       "viewport": "1280x800",
       "file": "home__1280x800.png",
       "status": "fail",
-      "ratio": 0.1046921210169815,
-      "mismatched": 702325,
+      "structureStatus": "fail",
+      "ratio": 0.10394485785155505,
+      "mismatched": 697312,
       "note": "cropped overlap 1280x5241 (was 1280x5241 vs 1280x5265)",
-      "maxDiffRatio": 0.002
+      "bands": {
+        "0-844": 0.211919,
+        "844-1500": 0,
+        "1500-4000": 0.122471,
+        "4000-end": 0.048138
+      },
+      "maxDiffRatio": 0.002,
+      "midBodyMax": 0.01
     },
     {
       "route": "/contact",
       "viewport": "1280x800",
       "file": "contact__1280x800.png",
       "status": "fail",
-      "ratio": 0.005078422959572845,
-      "mismatched": 8522,
+      "structureStatus": "pass",
+      "ratio": 0.005073059687261633,
+      "mismatched": 8513,
       "note": null,
-      "maxDiffRatio": 0.002
+      "bands": {
+        "0-844": 0.006902,
+        "844-1500": 0.001768,
+        "1500-4000": null,
+        "4000-end": null
+      },
+      "maxDiffRatio": 0.002,
+      "midBodyMax": 0.01
     },
     {
       "route": "/projects/devAI/blenderPlugin",
       "viewport": "1280x800",
       "file": "projects__devAI__blenderPlugin__1280x800.png",
       "status": "fail",
-      "ratio": 0.1605655923374508,
-      "mismatched": 1514095,
+      "structureStatus": "pass",
+      "ratio": 0.1606000576896973,
+      "mismatched": 1514420,
       "note": "cropped overlap 1280x7367 (was 1280x7473 vs 1280x7367)",
-      "maxDiffRatio": 0.002
+      "bands": {
+        "0-844": 0.230396,
+        "844-1500": 0.574595,
+        "1500-4000": 0.000942,
+        "4000-end": 0.180999
+      },
+      "maxDiffRatio": 0.002,
+      "midBodyMax": 0.01
     },
     {
       "route": "/projects/devAI/vibeData",
       "viewport": "1280x800",
       "file": "projects__devAI__vibeData__1280x800.png",
       "status": "fail",
-      "ratio": 0.042053571428571426,
-      "mismatched": 418248,
+      "structureStatus": "fail",
+      "ratio": 0.0413846324002574,
+      "mismatched": 411595,
       "note": null,
-      "maxDiffRatio": 0.002
+      "bands": {
+        "0-844": 0.01714,
+        "844-1500": 0.000121,
+        "1500-4000": 0.121775,
+        "4000-end": 0.000683
+      },
+      "maxDiffRatio": 0.002,
+      "midBodyMax": 0.01
     }
   ]
 }
