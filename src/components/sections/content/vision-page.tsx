@@ -17,7 +17,9 @@ export function VisionPage() {
       )}
     >
       <NavBarAlt />
-      <FullscreenCarousel />
+      <main id="top">
+        <FullscreenCarousel />
+      </main>
     </div>
   );
 }

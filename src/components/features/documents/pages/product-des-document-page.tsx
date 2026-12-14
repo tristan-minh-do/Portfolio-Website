@@ -16,7 +16,9 @@ export function ProductDesDocumentPage({ project }: { project: ProjectId }) {
       className={cn(THEME, parleyTheme, "min-h-dvh w-full bg-background text-(--ink) antialiased scheme-light selection:bg-(--ink)/10 dark:scheme-dark")}
     >
       <NavBarAlt />
-      <ProductDocuments project={project} />
+      <main id="top">
+        <ProductDocuments project={project} />
+      </main>
       <Footer />
       <RouteReady />
     </div>

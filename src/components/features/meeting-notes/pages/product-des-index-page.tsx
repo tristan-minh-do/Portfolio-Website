@@ -13,7 +13,9 @@ export function ProductDesIndexPage() {
       className={cn(THEME, TOKENS, "min-h-dvh w-full bg-background text-(--ink) antialiased scheme-light selection:bg-(--ink)/10 dark:scheme-dark")}
     >
       <NavBarAlt />
-      <Hero />
+      <main id="top">
+        <Hero />
+      </main>
       <Footer />
     </div>
   );

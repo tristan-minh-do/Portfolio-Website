@@ -79,6 +79,7 @@ export function VibeDataPage() {
     >
       <Fonts />
       <NavBarAlt />
+      <main id="top">
       <Hero />
       <HeroSectionWithHub />
 
@@ -179,6 +180,7 @@ export function VibeDataPage() {
       >
         <PricingWithSwitch />
       </section>
+      </main>
       <Footer />
       <RouteReady />
     </div>
