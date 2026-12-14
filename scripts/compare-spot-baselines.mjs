@@ -92,10 +92,16 @@ async function main() {
         waitUntil: "networkidle",
         timeout: 60_000,
       });
-      await page.waitForTimeout(400);
       await page.evaluate(async () => {
         if (document.fonts?.ready) await document.fonts.ready;
       });
+      // Wait out route loader / heavy-route settle when present.
+      await page
+        .locator("[data-page-loader]")
+        .first()
+        .waitFor({ state: "detached", timeout: 8_000 })
+        .catch(() => {});
+      await page.waitForTimeout(1_200);
       await page.screenshot({ path: currentPath, fullPage: true });
 
       let entry = {

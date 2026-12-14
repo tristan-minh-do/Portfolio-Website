@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-14T12:46:40.979Z",
+  "capturedAt": "2026-12-14T12:48:02.146Z",
   "base": "http://127.0.0.1:3000",
   "maxDiffRatio": 0.002,
   "results": [
@@ -8,8 +8,8 @@
       "viewport": "390x844",
       "file": "home__390x844.png",
       "status": "fail",
-      "ratio": 0.045342381246144356,
-      "mismatched": 143325,
+      "ratio": 0.06889163068064981,
+      "mismatched": 217763,
       "note": "cropped overlap 390x8105 (was 390x8105 vs 390x8191)",
       "maxDiffRatio": 0.002
     },
@@ -18,8 +18,8 @@
       "viewport": "390x844",
       "file": "contact__390x844.png",
       "status": "fail",
-      "ratio": 0.0071915508666507335,
-      "mismatched": 6319,
+      "ratio": 0.0051612095553507,
+      "mismatched": 4535,
       "note": null,
       "maxDiffRatio": 0.002
     },
@@ -28,8 +28,8 @@
       "viewport": "390x844",
       "file": "projects__devAI__blenderPlugin__390x844.png",
       "status": "fail",
-      "ratio": 0.039337604866615104,
-      "mismatched": 166319,
+      "ratio": 0.039404776264844524,
+      "mismatched": 166603,
       "note": null,
       "maxDiffRatio": 0.002
     },
@@ -38,8 +38,8 @@
       "viewport": "390x844",
       "file": "projects__devAI__vibeData__390x844.png",
       "status": "fail",
-      "ratio": 0.04214154493054661,
-      "mismatched": 166768,
+      "ratio": 0.04193787225225089,
+      "mismatched": 165962,
       "note": null,
       "maxDiffRatio": 0.002
     },
@@ -48,8 +48,8 @@
       "viewport": "1280x800",
       "file": "home__1280x800.png",
       "status": "fail",
-      "ratio": 0.08895427876359474,
-      "mismatched": 596748,
+      "ratio": 0.1046921210169815,
+      "mismatched": 702325,
       "note": "cropped overlap 1280x5241 (was 1280x5241 vs 1280x5265)",
       "maxDiffRatio": 0.002
     },
@@ -58,8 +58,8 @@
       "viewport": "1280x800",
       "file": "contact__1280x800.png",
       "status": "fail",
-      "ratio": 0.006160612128146453,
-      "mismatched": 10338,
+      "ratio": 0.005078422959572845,
+      "mismatched": 8522,
       "note": null,
       "maxDiffRatio": 0.002
     },
@@ -68,8 +68,8 @@
       "viewport": "1280x800",
       "file": "projects__devAI__blenderPlugin__1280x800.png",
       "status": "fail",
-      "ratio": 0.16090801886792452,
-      "mismatched": 1517324,
+      "ratio": 0.1605655923374508,
+      "mismatched": 1514095,
       "note": "cropped overlap 1280x7367 (was 1280x7473 vs 1280x7367)",
       "maxDiffRatio": 0.002
     },
@@ -78,8 +78,8 @@
       "viewport": "1280x800",
       "file": "projects__devAI__vibeData__1280x800.png",
       "status": "fail",
-      "ratio": 0.04171995656370656,
-      "mismatched": 414930,
+      "ratio": 0.042053571428571426,
+      "mismatched": 418248,
       "note": null,
       "maxDiffRatio": 0.002
     }
