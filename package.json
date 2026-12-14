@@ -11,6 +11,7 @@
     "test:e2e": "playwright test",
     "test:baselines": "node scripts/capture-visual-baselines.mjs",
     "test:baselines:dark": "node scripts/capture-dark-baselines.mjs",
+    "test:perf": "node scripts/capture-perf-metrics.mjs",
     "knip": "knip"
   },
   "dependencies": {
