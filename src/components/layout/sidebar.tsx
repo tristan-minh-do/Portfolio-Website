@@ -659,7 +659,7 @@ export function MiscellaneousPage() {
   return (
     <div className={cn(TOKENS, "h-dvh max-h-dvh w-full overflow-hidden overscroll-none bg-background antialiased")}>
       <GroupedSidebar>
-        <div id="miscellaneous" className="flex scroll-mt-6 flex-col gap-8">
+        <main id="miscellaneous" className="flex scroll-mt-6 flex-col gap-8">
           {/* ---------- Photography ---------- */}
           <section aria-labelledby="photography-heading" className="flex flex-col gap-4">
             <div className="px-1">
@@ -734,7 +734,7 @@ export function MiscellaneousPage() {
               </Panel>
             </div>
           </section>
-        </div>
+        </main>
       </GroupedSidebar>
     </div>
   );
