@@ -44,7 +44,7 @@ export function NotFoundPage() {
         </div>
       )}
 
-      <PageHeader className="pointer-events-none top-auto bottom-[40%] left-1/2 z-20 w-max -translate-x-1/2 overflow-visible text-[clamp(10rem,52vw,20rem)] leading-none from-neutral-700 to-background-dark opacity-100 md:top-auto md:bottom-[40%] md:text-[clamp(14rem,36vw,22rem)] lg:top-auto lg:bottom-[40%] lg:text-[22rem]">
+      <PageHeader className="pointer-events-none top-auto bottom-[40%] left-1/2 z-20 w-max -translate-x-1/2 overflow-visible text-[clamp(10rem,52vw,20rem)] leading-none from-neutral-700 to-background-dark opacity-100 md:top-auto md:bottom-[40%] md:text-[clamp(14rem,36vw,22rem)] lg:top-auto lg:bottom-[40%] lg:text-[22rem] to-transparent from-20% to-80%">
         404
       </PageHeader>
 

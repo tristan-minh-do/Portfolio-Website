@@ -201,9 +201,9 @@ export const Projects = ({
                 className="bg-black/50 absolute inset-0 flex flex-col justify-between rounded-2xl p-6 backdrop-blur-md md:p-8"
               >
                 <motion.div variants={overlayItemVariants} className="space-y-2">
-                  <h3 className="type-h3 text-white">
+                  <h2 className="type-h2 text-white">
                     {project.title}
-                  </h3>
+                  </h2>
                   <p className="type-p text-white/80">
                     {project.summary}
                   </p>

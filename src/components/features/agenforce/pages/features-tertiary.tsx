@@ -9,12 +9,10 @@ export const FeaturesTertiary = () => {
   return (
     <section className="relative overflow-hidden pt-8 md:pt-10">
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 border-y border-neutral-200 dark:border-neutral-800  divide-neutral-200 dark:divide-neutral-800">
-          <div className="md:border-r border-b border-neutral-200 dark:border-neutral-800">
+        <div className="grid grid-cols-1 border-y border-neutral-200 md:grid-cols-2 dark:border-neutral-800">
+          <div className="border-b border-neutral-200 md:border-r dark:border-neutral-800">
             <CardContent>
-              <h3 className="type-h3">
-                Audit Trail
-              </h3>
+              <h3 className="type-h3">Audit Trail</h3>
               <CardDescription>
                 Tracks every agent action with full input-output visibility and
                 timestamps.
@@ -26,9 +24,7 @@ export const FeaturesTertiary = () => {
           </div>
           <div className="border-b border-neutral-200 dark:border-neutral-800">
             <CardContent>
-              <h3 className="type-h3">
-                Role-Based Access
-              </h3>
+              <h3 className="type-h3">Role-Based Access</h3>
               <CardDescription>
                 Controls who can launch, review, or manage agents based on
                 roles.
@@ -38,11 +34,9 @@ export const FeaturesTertiary = () => {
               <SkeletonTwo />
             </CardSkeleton>
           </div>
-          <div className="md:border-r border-neutral-200 dark:border-neutral-800">
+          <div className="border-neutral-200 md:border-r dark:border-neutral-800">
             <CardContent>
-              <h3 className="type-h3">
-                Approval Queue
-              </h3>
+              <h3 className="type-h3">Approval Queue</h3>
               <CardDescription>
                 Sends agent-generated content to human reviewers before it&apos;s
                 published.
@@ -52,11 +46,9 @@ export const FeaturesTertiary = () => {
               <SkeletonThree />
             </CardSkeleton>
           </div>
-          <div className=" dark:border-neutral-800">
+          <div>
             <CardContent>
-              <h3 className="type-h3">
-                Guardrail Engine
-              </h3>
+              <h3 className="type-h3">Guardrail Engine</h3>
               <CardDescription>
                 Applies brand, tone, and policy checks before output goes live.
               </CardDescription>
@@ -97,8 +89,8 @@ export const CardSkeleton = ({
   return (
     <div
       className={cn(
-        "relative h-80 sm:h-60 flex flex-col md:h-80 overflow-hidden perspective-distant",
-        className
+        "relative flex h-80 sm:h-60 flex-col overflow-hidden perspective-distant md:h-80",
+        className,
       )}
     >
       {children}

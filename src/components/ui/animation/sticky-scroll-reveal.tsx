@@ -100,7 +100,7 @@ export const StickyScroll = ({
           className="relative flex h-full justify-center space-x-10 overflow-y-auto p-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           ref={ref}
         >
-          <div className="relative flex items-start gap-4 self-start overflow-clip rounded-2xl bg-black/30 px-4 backdrop-blur-xs shadow-[inset_0_0_5px_rgb(255,255,255,0.3),0_10px_10px_2px_rgb(0,0,0,0.3)]">
+          <div className="relative flex items-start gap-4 self-start overflow-clip rounded-2xl bg-black/30 px-4 pe-7 md:pe-10 backdrop-blur-xs shadow-[inset_0_0_5px_rgb(255,255,255,0.3),0_10px_10px_2px_rgb(0,0,0,0.3)]">
             <div className="sticky -top-4 -mt-4 h-0 w-5 shrink-0 me-6">
               <svg
                 role="progressbar"
@@ -142,26 +142,29 @@ export const StickyScroll = ({
             <div className="max-w-2xl">
               {content.map((item, index) => (
                 <div key={item.title + index} className="my-20">
-                  <motion.h2
+                  <motion.h3
                     initial={{
                       opacity: 0,
                     }}
                     animate={{
                       opacity: activeCard === index ? 1 : 0.3,
                     }}
-                    className="text-2xl font-normal text-balance text-white"
+                    className="type-h3 text-balance text-white"
                   >
                     {item.title}
-                  </motion.h2>
+                  </motion.h3>
                   <BorderBeam className="mt-2 px-4 py-1">
-                    <motion.h2
+                    <motion.p
                       initial={{
                         opacity: 0,
                       }}
                       animate={{
                         opacity: activeCard === index ? 1 : 0.3,
                       }}
-                      className="text-xs dark:text-white text-white">Subheading title</motion.h2>
+                      className="type-subcaption"
+                    >
+                      Subheading title
+                    </motion.p>
                   </BorderBeam>
                   <motion.p
                     initial={{
@@ -170,7 +173,7 @@ export const StickyScroll = ({
                     animate={{
                       opacity: activeCard === index ? 1 : 0.3,
                     }}
-                    className="mt-3 max-w-sm text-[15px] leading-6 text-balance text-white text-[#a3a3a3]"
+                    className="card-p mt-3 max-w-sm text-pretty text-white"
                   >
                     {item.description}
                   </motion.p>

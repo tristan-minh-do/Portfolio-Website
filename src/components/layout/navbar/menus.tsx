@@ -177,7 +177,7 @@ function DetailColumn({ heading, items }: { heading: string; items: NavMenuLink[
                 <item.icon className="size-4 text-neutral-600 dark:text-neutral-300" />
               </div>
               <div className="min-w-0">
-                <p className="type-nav">{item.title}</p>
+                <p className="type-subnav">{item.title}</p>
                 {item.description && (
                   <p className="type-caption">
                     {item.description}
@@ -207,7 +207,7 @@ function PlainColumn({ heading, items }: { heading: string; items: NavMenuLink[]
               <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 dark:bg-neutral-700 dark:ring-white/10">
                 <item.icon className="size-4 text-neutral-700 dark:text-neutral-200" />
               </div>
-              <p className="type-nav">{item.title}</p>
+              <p className="type-subnav">{item.title}</p>
             </Link>
           </li>
         ))}
@@ -225,7 +225,7 @@ function MenuFooter({ footer }: { footer: NonNullable<NavMenu["footer"]> }) {
           <Link
             key={link.title}
             href={link.href}
-            className="type-nav flex items-center gap-1.5 hover:text-neutral-950 dark:hover:text-white"
+            className="type-subnav flex items-center gap-1.5 hover:text-neutral-950 dark:hover:text-white"
           >
             <link.icon className="size-4" />
             {link.title}
@@ -259,7 +259,7 @@ export function MobileNavMenu({ menu, onNavigate }: { menu: NavMenu; onNavigate:
                   <item.icon className="size-4 text-neutral-500 dark:text-neutral-400" />
                 </div>
                 <div className="min-w-0">
-                  <p className="type-nav">{item.title}</p>
+                  <p className="type-subnav">{item.title}</p>
                   <NavCaption>{item.description}</NavCaption>
                 </div>
               </Link>
@@ -267,23 +267,6 @@ export function MobileNavMenu({ menu, onNavigate }: { menu: NavMenu; onNavigate:
           </div>
         </div>
       ))}
-      {menu.feature && (
-        <Link
-          href={menu.feature.href}
-          onClick={onNavigate}
-          className="mt-1 flex items-center gap-3 rounded-lg px-1 py-2"
-        >
-          <img
-            src={menu.feature.image}
-            alt=""
-            className="size-10 shrink-0 rounded-md object-cover"
-          />
-          <div className="min-w-0">
-            <p className="type-nav">{menu.feature.title}</p>
-            <NavCaption>Read more</NavCaption>
-          </div>
-        </Link>
-      )}
     </div>
   );
 }

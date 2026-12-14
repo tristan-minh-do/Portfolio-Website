@@ -31,6 +31,7 @@ const twMerge = extendTailwindMerge({
         "type-nav-caption",
         "type-button",
         "type-nav",
+        "type-subnav",
       ],
     },
   },

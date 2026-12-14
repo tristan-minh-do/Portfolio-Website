@@ -332,13 +332,14 @@ export function Workflows() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
+            <p className="type-subcaption">Workflows</p>
             <h2
               id={`${id}-heading`}
-              className="type-h2 max-w-[20ch]"
+              className="type-h2 mt-1 max-w-[20ch]"
             >
               Wire up an endpoint in a minute
             </h2>
-            <p className="mt-6 max-w-[48ch] text-base text-pretty text-(--paper)/65 sm:text-lg">
+            <p className="type-p mt-6 max-w-[48ch] text-(--paper)/65">
               Connect a model, hardware, regions and a prompt. Kestrel turns the graph into a
               live API.
             </p>

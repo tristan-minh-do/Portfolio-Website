@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import { FolderIllustration } from "@/src/components/sections/features";
 import { IconCloud } from "@/src/components/ui/data-display/icon-cloud";
-import { projectIndexType } from "@/src/components/ui/primitives/typography";
+import { BorderBeam } from "@/src/components/ui/effects/border-beam";
 
 type Subheading = { id: string; title: string; body: string };
 type Heading = { id: string; title: string; body: string; subheadings: Subheading[] };
@@ -416,87 +416,130 @@ export function ProjectDocuments() {
       className="scroll-mt-28 px-6 py-8 md:px-6 md:py-12"
     >
       <div className="grid w-full items-start gap-10 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-14">
-        <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-2">
-          <p className="type-subcaption">
-            Projects
-          </p>
-          <div role="tablist" aria-label="Project documents" className="mt-3 grid gap-1 rounded-2xl bg-neutral-100 p-1 dark:bg-neutral-900">
-            {documents.map((item) => {
-              const selected = item.id === doc.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  id={`tab-${item.id}`}
-                  aria-selected={selected}
-                  aria-controls="project-document"
-                  onClick={() => openDocument(item.id)}
-                  className={cn(
-                    "rounded-xl px-3 py-2 text-left transition-colors",
-                    selected
-                      ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-white"
-                      : "text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-100",
-                  )}
-                >
-                  <span className="text-xs block">{item.kicker}</span>
-                  <span className="block text-sm font-medium">{item.tab}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 flex items-baseline justify-between">
-            <p className="type-subcaption">
-              In this document:
-            </p>
-            <p className="text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
-              {Math.round(progress * 100)}%
-            </p>
-          </div>
-
-          <nav aria-label="Document outline" className="relative mt-4">
-            <div className="absolute top-2 bottom-2 left-[6px] w-px bg-neutral-200 dark:bg-neutral-800" />
+        <aside className="min-w-0 lg:sticky lg:top-28 lg:flex lg:max-h-[calc(100dvh-8rem)] lg:flex-col">
+          <div className="shrink-0">
+            <p className="type-subcaption">Projects</p>
             <div
-              className="absolute top-2 left-[6px] w-px origin-top bg-emerald-500 dark:bg-emerald-400"
-              style={{ height: `calc((100% - 1rem) * ${progress})` }}
-            />
-            <ol className="space-y-0.5">
-              {items.map((item, index) => {
-                const active = item.id === currentId;
-                const passed = index < currentIndex;
+              role="tablist"
+              aria-label="Project documents"
+              className="mt-3 flex w-full gap-1 rounded-2xl bg-neutral-100 p-1 dark:bg-neutral-900 lg:grid"
+            >
+              {documents.map((item) => {
+                const selected = item.id === doc.id;
+                const tab = (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`tab-${item.id}`}
+                    aria-selected={selected}
+                    aria-controls="project-document"
+                    onClick={() => openDocument(item.id)}
+                    className={cn(
+                      "relative z-10 block min-w-0 w-full rounded-xl px-2.5 py-2 text-left transition-colors sm:px-3",
+                      selected
+                        ? "text-neutral-900 dark:text-white"
+                        : "flex-1 text-neutral-500 hover:text-neutral-800 lg:flex-none dark:text-neutral-400 dark:hover:text-neutral-100",
+                    )}
+                  >
+                    <span className="text-xs block">{item.kicker}</span>
+                    <span className="block truncate text-sm font-medium lg:whitespace-normal">
+                      {item.tab}
+                    </span>
+                  </button>
+                );
+
+                if (!selected) {
+                  return (
+                    <span key={item.id} className="contents">
+                      {tab}
+                    </span>
+                  );
+                }
+
                 return (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => jumpTo(item.id)}
-                      aria-current={active ? "location" : undefined}
-                      className={cn(
-                        "relative flex w-full rounded-md py-1.5 pr-2 text-left text-[13px] leading-5 transition-colors",
-                        item.depth === 0 ? "pl-6 font-medium" : item.depth === 1 ? "pl-9" : "pl-12 text-[12px]",
-                        active
-                          ? "text-neutral-900 dark:text-white"
-                          : passed
-                            ? "text-neutral-600 dark:text-neutral-300"
-                            : "text-neutral-400 hover:text-neutral-700 dark:text-neutral-500 dark:hover:text-neutral-200",
-                      )}
-                    >
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "absolute top-1/2 left-0 size-[13px] -translate-y-1/2 rounded-full border bg-background",
-                          active || passed
-                            ? "border-emerald-500 bg-emerald-500 dark:border-emerald-400 dark:bg-emerald-400"
-                            : "border-neutral-300 dark:border-neutral-700",
-                        )}
-                      />
-                      {item.title}
-                    </button>
-                  </li>
+                  <BorderBeam
+                    key={item.id}
+                    radius="0.75rem"
+                    className="block min-w-0 w-full flex-1 rounded-xl shadow-md lg:flex-none dark:shadow-[0_0_5px_rgb(255,255,255,0.4)]"
+                  >
+                    {tab}
+                  </BorderBeam>
                 );
               })}
-            </ol>
-          </nav>
+            </div>
+          </div>
+
+          <div className="mt-5 flex max-h-56 flex-col overflow-x-visible overflow-y-clip rounded-2xl border border-neutral-300 p-3 dark:border-neutral-700 sm:mt-6 sm:max-h-64 lg:mt-6 lg:min-h-0 lg:max-h-none lg:flex-1">
+            <div className="flex shrink-0 items-baseline justify-between gap-3 px-1">
+              <p className="type-subcaption">In this document:</p>
+              <p className="text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
+                {Math.round(progress * 100)}%
+              </p>
+            </div>
+
+            <nav
+              aria-label="Document outline"
+              className="relative -mx-3 mt-3 min-h-0 flex-1 overflow-x-visible overflow-y-auto overscroll-contain px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <div className="relative overflow-x-visible">
+                <div className="absolute top-2 bottom-2 left-2.5 h-auto w-0.5 -translate-x-1/2 bg-neutral-200 dark:bg-neutral-700" />
+                <div
+                  className="absolute top-2 left-2.5 w-0.5 origin-top -translate-x-1/2 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500"
+                  style={{ height: `calc((100% - 1rem) * ${progress})` }}
+                />
+                <ol className="space-y-0.5">
+                  {items.map((item, index) => {
+                    const active = item.id === currentId;
+                    const passed = index < currentIndex;
+                    const reached = active || passed;
+                    return (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          onClick={() => jumpTo(item.id)}
+                          aria-current={active ? "location" : undefined}
+                          className={cn(
+                            "relative flex w-full overflow-visible rounded-md py-1.5 pr-2 text-left text-[13px] leading-5 transition-colors",
+                            item.depth === 0
+                              ? "pl-7 font-medium"
+                              : item.depth === 1
+                                ? "pl-9"
+                                : "pl-12 text-[12px]",
+                            active
+                              ? "text-neutral-900 dark:text-white"
+                              : passed
+                                ? "text-neutral-600 dark:text-neutral-300"
+                                : "text-neutral-400 hover:text-neutral-700 dark:text-neutral-500 dark:hover:text-neutral-200",
+                          )}
+                        >
+                          <span
+                            aria-hidden
+                            className="absolute top-1/2 left-0 flex size-5 -translate-y-1/2 items-center justify-center overflow-visible rounded-full bg-white dark:bg-black dark:shadow-[0_0_2px_rgb(255,255,255,0.9)]"
+                          >
+                            <span
+                              className={cn(
+                                "relative block size-2.5 transition-transform",
+                                active && "scale-125",
+                              )}
+                            >
+                              <span className="absolute inset-0 rounded-full border border-neutral-300 bg-neutral-200 dark:border-neutral-700 dark:bg-neutral-800" />
+                              <span
+                                className={cn(
+                                  "absolute inset-0 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 transition-opacity",
+                                  reached ? "opacity-100" : "opacity-0",
+                                )}
+                              />
+                            </span>
+                          </span>
+                          {item.title}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            </nav>
+          </div>
         </aside>
 
         <article
@@ -510,30 +553,18 @@ export function ProjectDocuments() {
           <div className="mt-20 space-y-20">
             {doc.chapters.map((chapter) => (
               <section key={chapter.id} id={chapter.id} data-toc-id={chapter.id} className="scroll-mt-28">
-                <h2 className={cn(projectIndexType.title, projectIndexType.titleColor)}>
-                  {chapter.title}
-                </h2>
-                <p className={cn(projectIndexType.paragraph, projectIndexType.paragraphColor, "mt-4 max-w-2xl")}>
-                  {chapter.lede}
-                </p>
+                <h2 className="type-h2">{chapter.title}</h2>
+                <p className="type-p mt-4 max-w-2xl">{chapter.lede}</p>
                 <div className="mt-10 space-y-10">
                   {chapter.headings.map((heading) => (
                     <div key={heading.id} id={heading.id} data-toc-id={heading.id} className="scroll-mt-28">
-                      <h3 className={cn(projectIndexType.subtitle)}>
-                        {heading.title}
-                      </h3>
-                      <p className={cn(projectIndexType.paragraph, projectIndexType.paragraphColor, "mt-3 max-w-2xl")}>
-                        {heading.body}
-                      </p>
+                      <h3 className="type-h3">{heading.title}</h3>
+                      <p className="type-p mt-3 max-w-2xl">{heading.body}</p>
                       <div className="mt-6 space-y-6 border-l border-neutral-200 pl-5 dark:border-neutral-800">
                         {heading.subheadings.map((sub) => (
                           <div key={sub.id} id={sub.id} data-toc-id={sub.id} className="scroll-mt-28">
-                            <h4 className="type-h4">
-                              {sub.title}
-                            </h4>
-                            <p className="type-caption mt-2 max-w-2xl">
-                              {sub.body}
-                            </p>
+                            <p className="type-subcaption">{sub.title}</p>
+                            <p className="type-p mt-2 max-w-2xl">{sub.body}</p>
                           </div>
                         ))}
                       </div>
@@ -554,13 +585,9 @@ function DocumentCover({ doc }: { doc: ProjectDocument }) {
   return (
     <div id={`${doc.id}-cover`} data-toc-id={`${doc.id}-cover`} className="scroll-mt-28">
       <Header>
-        <h2 className={cn(projectIndexType.title, projectIndexType.titleColor, "mx-auto w-fit text-center font-sans")}>
-          {doc.title}
-        </h2>
+        <h2 className="type-h2 mx-auto w-fit text-center font-sans">{doc.title}</h2>
       </Header>
-      <p className={cn(projectIndexType.paragraph, projectIndexType.paragraphColor, "mx-auto mt-4 max-w-lg text-center")}>
-        {doc.summary}
-      </p>
+      <p className="type-p mx-auto mt-4 max-w-lg text-center">{doc.summary}</p>
       <div className="mx-auto mt-16 grid grid-cols-1 gap-4 md:auto-rows-[25rem] md:grid-cols-5">
         {doc.cards.map((card) => (
           <Card key={card.title} className={cn("flex flex-col justify-between", card.span)}>
@@ -935,14 +962,7 @@ const CardTitle = ({
   className?: string;
 }) => {
   return (
-    <h3
-      className={cn(
-        "font-sans text-base font-medium tracking-tight text-foreground",
-        className
-      )}
-    >
-      {children}
-    </h3>
+    <h3 className={cn("type-h3", className)}>{children}</h3>
   );
 };
 const CardDescription = ({
@@ -955,7 +975,7 @@ const CardDescription = ({
   return (
     <p
       className={cn(
-        "font-sans max-w-xs mt-2 text-body font-normal text-muted-foreground",
+        "type-p mt-2 max-w-xs text-muted-foreground",
         className
       )}
     >

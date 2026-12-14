@@ -31,7 +31,7 @@ export function CTA() {
             Host your websites <br />
             with zero friction today
           </motion.h2>
-          <p className="max-w-md mt-8 text-center md:text-left text-small md:text-body mx-auto md:mx-0 text-muted-foreground">
+          <p className="type-p mx-auto mt-8 max-w-md text-center text-muted-foreground md:mx-0 md:text-left">
             Experience lightning-fast hosting with unparalleled reliability. Our
             cutting-edge infrastructure ensures your website stays online 24/7,
             with 99.9% uptime guaranteed.

@@ -12,7 +12,7 @@ export function PricingWithSwitch() {
         <h2 className="text-center type-h2">
           Simple pricing for your ease
         </h2>
-        <p className="mx-auto mt-2 px-20 max-w-185 text-center text-base text-pretty text-(--muted) type-p sm:text-[1.0625rem] sm:leading-7">
+        <p className="type-p mx-auto mt-2 max-w-185 px-20 text-center text-(--muted)">
           Every AI offers a wide range of services. You can choose the one that
           suits your needs. Select from your favourite plan and get started
           instantly.
@@ -64,7 +64,7 @@ export function Pricing() {
               <p
                 className={cn(
                   tier.featured ? "text-[#a3a3a3]" : "text-(--muted)",
-                  "mt-6 h-12 text-[15px] leading-6 md:h-12 xl:h-12",
+                  "type-p mt-6 h-12 md:h-12 xl:h-12",
                 )}
               >
                 {tier.description}
@@ -73,7 +73,7 @@ export function Pricing() {
                 role="list"
                 className={cn(
                   tier.featured ? "text-[#a3a3a3]" : "text-(--muted)",
-                  "mt-8 space-y-3 text-[15px] leading-6 sm:mt-10",
+                  "type-p mt-8 space-y-3 sm:mt-10",
                 )}
               >
                 {tier.features.map((feature) => (

@@ -69,10 +69,10 @@ function PrimaryNavShell({ children }: { children: ReactNode }) {
 export function NavBar() {
   return (
     <PrimaryNavShell>
-      <div className="hidden lg:block w-full">
+      <div className="hidden md:block w-full">
         <DesktopNavbar navItems={navItems} />
       </div>
-      <div className="flex h-full w-full items-center lg:hidden ">
+      <div className="flex h-full w-full items-center md:hidden">
         <MobileNavbar navItems={navItems} />
       </div>
     </PrimaryNavShell>
@@ -82,10 +82,10 @@ export function NavBar() {
 export function NavBarAlt() {
   return (
     <PrimaryNavShell>
-      <div className="hidden lg:block w-full">
+      <div className="hidden md:block w-full">
         <DesktopNavbarAlt navItems={navItems} />
       </div>
-      <div className="flex h-full w-full items-center lg:hidden ">
+      <div className="flex h-full w-full items-center md:hidden">
         <MobileNavbarAlt navItems={navItems} />
       </div>
     </PrimaryNavShell>

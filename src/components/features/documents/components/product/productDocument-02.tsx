@@ -117,7 +117,7 @@ export function RollWellDocument() {
           <h2 className="mt-4 type-h2">
             Too many screens for one question
           </h2>
-          <div className="mt-8 space-y-6 text-[1.0625rem] leading-8 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-8 space-y-6 type-p text-neutral-600 dark:text-neutral-300">
             <p>
               The product had a screen for every idea that had survived a meeting. Someone new could not tell which screen to read. Someone coming back could not tell what had changed since yesterday.
             </p>
@@ -169,7 +169,7 @@ export function RollWellDocument() {
           <h2 className="mt-4 type-h2">
             How people actually scanned
           </h2>
-          <div className="mt-8 space-y-6 text-[1.0625rem] leading-8 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-8 space-y-6 type-p text-neutral-600 dark:text-neutral-300">
             <p>
               We printed six screens, shuffled them, and asked people to find one fact: a price, the owner of a task, or whether a deploy had finished. We watched the finger, not a timer.
             </p>
@@ -179,7 +179,7 @@ export function RollWellDocument() {
               <p className="type-subcaption">
                 Order
               </p>
-              <p className="mt-2 text-[1.0625rem] leading-8 text-neutral-700 dark:text-neutral-200">
+              <p className="mt-2 type-p text-neutral-700 dark:text-neutral-200">
                 People started at the largest type, then the number, then the button. A paragraph under a heading was read when the heading had already failed to answer them.
               </p>
             </li>
@@ -187,7 +187,7 @@ export function RollWellDocument() {
               <p className="type-subcaption">
                 Change
               </p>
-              <p className="mt-2 text-[1.0625rem] leading-8 text-neutral-700 dark:text-neutral-200">
+              <p className="mt-2 type-p text-neutral-700 dark:text-neutral-200">
                 A badge that said “Updated” was passed over. A sentence that said what had changed was read aloud.
               </p>
             </li>
@@ -195,7 +195,7 @@ export function RollWellDocument() {
               <p className="type-subcaption">
                 States
               </p>
-              <p className="mt-2 text-[1.0625rem] leading-8 text-neutral-700 dark:text-neutral-200">
+              <p className="mt-2 type-p text-neutral-700 dark:text-neutral-200">
                 When loading replaced the page with a spinner, people thought they had navigated away. The same frame, with the content dimmed, kept them in place.
               </p>
             </li>
@@ -243,7 +243,7 @@ export function RollWellDocument() {
           <h2 className="mt-4 type-h2">
             One job, then the next
           </h2>
-          <div className="mt-8 space-y-6 text-[1.0625rem] leading-8 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-8 space-y-6 type-p text-neutral-600 dark:text-neutral-300">
             <p>
               Section titles stay quiet. The smaller line under them carries the point, because that is the line people read.
             </p>

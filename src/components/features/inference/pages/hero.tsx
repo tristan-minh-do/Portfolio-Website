@@ -6,6 +6,7 @@ import { cn } from "@/src/lib/utils";
 import { EASE, LANDSCAPE_SRC, TOKENS } from "@/src/components/features/inference/ui";
 import { Dashboard } from "@/src/components/features/inference/components";
 import { PillButton } from "@/src/components/ui/primitives/pill-button";
+import { BorderBeam } from "@/src/components/ui/effects/border-beam";
 
 const _NAV_LINKS = [
   { href: "#features", label: "Features" },
@@ -62,7 +63,37 @@ export function Hero() {
         <Landscape y={parallaxY} />
 
         <div className="relative z-10 flex flex-col items-center px-6 pt-36 text-center sm:pt-44">
-          <h1 className="mt-8 max-w-[20ch] type-h1 text-balance">
+          <motion.div {...reveal(0)}>
+            <BorderBeam>
+              <a
+                href="#features"
+                className="inline-flex items-center gap-2.5 rounded-full bg-white/10 py-1.5 pr-2.5 pl-3.5 text-[13px] text-white/75 ring-1 ring-white/15 backdrop-blur-sm transition-colors duration-150 hover:bg-white/15"
+              >
+                <span>Blender plugin is live</span>
+                <span aria-hidden="true" className="h-3.5 w-px bg-white/20" />
+                <span className="inline-flex items-center gap-0.5 font-medium text-white">
+                  See features
+                  <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    className="size-3.5"
+                  >
+                    <path
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M9 18a30.6 30.6 0 0 0 5.817-5.49.8.8 0 0 0 0-1.02A30.6 30.6 0 0 0 9 6"
+                    />
+                  </svg>
+                </span>
+              </a>
+            </BorderBeam>
+          </motion.div>
+
+          <h1 className="max-w-[20ch] type-h1 text-balance">
             {headline.map((line, row) => (
               <span key={row}>
                 {line.map((word, i) => (
@@ -88,7 +119,7 @@ export function Hero() {
 
           <motion.p
             {...reveal(0.55)}
-            className="mt-6 max-w-[48ch] text-base text-pretty text-(--paper)/70 sm:text-lg"
+            className="type-p mt-6 max-w-[48ch] text-(--paper)/70"
           >
             Deploy open or custom models on GPUs that scale to zero. We send
             each request to the region nearest your user.

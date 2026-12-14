@@ -101,7 +101,7 @@ export function Cta() {
           >
             Bring every meeting into one shared memory
           </h2>
-          <div className="flex max-w-[48ch] flex-col gap-3 text-base text-pretty text-(--m-muted) sm:text-sm sm:leading-6">
+          <div className="type-p flex max-w-[48ch] flex-col gap-3 text-(--m-muted)">
             <p>
               Shared folders, team search, and summaries that land in the tools
               your company already uses.

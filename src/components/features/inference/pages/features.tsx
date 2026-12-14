@@ -105,9 +105,10 @@ export function Features() {
   return (
     <Section id="features" labelledBy={`${id}-heading`} className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
+        <p className="type-subcaption">Features</p>
         <h2
           id={`${id}-heading`}
-          className="type-h2 max-w-[24ch]"
+          className="type-h2 mt-1 max-w-[24ch]"
         >
           Everything between your weights and your users
         </h2>
@@ -216,7 +217,7 @@ export function Features() {
               animate={{ opacity: i === active ? 1 : 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.25, ease: EASE }}
               className={cn(
-                "col-start-1 row-start-1 max-w-[52ch] text-base text-pretty text-(--paper)/65 lg:max-w-[40ch] lg:text-sm",
+                "type-p col-start-1 row-start-1 max-w-[52ch] text-(--paper)/65 lg:max-w-[40ch]",
                 PANEL_COLUMN[i],
                 i !== active && "pointer-events-none select-none",
               )}

@@ -148,7 +148,7 @@ export function Team() {
       </ul>
 
       <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-5 sm:mt-12">
-        <p className="max-w-[60ch] text-base leading-7 text-pretty text-(--m-muted)">
+        <p className="type-p max-w-[60ch] text-(--m-muted)">
           We are eleven people in Lisbon and Toronto. Most of us spent years as
           the one typing in the corner of every meeting, half listening. Parley
           is the tool we wanted then: quiet, private, and finished before the

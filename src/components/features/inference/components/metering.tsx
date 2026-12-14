@@ -24,7 +24,8 @@ export function Metering() {
   return (
     <Section id="metering" labelledBy="metering-heading" className="pt-20 lg:pt-30">
       <div className="mx-auto max-w-7xl px-6">
-        <h2 id="metering-heading" className="type-h2">
+        <p className="type-subcaption">Metering</p>
+        <h2 id="metering-heading" className="type-h2 mt-1">
           Usage in, revenue out
         </h2>
         <p className="mt-2 text-xl text-balance font-normal text-(--paper)/45 sm:text-2xl">Kestrel runs everything in between</p>

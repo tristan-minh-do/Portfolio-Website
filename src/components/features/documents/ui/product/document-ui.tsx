@@ -350,7 +350,7 @@ export const CardDescription = ({
   return (
     <p
       className={cn(
-        "font-sans max-w-xs mt-2 text-body font-normal text-muted-foreground",
+        "type-p mt-2 max-w-xs text-muted-foreground",
         className
       )}
     >

@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { cn } from "@/src/lib/utils";
 import { TrafficLights, EASE_OUT, logoSrc } from "@/src/components/features/meeting-notes/ui";
 
@@ -190,25 +190,39 @@ function Toolbar({ title, meta }: { title: string; meta: ReactNode }) {
 
 function Waveform({ bars = 72 }: { bars?: number }) {
   const shouldReduceMotion = useReducedMotion();
+  // Motion serializes style numbers differently on SSR vs client (120 vs "120px",
+  // float precision). Keep bars static until mount so hydration matches.
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => setAnimate(true), []);
 
   return (
     <div className="flex h-[120px] items-center justify-center gap-[3px]">
       {Array.from({ length: bars }, (_, index) => {
         const seed = Math.sin(index * 12.9898) * 43758.5453;
-        const rand = seed - Math.floor(seed);
-        const envelope = Math.sin((index / (bars - 1)) * Math.PI);
-        const base = 0.18 + envelope * (0.35 + rand * 0.45);
+        const rand = Number((seed - Math.floor(seed)).toFixed(6));
+        const envelope = Math.sin((index / Math.max(bars - 1, 1)) * Math.PI);
+        const base = Number((0.18 + envelope * (0.35 + rand * 0.45)).toFixed(6));
+        const opacity = Number((0.25 + envelope * 0.75).toFixed(6));
+        const className =
+          "h-[120px] w-[4px] origin-center rounded-full bg-(--m-ink)";
+
+        if (!animate || shouldReduceMotion) {
+          return (
+            <span
+              key={index}
+              className={className}
+              style={{ opacity, transform: `scaleY(${base})` }}
+            />
+          );
+        }
+
         return (
           <motion.span
             key={index}
-            className="w-[4px] origin-center rounded-full bg-(--m-ink)"
-            style={{ height: 120, opacity: 0.25 + envelope * 0.75 }}
+            className={className}
+            style={{ opacity }}
             initial={{ scaleY: base }}
-            animate={
-              shouldReduceMotion
-                ? { scaleY: base }
-                : { scaleY: [base, base * 0.35, base * 1.1, base * 0.6, base] }
-            }
+            animate={{ scaleY: [base, base * 0.35, base * 1.1, base * 0.6, base] }}
             transition={{
               duration: 1.1 + rand * 0.9,
               repeat: Infinity,

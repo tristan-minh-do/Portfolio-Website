@@ -15,16 +15,16 @@ export const Quotes = () => {
           className="w-20 dark:invert"
         />
       </div>
-      <div className="-tracking-xs text-muted-foreground z-10 text-base leading-6 font-medium">
+      <div className="type-p z-10 text-muted-foreground">
         “Since adding the AI assistant to our store, our support load has
         dropped by nearly 60% Customers now get instant answers about
         supplements, dosages.”
       </div>
       <div className="flex items-center gap-2 z-10">
-        <span className="-tracking-xs text-base leading-6 font-medium">
+        <span className="type-p font-medium">
           — James Finley
         </span>
-        <span className="-tracking-xs text-muted-foreground text-base leading-6 font-medium">
+        <span className="type-p font-medium text-muted-foreground">
           Founder, Primer
         </span>
       </div>

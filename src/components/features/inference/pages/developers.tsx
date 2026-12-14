@@ -240,15 +240,18 @@ export function Developers() {
   return (
     <Section id="developers" labelledBy={`${id}-heading`} className="">
       <div className="mx-auto max-w-7xl px-6">
+        <motion.p {...reveal(0)} className="type-subcaption">
+          Developers
+        </motion.p>
         <motion.h2
-          {...reveal(0)}
+          {...reveal(0.04)}
           id={`${id}-heading`}
-          className="type-h2 max-w-[22ch]"
+          className="type-h2 mt-1 max-w-[22ch]"
         >
           Change one URL. <br className="max-sm:hidden" />
           Keep the code you have.
         </motion.h2>
-        <motion.p {...reveal(0.08)} className="mt-5 max-w-[56ch] text-base text-pretty text-(--paper)/60">
+        <motion.p {...reveal(0.08)} className="type-p mt-5 max-w-[56ch] text-(--paper)/60">
           Kestrel speaks the OpenAI API, so the SDKs and tools you use today work without changes.
         </motion.p>
         <motion.div {...reveal(0.16)} className="mt-8 flex flex-wrap gap-3">

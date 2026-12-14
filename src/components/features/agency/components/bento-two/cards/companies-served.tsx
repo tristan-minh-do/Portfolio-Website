@@ -29,7 +29,7 @@ export const Metrics = () => {
         </span>
       </div>
       <div className="z-10">
-        <span className="-tracking-xs text-muted-foreground text-base leading-6">
+        <span className="type-p text-muted-foreground">
           We design and build websites that drive results and help your business
           grow. No Calls. No BS. Just Results.
         </span>

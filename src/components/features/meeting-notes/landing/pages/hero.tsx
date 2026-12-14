@@ -183,7 +183,7 @@ export function Hero() {
         </div>
         <figcaption
           aria-hidden="true"
-          className="relative mt-5 flex min-h-12 justify-center text-center text-sm text-pretty text-(--m-muted) sm:min-h-6"
+          className="type-p relative mt-5 flex min-h-12 justify-center text-center text-(--m-muted) sm:min-h-6"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span

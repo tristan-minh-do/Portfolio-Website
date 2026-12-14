@@ -102,17 +102,28 @@ export function Cta() {
             </motion.a>
 
             <div className="mt-24 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-              <motion.h2
-                id={`${id}-heading`}
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 12, filter: reduceMotion ? "blur(0px)" : "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
-                className="type-h2 max-w-[16ch]"
-              >
-                Ready to serve <br className="max-sm:hidden" />
-                your first model?
-              </motion.h2>
+              <div>
+                <motion.p
+                  initial={{ opacity: 0, y: reduceMotion ? 0 : 12, filter: reduceMotion ? "blur(0px)" : "blur(8px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
+                  className="type-subcaption"
+                >
+                  Get started
+                </motion.p>
+                <motion.h2
+                  id={`${id}-heading`}
+                  initial={{ opacity: 0, y: reduceMotion ? 0 : 12, filter: reduceMotion ? "blur(0px)" : "blur(8px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
+                  className="type-h2 mt-1 max-w-[16ch]"
+                >
+                  Ready to serve <br className="max-sm:hidden" />
+                  your first model?
+                </motion.h2>
+              </div>
               <motion.div
                 initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
                 whileInView={{ opacity: 1, y: 0 }}

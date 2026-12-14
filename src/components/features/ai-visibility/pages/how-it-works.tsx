@@ -418,17 +418,14 @@ export function HowItWorks() {
     <section aria-labelledby="how-title" className="px-4 py-20 sm:px-6 sm:py-25">
       <div className="mx-auto max-w-[1200px]">
         <div className="flex flex-col items-center text-center">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-(--panel) py-1 pr-3 pl-2 text-xs font-medium text-(--ink)">
-            <CitedMark className="size-3.5" />
-            How it works
-          </p>
+          <p className="type-subcaption">How it works</p>
           <h2
             id="how-title"
             className="mt-5 type-h2"
           >
             Find the gap, ship the page, get named
           </h2>
-          <p className="mt-5 max-w-[50ch] text-base text-pretty text-(--muted) sm:text-[1.0625rem] sm:leading-7">
+          <p className="type-p mt-5 max-w-[50ch] text-(--muted)">
             Cited finds the questions where AI names someone else, drafts the page that would change the answer, and
             checks again after you publish.
           </p>
@@ -477,7 +474,7 @@ export function HowItWorks() {
                     className="px-6 pb-6 sm:px-7"
                     aria-hidden={!active}
                   >
-                    <p className="max-w-[34ch] pl-9 text-[15px] leading-6 text-pretty text-(--muted)">{item.body}</p>
+                    <p className="type-p max-w-[34ch] pl-9 text-(--muted)">{item.body}</p>
                   </motion.div>
                   {active && !reduce && (
                     <motion.span
