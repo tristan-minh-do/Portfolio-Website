@@ -14,7 +14,11 @@
     "scripts/**",
     "src/content/blog/**",
     "src/components/features/*/index.ts",
-    "src/components/features/*/icons/index.ts"
+    "src/components/features/*/icons/index.ts",
+    "src/lib/db.ts",
+    "src/lib/source.ts",
+    "neon.ts",
+    "mdx-components.tsx"
   ],
   "ignoreDependencies": [
     "@neon/config",
@@ -22,6 +26,9 @@
     "@neondatabase/serverless",
     "fumadocs-ui",
     "@eslint/eslintrc",
-    "prettier-plugin-tailwindcss"
+    "prettier-plugin-tailwindcss",
+    "tw-animate-css",
+    "tailwindcss",
+    "@tailwindcss/typography"
   ]
 }

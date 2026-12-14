@@ -44,16 +44,16 @@ Living inventory. Aceternity-derived pieces are marked. Expand as refactors touc
 
 ## Feature kits
 
-| Kit | Path | Role |
-|-----|------|------|
-| agency | `features/agency` | Home, projects listing chrome |
-| product | `features/product` | Marquee / productDes pages |
-| inference | `features/inference` | Blender plugin / Kestrel |
-| agenforce | `features/agenforce` | VibeData |
-| ai-visibility | `features/ai-visibility` | Work / DevAI |
-| documents | `features/documents` | WebDev / docs |
-| meeting-notes | `features/meeting-notes` | Pulse / Rollwell / Urborist / landing |
-| notus | `features/notus` | Shared kit primitives |
+| Kit | Path | Role | Entry pages |
+|-----|------|------|-------------|
+| agency | `features/agency` | Home, projects listing chrome | `HomePage` |
+| product | `features/product` | Marquee / Dandelion | `DandelionPage` |
+| inference | `features/inference` | Blender plugin / Kestrel | `BlenderPluginPage` (+ kit footer) |
+| agenforce | `features/agenforce` | VibeData beams/compare | `VibeDataPage` |
+| ai-visibility | `features/ai-visibility` | Work / DevAI | `WorkPage`, `DevAIPage` |
+| documents | `features/documents` | WebDev / Pulse docs | `WebDevPage`, `ProductDesDocumentPage` |
+| meeting-notes | `features/meeting-notes` | ProductDes index + Parley landing | `ProductDesIndexPage`, `MeetingNotesLandingPage` |
+| notus | `features/notus` | Shared kit primitives used inside Dandelion | — |
 
 ## Sections
 
