@@ -1,7 +1,7 @@
 "use client";
-export { Container } from "./container";
+export { Container } from "@/src/components/ui/primitives/container";
 export { PageHeader } from "@/src/components/ui/primitives/page-header";
-export { Logo } from "./logo";
+export { Logo } from "@/src/components/layout/site-logo";
 export { Button } from "./button";
 export { Testimonial } from "./testimonial";
 export type { MarqueeProps, MarqueeContentProps, MarqueeFadeProps, MarqueeItemProps } from "./marquee";

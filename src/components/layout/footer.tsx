@@ -1,8 +1,13 @@
 import Link from "next/link";
 
-import { Container } from "@/src/components/features/agency/ui";
-import { CopyRightIcon, Instagram, LinkedIn, XformerlyTwitter } from "@/src/components/features/agency/ui";
-import { Logo } from "@/src/components/features/agency/ui";
+import { Container } from "@/src/components/ui/primitives/container";
+import {
+  CopyRightIcon,
+  Instagram,
+  LinkedIn,
+  XformerlyTwitter,
+} from "@/src/components/ui/icons/social";
+import { Logo } from "@/src/components/layout/site-logo";
 import { BorderBeam } from "@/src/components/ui/effects/border-beam";
 
 const data = {
