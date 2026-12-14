@@ -28,8 +28,8 @@ export const Button = ({
               calLink: CONSTANTS.CALCOM_LINK,
             });
           })
-          .catch(() => {
-            // Booking widget failed to load; keep the page usable.
+          .catch((error: unknown) => {
+            console.error("Cal.com booking widget failed to load", error);
           });
       }}
       className={cn(
