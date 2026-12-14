@@ -477,6 +477,7 @@ function PageLoaderProviderInner({ children }: { children: ReactNode }) {
         {visible ? (
           <motion.div
             key="route-loader"
+            data-page-loader=""
             className="fixed inset-0 z-[200]"
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
