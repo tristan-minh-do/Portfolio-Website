@@ -590,7 +590,7 @@ export function HeroSectionWithHub() {
           aria-labelledby="folio-hero-heading"
           className="relative px-4 pt-16 sm:px-6 sm:pt-24"
         >
-          <div className="flex flex-col items-center gap-5 sm:gap-6">
+          <div className="flex flex-col items-center">
             <h1
               id="folio-hero-heading"
               className="text-center type-h2"
@@ -599,7 +599,7 @@ export function HeroSectionWithHub() {
               <br />
               on a desk the brief can open
             </h1>
-            <p className="max-w-[46ch] text-center text-base text-pretty text-(--muted) sm:text-[1.0625rem] sm:leading-7">
+            <p className="type-p max-w-150 text-center mt-2 px-7">
               Folio files interviews, tickets, and field notes. Writers and PMs
               pull from the same stack instead of booking the study again.
             </p>

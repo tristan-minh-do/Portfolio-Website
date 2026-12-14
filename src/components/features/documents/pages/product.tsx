@@ -170,7 +170,7 @@ export function ProductDocuments({ project }: { project: ProjectId }) {
                           : "flex-1 text-neutral-500 hover:text-neutral-800 lg:flex-none dark:text-neutral-400 dark:hover:text-neutral-100",
                       )}
                     >
-                      <span className="type-subcaption block">{item.kicker}</span>
+                      <span className="text-xs block">{item.kicker}</span>
                       <span className="block truncate text-sm font-medium lg:whitespace-normal">{item.tab}</span>
                     </Link>
                   );
@@ -181,7 +181,7 @@ export function ProductDocuments({ project }: { project: ProjectId }) {
                     <BorderBeam
                       key={item.id}
                       radius="0.75rem"
-                      className="block min-w-0 w-full flex-1 rounded-xl lg:flex-none shadow-md dark:shadow-white/10"
+                      className="block min-w-0 w-full flex-1 rounded-xl lg:flex-none shadow-md dark:shadow-[0_0_5px_rgb(255,255,255,0.4)]"
                     >
                       {link}
                     </BorderBeam>

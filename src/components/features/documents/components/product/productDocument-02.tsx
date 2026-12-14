@@ -133,7 +133,7 @@ export function RollWellDocument() {
         id="rollWell-build-faster"
         data-toc-id="rollWell-build-faster"
         aria-label="Build faster with AI"
-        className="scroll-mt-28 min-w-0 border-t border-neutral-200 dark:border-neutral-800"
+        className="scroll-mt-28 min-w-0 border-t pt-20 border-neutral-200 dark:border-neutral-800"
       >
         <FeaturesWithStackedIsometricBoxes />
       </section>

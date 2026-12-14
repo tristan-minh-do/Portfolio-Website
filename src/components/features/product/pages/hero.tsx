@@ -4,7 +4,9 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState, type ComponentType, type ReactNode } from "react";
 import { cn } from "@/src/lib/utils";
 import { useModals } from "@/src/components/features/product/components";
-import { Button, Frame, LayerSelection, MONO, Rich, RollingNumber, Section, text, SpecTag, useLayers } from "@/src/components/features/product/ui";
+import { Frame, LayerSelection, MONO, Rich, RollingNumber, Section, text, useLayers } from "@/src/components/features/product/ui";
+import { BorderBeam } from "@/src/components/ui/effects/border-beam";
+import { PillButton } from "@/src/components/ui/primitives/pill-button";
 import { productFontMono, productFontSerif } from "@/src/theme";
 
 const _HERO_TOKENS = {
@@ -128,24 +130,35 @@ export function Hero() {
   return (
     <Section id="hero" className="flex flex-col gap-14 pt-20 pb-16 sm:pt-24">
       <div className="flex flex-col gap-7">
-        <motion.a href="#" {...rise(0)} className="group flex w-fit items-center gap-2.5">
-          <SpecTag className="bg-(--brand) text-white shadow-none dark:text-white">v4.0</SpecTag>
-          <span className="text-[13px] text-neutral-500 dark:text-neutral-400 transition-colors group-hover:text-(--ink)">Live components are here</span>
-          <IconArrowRight className="size-3.5 text-neutral-400 dark:text-neutral-500 transition-transform duration-150 group-hover:translate-x-0.5" />
-        </motion.a>
-        <motion.h1 {...rise(0.06)} className={cn("max-w-4xl", text.h1)}>
-          <Rich animate>{"Design with the [components|Button / primary] your team already ships."}</Rich>
-        </motion.h1>
-        <motion.p {...rise(0.12)} className="max-w-xl text-[16.5px] leading-relaxed text-pretty text-neutral-500 dark:text-neutral-400">
+        <motion.div {...rise(0)}>
+          <BorderBeam className="">
+            <a href="#features" className="group flex w-fit items-center gap-2.5 rounded-full py-1.5 pr-2.5 pl-3.5">
+              <span className="text-[13px] text-(--ink)">v4.0</span>
+              <span className="text-[13px] text-neutral-500 dark:text-neutral-400 transition-colors group-hover:text-(--ink)">Live components are here</span>
+              <IconArrowRight className="size-3.5 text-neutral-400 dark:text-neutral-500 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </a>
+          </BorderBeam>
+          <motion.h1 {...rise(0.06)} className={cn("max-w-4xl", text.h1)}>
+            <Rich animate>{"Design with the [components|Button / primary] your team already ships."}</Rich>
+          </motion.h1>
+        </motion.div>
+
+        <motion.p {...rise(0.12)} className="type-p max-w-xl text-pretty">
           Marquee is a design canvas that runs on your codebase. Every layer is a production component, every color is a token, and handoff is a link.
         </motion.p>
-        <motion.div {...rise(0.18)} className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => openAuth("signup")}>Start designing</Button>
-          <Button variant="outline" onClick={openTour}>
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.18, ease: [0.22, 1, 0.36, 1] as const }}
+          className="flex flex-wrap items-center gap-3"
+        >
+          <PillButton onClick={() => openAuth("signup")} className="cursor-pointer">
+            Start designing
+          </PillButton>
+          <PillButton variant="outline" onClick={openTour} className="cursor-pointer">
             <IconPlayerPlayFilled className="!size-3 text-neutral-500 dark:text-neutral-400" />
             Watch the 2-min tour
-          </Button>
-          <span className={cn("ml-1 text-[12px] text-neutral-400 dark:text-neutral-500", MONO)}>free for 3 editors · no card</span>
+          </PillButton>
         </motion.div>
       </div>
       <motion.div {...rise(0.26)}>

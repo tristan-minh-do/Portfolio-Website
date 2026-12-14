@@ -57,7 +57,7 @@ export const MacbookScroll = ({
         >
           {title || (
             <span>
-              This Macbook is built with Tailwindcss. <br /> No kidding.
+              This Macbook is built with Tailwindcss <br /> No kidding
             </span>
           )}
         </motion.h2>
@@ -648,7 +648,7 @@ export default function MacbookScrollDemo({classes} : Props) {
       <MacbookScroll
         title={
           <span>
-            This Macbook is built with Tailwindcss. <br /> No kidding.
+            This Macbook is built with Tailwindcss -<br /> No kidding
           </span>
         }
         badge={

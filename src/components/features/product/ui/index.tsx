@@ -206,7 +206,7 @@ export function SpecTag({ children, className }: { children: ReactNode; classNam
 
 /** Type styles shared by the sections. */
 export const text = {
-  h1: "type-h1",
+  h1: "type-h2",
   h2: "type-h2",
   lede: "type-p",
   muted: "type-caption",
@@ -231,7 +231,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 export function SectionHeader({ label, title, sub }: { label: string; title: string; sub?: string }) {
   return (
     <div className="flex flex-col gap-5">
-      <Eyebrow>{label}</Eyebrow>
+      <p className="type-subcaption">{label}</p>
       <h2 className={cn("max-w-2xl", text.h2)}>
         <Rich>{title}</Rich>
       </h2>

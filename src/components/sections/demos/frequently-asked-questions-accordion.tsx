@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/src/lib/utils";
 import { IconMinus, IconPlus } from "@tabler/icons-react";
 import LiquidGlassDemo from "@/src/components/ui/effects/liquid-glass";
-import { Highlight } from "@/src/components/ui/effects/hero-highlight";
 
 const FAQs = [
   {
@@ -36,10 +35,10 @@ export function FrequentlyAskedQuestionsAccordion() {
         <LiquidGlassDemo />
       </div>
       <div className="self-center px-10 lg:px-0">
-        <h2 className="mb-5 text-center type-h2 md:mb-3 md:text-left">About the designer</h2>
-        <p className="text-neutral-700 dark:text-neutral-200 mb-5 md:text-lg text-md max-w-lg text-center md:text-left mx-auto text-pretty md:mx-0">I&apos;m a software engineer with a passion for building products that help people live better lives. {" "}
-          <Highlight className="text-black dark:text-white/90">
-          {" "}Here are some of the most common questions I get asked and my answers.</Highlight>
+        <h2 className="type-h2 mb-5 text-center md:mb-3 md:text-left">About the designer</h2>
+        <p className="type-p mx-auto mb-5 max-w-lg text-center text-pretty text-(--muted) md:mx-0 md:text-left">
+          I&apos;m a software engineer with a passion for building products that help people live better lives.
+          Here are some of the most common questions I get asked and my answers.
         </p>
         <div className="divide-y divide-neutral-200 dark:divide-neutral-800 ">
           {FAQs.map((faq, index) => (
@@ -107,9 +106,9 @@ const FAQItem = ({
                 animate={{ height: "auto" }}
                 exit={{ height: 0 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="overflow-hidden text-neutral-500 dark:text-neutral-400"
+                className="overflow-hidden"
               >
-                <p>{answer}</p>
+                <p className="type-p pt-2 text-(--muted)">{answer}</p>
               </motion.div>
             )}
           </AnimatePresence>

@@ -7,7 +7,7 @@ import { cn } from "@/src/lib/utils";
 
 export const FeaturesTertiary = () => {
   return (
-    <section className="md:pt-30 relative overflow-hidden">
+    <section className="relative overflow-hidden pt-8 md:pt-10">
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-2 border-y border-neutral-200 dark:border-neutral-800  divide-neutral-200 dark:divide-neutral-800">
           <div className="md:border-r border-b border-neutral-200 dark:border-neutral-800">

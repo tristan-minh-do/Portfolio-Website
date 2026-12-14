@@ -45,7 +45,7 @@ export function ContactFormGridWithDetails() {
   return (
     <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 py-10 md:px-6 md:py-20 lg:grid-cols-2">
       <div className="relative flex flex-col items-center lg:items-start">
-          <Text delay={0} duration={300} className="type-h1 mt-30 text-left">Contact us</Text>
+          <Text delay={0} duration={300} className="type-h2 mt-30 text-left">Contact us</Text>
         <Text delay={0} duration={300} className="mt-2 md:mt-8 max-w-lg text-center text-base text-neutral-600 lg:text-left dark:text-neutral-400">
           We are always looking for ways to improve our products and services.
           Contact us and let us know how we can help you.
@@ -79,7 +79,6 @@ export function ContactFormGridWithDetails() {
         </div>
       </div>
       <div className="relative mx-auto flex w-full max-w-2xl flex-col items-start gap-4 overflow-hidden rounded-2xl bg-gradient-to-b from-surface-muted to-surface p-4 sm:p-10">
-        <Grid size={20} />
         <div className="relative z-20 mb-4 w-full">
           <label
             className="mb-2 inline-block text-sm font-medium text-neutral-600 dark:text-neutral-300"

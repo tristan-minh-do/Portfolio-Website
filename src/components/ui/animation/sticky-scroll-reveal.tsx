@@ -87,7 +87,7 @@ export const StickyScroll = ({
       animate={{
         backgroundColor: backgroundColors[activeCard % backgroundColors.length],
       }}
-      className="relative h-[30rem] overflow-hidden rounded-3xl shadow-lg"
+      className="relative h-[30rem] overflow-hidden rounded-3xl shadow-md shadow-black/30"
     >
       <Vortex
         backgroundColor="black"
@@ -98,7 +98,7 @@ export const StickyScroll = ({
           className="relative flex h-full justify-center space-x-10 overflow-y-auto p-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           ref={ref}
         >
-          <div className="div relative flex items-start gap-4 self-start px-4">
+          <div className="relative flex items-start gap-4 self-start overflow-clip rounded-2xl bg-black/30 px-4 backdrop-blur-xs shadow-[inset_0_0_5px_rgb(255,255,255,0.3),0_10px_10px_2px_rgb(0,0,0,0.3)]">
             <div className="sticky -top-4 -mt-4 h-0 w-5 shrink-0 me-6">
               <svg
                 role="progressbar"
@@ -107,7 +107,7 @@ export const StickyScroll = ({
                 aria-valuemax={100}
                 aria-valuenow={scrollPercent}
                 viewBox="0 0 20 432"
-                className="absolute top-0 left-0 h-[calc(30rem-3rem)] w-5 overflow-visible"
+                className="absolute top-0 left-0 h-[calc(30rem-3rem)] w-5"
               >
                 <path
                   d={PROGRESS_LINE}
@@ -152,7 +152,14 @@ export const StickyScroll = ({
                     {item.title}
                   </motion.h2>
                   <BorderBeam className="mt-2 px-4 py-1">
-                    <div className="text-xs dark:text-white text-white">Subheading title</div>
+                    <motion.h2
+                      initial={{
+                        opacity: 0,
+                      }}
+                      animate={{
+                        opacity: activeCard === index ? 1 : 0.3,
+                      }}
+                      className="text-xs dark:text-white text-white">Subheading title</motion.h2>
                   </BorderBeam>
                   <motion.p
                     initial={{
@@ -161,7 +168,7 @@ export const StickyScroll = ({
                     animate={{
                       opacity: activeCard === index ? 1 : 0.3,
                     }}
-                    className="mt-3 max-w-sm text-[15px] leading-6 text-pretty text-[#a3a3a3]"
+                    className="mt-3 max-w-sm text-[15px] leading-6 text-balance text-white text-[#a3a3a3]"
                   >
                     {item.description}
                   </motion.p>
@@ -176,9 +183,7 @@ export const StickyScroll = ({
               "sticky top-10 hidden h-60 w-80 overflow-hidden rounded-xl shadow-lg bg-white lg:block",
               contentClassName,
             )}
-          >
-            Hello
-          </div>
+          />
         </motion.div>
       </Vortex>
     </motion.div>

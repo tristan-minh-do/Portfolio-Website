@@ -29,7 +29,7 @@ export function CTA() {
         <div className="flex flex-col">
           <motion.h2 className="mx-auto max-w-xl text-center type-h2 md:mx-0 md:text-left">
             Host your websites <br />
-            with zero friction today.
+            with zero friction today
           </motion.h2>
           <p className="max-w-md mt-8 text-center md:text-left text-small md:text-body mx-auto md:mx-0 text-muted-foreground">
             Experience lightning-fast hosting with unparalleled reliability. Our

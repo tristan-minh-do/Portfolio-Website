@@ -347,7 +347,7 @@ function SeaCard({
           className="relative z-20 h-full w-full rounded-xl object-cover shadow-2xl"
         />
         <div className="px-4">
-          <h3 className="type-h3 relative mt-4">
+          <h3 className="type-h3 relative mt-4 text-white">
             The serenity of the sea
           </h3>
           <p className="type-caption relative text-white/80">

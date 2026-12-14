@@ -24,6 +24,7 @@ const twMerge = extendTailwindMerge({
         "type-h3",
         "type-h4",
         "type-p",
+        "card-p",
         "type-subtitle",
         "type-caption",
         "type-subcaption",

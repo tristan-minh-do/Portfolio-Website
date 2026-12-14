@@ -42,8 +42,8 @@ const stickyFeatures = [
     title: "Batch generate images with a single click.",
     description:
       "With our state of the art AI, you can generate a batch of images within 10 seconds with absolutely no compute power.",
-    content: (
-      <div className="relative">
+      content: (
+      <div className="relative mx-auto w-[88%] py-8 sm:py-10">
         <div className="-rotate-[10deg]">
           <img
             src="https://assets.aceternity.com/pro/car-1.jpg"
@@ -70,7 +70,7 @@ const stickyFeatures = [
 export function FeaturesWithStickyScroll() {
   return (
     <div className="@container w-full min-w-0 px-3 py-6 sm:px-4">
-    <div className="relative mx-auto h-full w-full max-w-7xl overflow-hidden rounded-3xl border border-neutral-300 bg-neutral-900 pt-16 md:pt-24 dark:border-neutral-700">
+    <div className="relative mx-auto h-full w-full max-w-7xl overflow-hidden rounded-3xl border px-5 md:px-10 border-neutral-300 bg-neutral-900 pt-16 pb-12 md:pt-24 md:pb-20 dark:border-neutral-700">
       <div className="flex flex-col items-center px-6 text-center">
         <h2 className="type-h2 mt-4 text-white">
           AI Smarter than Aliens
@@ -159,7 +159,7 @@ export const ScrollContent = memo(function ScrollContent({
       </div>
       <motion.div
         style={{ y: translateContent, opacity }}
-        className="h-full w-full min-w-0 self-start overflow-hidden rounded-md"
+        className="h-full w-full min-w-0 self-start overflow-visible"
       >
         {item.content}
       </motion.div>
@@ -180,7 +180,7 @@ export const ScrollContentMobile = memo(function ScrollContentMobile({
 }) {
   return (
     <div className="relative my-10 flex min-w-0 flex-col gap-8">
-      <div className="mb-2 w-full min-w-0 self-start overflow-hidden rounded-md">{item.content}</div>
+      <div className="mb-2 w-full min-w-0 self-start overflow-visible">{item.content}</div>
       <div className="w-full min-w-0">
         <div className="mb-6">
           <div>{item.icon}</div>

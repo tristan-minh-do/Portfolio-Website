@@ -31,15 +31,13 @@ const data = [
 
 export const AboutSection = () => {
   return (
-    <section className="bg-black text-white relative w-full overflow-hidden">
+    <section className="relative w-full overflow-hidden rounded-3xl shadow-md shadow-black/30 bg-background-dark text-white">
       <div className="pointer-events-none absolute inset-0 dark:hidden">
         <div className="absolute top-71 -left-140 h-125.5 w-122 rounded-full bg-white blur-[214px]" />
-        <div className="absolute top-0 -left-40 h-293 w-180 rounded-full bg-[#27251F] blur-[287px]" />
-        <div className="absolute top-0 -right-100 h-293.75 w-180 rounded-full bg-[#27251F] blur-[287px]" />
       </div>
       <Container className="relative z-20 flex w-full flex-col gap-20 pt-20 pb-30">
-        <h2 className="type-h2 text-neutral-200">
-          The Founder’s Desk
+        <h2 className="type-h2 text-neutral-200 text-pretty">
+          My work portfolio
         </h2>
         <div className="grid w-full grid-cols-1 justify-between gap-30 lg:grid-cols-5">
           <div className="relative lg:col-span-2">

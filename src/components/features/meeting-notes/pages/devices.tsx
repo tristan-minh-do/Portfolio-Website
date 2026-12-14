@@ -448,7 +448,7 @@ export function Devices({ className }: { className?: string }) {
     <Section id="devices" labelledBy="parley-devices-heading" className={className}>
       <SectionHeader
         id="parley-devices-heading"
-        title="At home on every screen."
+        title="At home on every screen"
         className="max-w-3xl"
       />
       <ul className="mx-auto mt-12 grid max-w-6xl gap-10 sm:mt-16 md:grid-cols-3 md:gap-5">

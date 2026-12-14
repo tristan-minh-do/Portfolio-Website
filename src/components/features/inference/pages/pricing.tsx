@@ -141,7 +141,7 @@ export function Pricing() {
     <Section id="pricing" labelledBy={`${id}-heading`} className="pb-10 lg:pb-20">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col items-center text-center">
-          <h2 id={`${id}-heading`} className="type-h1">
+          <h2 id={`${id}-heading`} className="type-h2">
             Pricing
           </h2>
           <p className="mt-5 max-w-[44ch] text-lg text-pretty text-(--paper)/60">

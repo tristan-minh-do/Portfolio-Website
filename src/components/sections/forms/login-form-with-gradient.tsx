@@ -13,7 +13,7 @@ import ThreeDMarqueeDemo from "@/src/components/ui/effects/3d-marquee";
 
 const gooeyField = {
   fluid: true,
-  expandedOffset: 40,
+  expandedOffset: 50,
 } as const;
 
 export function LoginFormWithGradient() {
@@ -32,9 +32,9 @@ export function LoginFormWithGradient() {
             key={`${mode}-title`}
             delay={0}
             duration={300}
-            className="type-h1 mt-4 text-left"
+            className="type-h2 mt-4 text-left"
           >
-            {isSignUp ? "Create an account" : "Welcome back!"}
+            {isSignUp ? "Create an account" : "Welcome back"}
           </Text>
           <Text key={`${mode}-subtitle`} delay={.3} duration={300} className="type-p mt-4 max-w-xl text-left">
             We empower developers and technical teams to create, simulate, and
@@ -104,6 +104,8 @@ export function LoginFormWithGradient() {
                     placeholder="Your password"
                     id="password"
                     type="password"
+                    expandedWidth={500}
+                    collapsedWidth={40}
                   />
                 </div>
               </>
@@ -114,13 +116,29 @@ export function LoginFormWithGradient() {
                   htmlFor="terms"
                   className="absolute bottom-full left-1/2 z-10 mb-2 flex -translate-x-1/2 cursor-pointer items-center gap-2.5 text-xs text-gray-600 whitespace-nowrap select-none dark:text-neutral-400"
                 >
-                  <input
-                    id="terms"
-                    name="terms"
-                    type="checkbox"
-                    required
-                    className="size-3 shrink-0 border-neutral-600 accent-orange-500"
-                  />
+                  <span className="relative grid size-4 shrink-0 place-items-center">
+                    <input
+                      id="terms"
+                      name="terms"
+                      type="checkbox"
+                      required
+                      className="peer col-start-1 row-start-1 size-4 cursor-pointer appearance-none rounded-full border border-neutral-500 bg-transparent checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    />
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 16 16"
+                      className="pointer-events-none col-start-1 row-start-1 size-2.5 text-white opacity-0 peer-checked:opacity-100"
+                    >
+                      <path
+                        d="M3.5 8.2 6.4 11.1 12.5 4.8"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                   <span>
                     I agree to the{" "}
                     <a
@@ -238,7 +256,7 @@ export const Heading = ({
   return (
     <h1
       className={cn(
-        "type-h1 text-center",
+        "type-h2 text-center",
         className,
       )}
     >

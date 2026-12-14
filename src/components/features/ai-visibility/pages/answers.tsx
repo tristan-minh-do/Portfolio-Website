@@ -394,7 +394,7 @@ export function Answers() {
           id="answers-title"
           className={cn(projectIndexType.title, projectIndexType.titleColor, "max-w-[16ch]")}
         >
-          Your buyers stopped searching. They ask.
+          Your buyers stopped searching - they ask
         </h2>
         <p className={cn(projectIndexType.paragraph, projectIndexType.paragraphColor, "max-w-[46ch] lg:justify-self-end")}>
           Every day, people ask AI which tool to buy, and the answer names three brands at most. Here are questions

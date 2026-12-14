@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState, createContext, useContext } from "react";
-import { IconArrowNarrowLeft, IconArrowNarrowRight, IconX } from "@tabler/icons-react";
+import { IconX } from "@tabler/icons-react";
+import { CarouselNav } from "@/src/components/ui/primitives/carousel-nav";
 import { AnimatePresence, motion } from "motion/react";
 import { ImageProps } from "next/image";
 import { cn } from "@/src/lib/utils";
@@ -121,22 +122,15 @@ export const Carousel = ({ items, initialScroll = 0 }: CarouselProps) => {
             </div>
           </div>
         </div>
-        <div className="mr-10 flex justify-end gap-2">
-          <button
-            className="relative z-40 cursor-pointer flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-background shadow-md disabled:opacity-50"
-            onClick={scrollLeft}
-            disabled={!canScrollLeft}
-          >
-            <IconArrowNarrowLeft className="h-6 w-6 text-gray-500" />
-          </button>
-          <button
-            className="relative z-40 flex cursor-pointer h-10 w-10 items-center justify-center rounded-full bg-white shadow-md dark:bg-background disabled:opacity-50"
-            onClick={scrollRight}
-            disabled={!canScrollRight}
-          >
-            <IconArrowNarrowRight className="h-6 w-6 text-gray-500" />
-          </button>
-        </div>
+        <CarouselNav
+          onPrev={scrollLeft}
+          onNext={scrollRight}
+          prevDisabled={!canScrollLeft}
+          nextDisabled={!canScrollRight}
+          prevLabel="Previous cards"
+          nextLabel="Next cards"
+          className="mr-10 justify-end"
+        />
       </div>
     </CarouselContext.Provider>
   );
@@ -330,32 +324,32 @@ const DummyContent = () => {
 const data = [
   {
     category: "Artificial Intelligence",
-    title: "You can do more with AI.",
+    title: "You can do more with AI",
     src: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=3556&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     content: <DummyContent />,
   },
   {
     category: "Productivity",
-    title: "Enhance your productivity.",
+    title: "Enhance your productivity",
     src: "https://images.unsplash.com/photo-1531554694128-c4c6665f59c2?q=80&w=3387&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     content: <DummyContent />,
   },
   {
     category: "Product",
-    title: "Launching the new Apple Vision Pro.",
+    title: "Launching the new Apple Vision Pro",
     src: "https://images.unsplash.com/photo-1713869791518-a770879e60dc?q=80&w=2333&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     content: <DummyContent />,
   },
 
   {
     category: "Product",
-    title: "Maps for your iPhone 15 Pro Max.",
+    title: "Maps for your iPhone 15 Pro Max",
     src: "https://images.unsplash.com/photo-1599202860130-f600f4948364?q=80&w=2515&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     content: <DummyContent />,
   },
   {
     category: "iOS",
-    title: "Photography just got better.",
+    title: "Photography just got better",
     src: "https://images.unsplash.com/photo-1602081957921-9137a5d6eaee?q=80&w=2793&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     content: <DummyContent />,
   },

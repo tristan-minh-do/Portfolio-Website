@@ -6,7 +6,7 @@ export const PRESS = { scale: 0.97 } as const;
 export const PRESS_TRANSITION = { duration: 0.12, ease: EASE_OUT };
 
 export const text = {
-  display: "type-h1",
+  display: "type-h2",
   h2: "type-h2",
   lede: "type-p max-w-[52ch]",
 } as const;

@@ -72,7 +72,7 @@ export default function AuroraBackgroundDemo() {
         }}
         className="relative flex flex-col gap-3 items-center justify-center px-4"
       >
-        <div className="type-h1 text-center text-balance text-foreground">
+        <div className="type-h2 text-center text-balance text-foreground">
           Background lights are cool you know.
         </div>
         <div className="type-p pb-4 dark:text-neutral-200">

@@ -24,6 +24,7 @@ const HERO_TOKENS = {
   "--serif": productFontSerif,
   "--mono": productFontMono,
 } as const;
+import { RouteReady } from "@/src/components/ui/animation/page-loader";
 import { Hero } from "./hero";
 import { Features } from "./features";
 
@@ -83,6 +84,7 @@ export function DandelionPage() {
 
       <CTAWithMasonryImages />
       <Footer />
+      <RouteReady />
     </div>
   );
 }
