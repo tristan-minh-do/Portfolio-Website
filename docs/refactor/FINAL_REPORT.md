@@ -2,7 +2,7 @@
 
 **Branch:** `portfolio-refactor`  
 **Start:** `5a8aba2`  
-**Tip:** see `git log -1` (chrome `7c99d86`, NavCaption `2cedb43`, reduced-motion `04ccb4c`, then this docs seal)  
+**Tip:** `fb246cf` (chrome `7c99d86`, NavCaption `2cedb43`, reduced-motion `04ccb4c`, docs seal `fb246cf`)  
 **Status:** Complete per `ACCEPTANCE.md` evidence map.
 
 ## Executive summary
