@@ -7,6 +7,7 @@ Log every move after it happens.
 | 2026-12-14 | `src/components/ui/hooks/use-outside-click.tsx` | `src/hooks/use-outside-click.tsx` | Shared hook belongs in `hooks/`, not under UI effects | `apple-cards-carousel.tsx` | typecheck+lint | b6b3e40 |
 | 2026-12-14 | `src/lib/useCalEmbed.ts` | `src/hooks/use-cal-embed.ts` | React hook misplaced under `lib/` | `sections/cta/cta.tsx` | typecheck+lint+smoke | a513ff9 |
 | 2026-12-14 | `src/lib/use-typewriter.ts` | `src/hooks/use-typewriter.ts` | React hook misplaced under `lib/` | notus skeletons | typecheck+lint+smoke | a513ff9 |
+| 2026-12-14 | `features/agency/ui/page-header.tsx` | `ui/primitives/page-header.tsx` | Shared deco header used by ui/sections/features — fix `ui→features` boundary | not-found, carousel, meeting-notes, agency barrel re-export | pending | pending |
 
 ## Rules
 

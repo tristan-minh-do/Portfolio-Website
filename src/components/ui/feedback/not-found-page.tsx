@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
-import { PageHeader } from "@/src/components/features/agency/ui";
+import { PageHeader } from "@/src/components/ui/primitives/page-header";
 import { BackgroundRippleEffect } from "@/src/components/ui/effects/background-ripple-effect";
 import NoiseBackgroundDemo from "@/src/components/ui/effects/noise-background";
 import { Spotlight } from "@/src/components/ui/effects/spotlight-new";

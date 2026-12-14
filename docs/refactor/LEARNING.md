@@ -60,6 +60,18 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L13 — Shared primitives must not live under a feature kit
+
+**Problem:** `PageHeader` lived in `features/agency/ui` but was imported by `ui/feedback` and `sections` — inverted dependency (`ui → features`).
+
+**Why it matters:** Feature kits can depend on `ui`; `ui` depending on kits creates cycles and unclear ownership.
+
+**What changed:** Moved to `ui/primitives/page-header.tsx`; agency barrel re-exports for kit convenience; direct consumers import the primitive.
+
+**Files:** `ui/primitives/page-header.tsx`, `agency/ui/index.ts`, not-found, carousel, meeting-notes hero.
+
+---
+
 ## L12 — Random Motion timings break visual baselines
 
 **Problem:** VibeData `SkeletonTwo` used `Math.random()` for enter duration/delay, and `SkeletonFour` autoplayed tabs even under reduced motion.

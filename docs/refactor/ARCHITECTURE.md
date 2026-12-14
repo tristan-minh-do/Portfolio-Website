@@ -86,7 +86,13 @@ layout → ui | lib | theme
 ui → lib (not features)
 ```
 
-Violations will be listed in TASKS as they are found.
+### Boundary fixes
+
+| Violation | Resolution |
+|-----------|------------|
+| `ui/feedback` → `features/agency` for `PageHeader` | Moved to `ui/primitives/page-header`; agency barrel re-exports |
+
+Remaining soft coupling: `layout/footer` and `sections/forms` still import agency kit chrome (Container, icons, Cal button) — intentional until a thinner shared chrome layer is justified.
 
 ## Extending safely
 

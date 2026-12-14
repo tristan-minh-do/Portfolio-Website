@@ -1,14 +1,15 @@
 "use client";
-import { cn } from "@/src/lib/utils";
 
-export { agencyTheme as THEME } from "@/src/theme";
+import type { ReactNode } from "react";
+
+import { cn } from "@/src/lib/utils";
 
 export const PageHeader = ({
   className,
   children,
 }: {
   className?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) => {
   return (
     <h2

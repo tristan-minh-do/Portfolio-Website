@@ -1,6 +1,6 @@
 "use client";
 export { Container } from "./container";
-export { PageHeader } from "./page-header";
+export { PageHeader } from "@/src/components/ui/primitives/page-header";
 export { Logo } from "./logo";
 export { Button } from "./button";
 export { Testimonial } from "./testimonial";

@@ -18,7 +18,7 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 | Area | State |
 |------|-------|
 | Phases 0–2 | Complete |
-| Phase 4 moves | Shared hooks → `src/hooks` |
+| Phase 4 moves | Shared hooks → `src/hooks`; `PageHeader` → `ui/primitives` |
 | Deletion / cleanup | Multiple waves; Knip clean |
 | A11y | Landmarks, skip, mobile dialog/Escape, contact labels, nav SSR fix, Radix modals |
 | SEO | All routes + layout |
