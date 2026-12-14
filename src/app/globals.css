@@ -413,7 +413,6 @@ body {
     display: inline-block;
     width: fit-content;
     max-width: 100%;
-    padding: 0.25rem 0.625rem;
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: 0.75rem !important;
     font-weight: 400 !important;
@@ -435,21 +434,6 @@ body {
     animation: type-subcaption-glimmer 3.2s linear infinite;
   }
 
-  .type-subcaption::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 9999px;
-    background: rgb(0 0 0/ 0.05);
-    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05);
-  }
-
-  .dark .type-subcaption::before {
-    background: rgb(255 255 255 / 0.05);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .type-subcaption {
       animation: none;
@@ -458,6 +442,16 @@ body {
       -webkit-background-clip: unset;
       background-clip: unset;
     }
+  }
+
+  /* Nav-only muted label: same scale as subcaption, no glimmer / pill */
+  .type-nav-caption {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.4 !important;
+    color: var(--type-muted);
   }
 
   .type-button {

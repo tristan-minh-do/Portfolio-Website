@@ -17,6 +17,7 @@ export const type = {
   subtitle: "type-subtitle",
   caption: "type-caption",
   subcaption: "type-subcaption",
+  navCaption: "type-nav-caption",
   button: "type-button",
   nav: "type-nav",
 } as const;
