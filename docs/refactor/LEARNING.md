@@ -60,6 +60,20 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L4 — Semantic `<main>` without redesign
+
+**Problem:** Home page used a generic `<div>` wrapper with no landmark.
+
+**Why it matters:** Screen readers and skip navigation rely on landmarks; this is a non-visual a11y win.
+
+**What changed:** Outer wrapper on `HomePage` is now `<main>` with identical children/classes.
+
+**Files:** `src/components/features/agency/pages/home-page.tsx`
+
+**Trade-offs:** Navbar remains inside `<main>` for now to avoid layout churn; can be lifted later if nav positioning stays equivalent.
+
+---
+
 ## L3 — High `"use client"` density is not automatically wrong
 
 **Problem:** ~207 client components looks “unoptimized.”
