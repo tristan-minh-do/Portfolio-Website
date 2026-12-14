@@ -1,0 +1,79 @@
+{
+  "capturedAt": "2026-12-14T12:27:04.717Z",
+  "base": "http://127.0.0.1:3000",
+  "theme": "dark",
+  "items": [
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "file": "home__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "390x844",
+      "file": "about__work__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "390x844",
+      "file": "contact__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "390x844",
+      "file": "projects__devAI__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "390x844",
+      "file": "projects__webDev__390x844.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "390x844",
+      "file": "this-route-does-not-exist-404__390x844.png",
+      "status": 404
+    },
+    {
+      "route": "/",
+      "viewport": "1280x800",
+      "file": "home__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/about/work",
+      "viewport": "1280x800",
+      "file": "about__work__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "viewport": "1280x800",
+      "file": "contact__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/devAI",
+      "viewport": "1280x800",
+      "file": "projects__devAI__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/projects/webDev",
+      "viewport": "1280x800",
+      "file": "projects__webDev__1280x800.png",
+      "status": 200
+    },
+    {
+      "route": "/this-route-does-not-exist-404",
+      "viewport": "1280x800",
+      "file": "this-route-does-not-exist-404__1280x800.png",
+      "status": 404
+    }
+  ]
+}

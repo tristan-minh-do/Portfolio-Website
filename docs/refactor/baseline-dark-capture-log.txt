@@ -1,0 +1,18 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
+
+> nextjs@0.1.0 test:baselines:dark
+> node scripts/capture-dark-baselines.mjs
+
+captured home__390x844.png
+captured about__work__390x844.png
+captured contact__390x844.png
+captured projects__devAI__390x844.png
+captured projects__webDev__390x844.png
+captured this-route-does-not-exist-404__390x844.png
+captured home__1280x800.png
+captured about__work__1280x800.png
+captured contact__1280x800.png
+captured projects__devAI__1280x800.png
+captured projects__webDev__1280x800.png
+captured this-route-does-not-exist-404__1280x800.png
+done — 12 dark screenshots

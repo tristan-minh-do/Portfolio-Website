@@ -10,7 +10,7 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 |------|-------|
 | Branch | `portfolio-refactor` |
 | Starting commit | `5a8aba2` |
-| Current tip | *(updated on commit)* |
+| Current tip | `99e9bdb` |
 | Package manager | npm |
 | Secrets | `.env.local` — never commit |
 | Destructive git / push | Forbidden without approval |
@@ -40,7 +40,8 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 |--------|-------|
 | `5a8aba2` | Refactor branch start |
 | `690b531` … `88bc1c7` | Docs, baselines, deletions, landmarks, SEO (see `git log`) |
-| *(pending)* | Dead bento/GenerateReveal cleanup + skip link + inventory/perf docs |
+| `99e9bdb` | Dead wrappers cleanup + skip link + inventory/perf docs |
+| *(pending)* | Dark baseline subset + TESTING updates |
 
 ## Acceptance
 
@@ -48,10 +49,10 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 
 ## Next safe action
 
-1. Commit this cleanup wave.
-2. Continue a11y (nav/footer landmarks) without redesign.
-3. Optional Lighthouse JSON under `docs/refactor/perf/`.
-4. Avoid HIGH-risk CSS / dual compare-slider merge / footer kit consolidation.
+1. Commit dark baseline subset.
+2. Optional Lighthouse JSON under `docs/refactor/perf/`.
+3. Avoid HIGH-risk CSS / dual compare-slider merge / footer kit consolidation.
+4. Continue Phase 4 file moves only with importer maps + smoke.
 
 ## Blockers
 
