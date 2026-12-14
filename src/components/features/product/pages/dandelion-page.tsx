@@ -37,52 +37,54 @@ export function DandelionPage() {
       <Fonts />
       <NavBarAlt />
 
-      {/* Hero + rail mask */}
-      <div className="relative">
-        <Column
-          className="pt-20"
-          railsClassName="[mask-image:linear-gradient(to_bottom,transparent_0,transparent_5rem,black_11rem)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0,transparent_5rem,black_11rem)]"
-        >
-          <Hero />
+      <main id="top">
+        {/* Hero + rail mask */}
+        <div className="relative">
+          <Column
+            className="pt-20"
+            railsClassName="[mask-image:linear-gradient(to_bottom,transparent_0,transparent_5rem,black_11rem)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0,transparent_5rem,black_11rem)]"
+          >
+            <Hero />
+            <GuideRule />
+          </Column>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-44 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]"
+          />
+        </div>
+
+        {/* Feature cards */}
+        <div className="relative z-20 overflow-hidden rounded-4xl">
+          <FeyCards />
+        </div>
+        <Column>
+          <GuideRule />
+          <Features />
           <GuideRule />
         </Column>
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-44 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]"
-        />
-      </div>
 
-      {/* Feature cards */}
-      <div className="relative z-20 overflow-hidden rounded-4xl">
-        <FeyCards />
-      </div>
-      <Column>
-        <GuideRule />
-        <Features />
-        <GuideRule />
-      </Column>
+        {/* Notus band — DivideX is full-bleed; inner sections match Column max-w-6xl */}
+        <div className={cn(notusTheme, "relative overflow-x-visible")}>
+          <DivideX />
+          <div className="mx-auto max-w-6xl">
+            <HowItWorks />
+          </div>
+          <DivideX />
+          <CTAWithRightGradientAndAnimation />
+          <DivideX />
+          <div className="mx-auto max-w-6xl">
+            <AgenticIntelligence />
+          </div>
+          <DivideX />
+          <HeroScrollDemo />
+          <div className="mx-auto max-w-6xl">
+            <Benefits />
+          </div>
+          <DivideX />
+        </div>
 
-      {/* Notus band — DivideX is full-bleed; inner sections match Column max-w-6xl */}
-      <div className={cn(notusTheme, "relative overflow-x-visible")}>
-        <DivideX />
-        <div className="mx-auto max-w-6xl">
-          <HowItWorks />
-        </div>
-        <DivideX />
-        <CTAWithRightGradientAndAnimation />
-        <DivideX />
-        <div className="mx-auto max-w-6xl">
-          <AgenticIntelligence />
-        </div>
-        <DivideX />
-        <HeroScrollDemo />
-        <div className="mx-auto max-w-6xl">
-          <Benefits />
-        </div>
-        <DivideX />
-      </div>
-
-      <CTAWithMasonryImages />
+        <CTAWithMasonryImages />
+      </main>
       <Footer />
       <RouteReady />
     </div>

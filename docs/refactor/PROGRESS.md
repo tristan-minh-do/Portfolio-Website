@@ -11,7 +11,7 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 | Branch | `portfolio-refactor` |
 | Starting commit | `5a8aba2` — *preserve working portfolio before architectural refactor of project* |
 | Parent / safety tip | Same SHA as `master` at start |
-| Current tip | `142e286` |
+| Current tip | *(pending a11y landmark batch)* |
 | Package manager | npm (`package-lock.json`) |
 | Secrets | `.env.local` present — **never commit** (covered by `.gitignore` `.env*`) |
 | Destructive git | Forbidden (`reset --hard`, `clean -fd`, force push) |
@@ -66,6 +66,8 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 | `4dfb86b` | Knip-verified dead UI/deps + archive scripts + DESIGN_SYSTEM |
 | `11a0c34` | README + COMPONENT_INVENTORY + PERFORMANCE + knip.json |
 | `142e286` | Remove NavigationLoader alias + citedFontsHref |
+| `1cf8c5f` | Home `<main>` landmark + progress sync |
+| *(next)* | More page `<main>` landmarks; strip debug console.log |
 
 ## Acceptance (honest)
 

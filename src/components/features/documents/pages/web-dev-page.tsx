@@ -19,10 +19,12 @@ export function WebDevPage() {
       className={cn(THEME, "min-h-dvh w-full bg-background text-(--ink) antialiased scheme-light selection:bg-(--ink)/10 dark:scheme-dark")}
     >
       <NavBarAlt />
-      <HeroParallaxDemo />
-      <MacbookScrollDemo classes="z-1" />
-      <ProjectDocuments />
-      <FeatureSectionWithHorizontalSkeletons />
+      <main id="top" className="overflow-x-clip">
+        <HeroParallaxDemo />
+        <MacbookScrollDemo classes="z-1" />
+        <ProjectDocuments />
+        <FeatureSectionWithHorizontalSkeletons />
+      </main>
       <Footer />
       <RouteReady />
     </div>
