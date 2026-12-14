@@ -60,6 +60,18 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L7 — Hooks belong in `src/hooks`, not `lib/`
+
+**Problem:** `useCalEmbed` and `useTypewriter` lived under `src/lib/` next to pure utilities.
+
+**Why it matters:** `lib/` should stay free of React hook lifecycle; clearer boundaries reduce accidental server imports.
+
+**What changed:** Moved to `src/hooks/use-cal-embed.ts` and `src/hooks/use-typewriter.ts`; updated two importers.
+
+**Interview angle:** Colocate feature-only hooks with features; put shared hooks in `hooks/`; keep `lib/` for framework-agnostic helpers.
+
+---
+
 ## L6 — Skip link without visual redesign
 
 **Problem:** Keyboard users had no reliable way to jump past chrome to page content.

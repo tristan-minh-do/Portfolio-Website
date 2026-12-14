@@ -14,7 +14,7 @@ import { Footer } from "./footer";
 
 export function BlenderPluginPage() {
   return (
-    <div className="w-full bg-[#0a0a0a] [&_h1]:text-white [&_h2]:text-white">
+    <div className="w-full bg-background-dark [&_h1]:text-white [&_h2]:text-white">
       <NavBar />
       <main id="top">
         <Hero />

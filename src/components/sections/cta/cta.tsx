@@ -5,7 +5,7 @@ import { motion, useTransform, AnimatePresence, useMotionValue, useSpring, anima
 import { BsStarFill } from "react-icons/bs";
 
 import { cn } from "@/src/lib/utils";
-import { useCalEmbed } from "@/src/lib/useCalEmbed";
+import { useCalEmbed } from "@/src/hooks/use-cal-embed";
 import { CONSTANTS } from "@/src/lib/links";
 import NoiseBackgroundDemo from "@/src/components/ui/effects/noise-background";
 

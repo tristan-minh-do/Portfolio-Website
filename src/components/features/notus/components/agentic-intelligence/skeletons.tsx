@@ -5,7 +5,7 @@ import { cn } from "@/src/lib/utils";
 import { DivideX, LogoSVG, IconBlock } from "@/src/components/features/notus/ui";
 import { motion } from "motion/react";
 import Image from "next/image";
-import { useTypewriter } from "@/src/lib/use-typewriter";
+import { useTypewriter } from "@/src/hooks/use-typewriter";
 import { IntegrationsLogo, AttachmentIcon, SendIcon, WindowIcon, CodeIcon, PhoneIcon } from "../../icons/bento-icons";
 import { SlackLogo, OpenAILogo, MetaLogo, AnthropicLogo, LinearLogo, SupabaseLogo, NotionLogo } from "../../icons/general";
 

@@ -55,17 +55,17 @@ Viewports: 360×800, 390×844, 430×932, 768×1024, 1024×768, 1280×800, 1440×
 - Smoke: `npm run test:e2e` → 18 passed (`baseline-smoke.txt`)
 - **Never auto-update originals to hide regressions.**
 
-### Dark baselines (subset)
+### Dark baselines
 
 - Path: `docs/refactor/baselines/original-dark/`
-- Count: 12 PNGs (6 routes × 390×844 + 1280×800)
+- Count: 36 PNGs (18 routes × 390×844 + 1280×800)
 - Capture: `npm run test:baselines:dark`
 - Conditions: `colorScheme: dark` + `.dark` class, reduced motion
 
 Still pending for richer coverage:
 
 - Section crops, nav/mobile menus, hover/modal states
-- Full dark gallery (all routes × all viewports)
+- Dark gallery at remaining viewports (360–1920 set)
 - Normal-motion animation frames (separate from static reduce baselines)
 
 ## Functional inventory (draft)
