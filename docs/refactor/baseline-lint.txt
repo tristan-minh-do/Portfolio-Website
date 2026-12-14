@@ -1,0 +1,18 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
+
+> nextjs@0.1.0 lint
+> eslint .
+
+
+F:\My Files\Coding\2. Javascript Web Development\2. Web Development New Course Split\9. Portfolio + NeonDB + Clerk Authentication\src\components\sections\cta\cta-with-masonry-images.tsx
+  5:10  warning  'IconArrowRight' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+F:\My Files\Coding\2. Javascript Web Development\2. Web Development New Course Split\9. Portfolio + NeonDB + Clerk Authentication\src\components\sections\cta\cta-with-right-gradient-and-animation.tsx
+  195:10  warning  'CtaButton' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+F:\My Files\Coding\2. Javascript Web Development\2. Web Development New Course Split\9. Portfolio + NeonDB + Clerk Authentication\src\components\ui\animation\page-loader.tsx
+  459:5  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+
+✖ 3 problems (0 errors, 3 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

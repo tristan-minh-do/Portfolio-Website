@@ -1,0 +1,45 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
+
+> nextjs@0.1.0 build
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.mjs took 43ms
+[MDX] generated files in 47.659400000000005ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 766ms
+  Running TypeScript ...
+  Finished TypeScript in 2.1s ...
+  Collecting page data using 21 workers ...
+  Generating static pages using 21 workers (0/20) ...
+  Generating static pages using 21 workers (5/20) 
+  Generating static pages using 21 workers (10/20) 
+  Generating static pages using 21 workers (15/20) 
+✓ Generating static pages using 21 workers (20/20) in 485ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about/designer
+├ ○ /about/vision
+├ ○ /about/work
+├ ○ /auth
+├ ○ /contact
+├ ○ /meeting-notes-landing-page
+├ ○ /miscellaneous
+├ ○ /projects/devAI
+├ ○ /projects/devAI/blenderPlugin
+├ ○ /projects/devAI/dandelion
+├ ○ /projects/devAI/vibeData
+├ ○ /projects/productDes
+├ ○ /projects/productDes/pulse
+├ ○ /projects/productDes/rollWell
+├ ○ /projects/productDes/urborist
+└ ○ /projects/webDev
+
+
+○  (Static)  prerendered as static content
+

@@ -1,0 +1,71 @@
+# Learning Log
+
+Significant engineering decisions for a developing frontend engineer. Updated as real changes land — no fabricated wins.
+
+---
+
+## L0 — Isolated refactor branch before any edits
+
+**Problem:** Refactoring on `master` with a finished frontend risks mixing cleanup with irreversible mistakes.
+
+**Why it matters:** You need a known-good SHA to restore files without `reset --hard`.
+
+**What changed:** Work proceeds on `portfolio-refactor` starting at `5a8aba2` (same tip as `master` at kickoff).
+
+**Why this approach:** Branch + restore-from-SHA is safer than stash-only or rewriting history.
+
+**Files:** Git branch metadata; documented in `PROGRESS.md`.
+
+**Reproduce:** `git branch portfolio-refactor 5a8aba2 && git switch portfolio-refactor`
+
+**Interview angle:** Explain recovery strategies that preserve teammate/unrelated work.
+
+**Trade-offs:** Local-only until user approves push; diverges from `master` until merge.
+
+---
+
+## L1 — Dual theme sources (CSS vars + `theme.ts`)
+
+**Problem:** Kit pages need theme classes on the server, but some kit UI is client-only.
+
+**Why it matters:** Importing a `"use client"` theme module into `layout.tsx` would force the root into a client boundary.
+
+**What exists:** `globals.css` owns CSS variables; `src/theme.ts` exports class-string kits for server-safe composition.
+
+**Why keep both (for now):** Matches Next App Router boundaries; drift risk is managed by audit, not by deleting one side blindly.
+
+**Interview angle:** Server/client component boundaries and why “just one theme file” can break SSR.
+
+**Trade-offs:** Possible token duplication — Phase 7 will reconcile only with proven equivalence.
+
+---
+
+## L2 — Missing React type imports broke `next build`
+
+**Problem:** `CSSProperties` and `ReactNode` were used without importing the types; `tsc` / `next build` failed while the app might still feel fine under `next dev` in some setups.
+
+**Why it matters:** Production builds run the full TypeScript check; untyped global React namespace is not assumed under `jsx: react-jsx`.
+
+**What changed:** `import React, { type CSSProperties, type ReactNode } from "react"` in the CTA section file.
+
+**Why this approach:** Type-only import — zero runtime/UI change; restores the build gate before larger refactors.
+
+**Files:** `src/components/sections/cta/cta-with-right-gradient-and-animation.tsx`
+
+**Reproduce:** Remove the type imports and run `npx tsc --noEmit`.
+
+**Interview angle:** Difference between value imports, type-only imports, and the classic `React.` namespace under modern JSX transform.
+
+**Trade-offs:** None material.
+
+---
+
+## L3 — High `"use client"` density is not automatically wrong
+
+**Problem:** ~207 client components looks “unoptimized.”
+
+**Why it matters:** Blind conversion to server components breaks Motion, browser APIs, and Aceternity contracts.
+
+**Approach:** Measure and convert only leaves that are truly static; keep interactive effects client.
+
+**Trade-offs:** Larger JS until proven safe splits exist.
