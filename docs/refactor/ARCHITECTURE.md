@@ -23,8 +23,8 @@ Living document. **Current** = as of `5a8aba2`. **Proposed** evolves after Phase
 | `src/components/ui/` | Reusable primitives and effects |
 | `src/components/features/` | Kit-scoped pages and kit-private UI |
 | `src/components/charts/` | Chart widgets |
-| `src/lib/` | Shared utilities (`cn`, helpers) |
-| `src/hooks/` | Shared React hooks (e.g. `useOutsideClick`) |
+| `src/lib/` | Shared utilities (`cn`, `seo`, `links`, db/source) — **not** React hooks |
+| `src/hooks/` | Shared React hooks (`useOutsideClick`, `useCalEmbed`, `useTypewriter`) |
 | `src/content/` | MDX / content collections |
 | `public/` | Static assets |
 | `src/theme.ts` | Server-safe theme class exports |
@@ -55,7 +55,7 @@ src/
     sections/
     ui/                # primitives + effects + animation (current split OK)
     features/          # only when a kit has enough surface
-  hooks/               # extract only when genuinely shared (today: ui/hooks)
+  hooks/               # shared React hooks only (kit-private hooks stay in features)
   lib/
   content/             # data-like content stays here
 docs/refactor/

@@ -34,22 +34,65 @@ Kit-private hooks stay under `features/*/hooks` (e.g. `useSafeReducedMotion`, `u
 | BackgroundRippleEffect | `ui/effects/background-ripple-effect.tsx` | Yes | Parent sizing; `fillContainer`; dark class for chrome |
 | BorderBeam | `ui/effects/border-beam.tsx` | Custom/Motion | Client; reduced motion |
 | Spotlight | `ui/effects/spotlight-new.tsx` | Yes | Absolute parent; sizing props |
-| NoiseBackgroundDemo | `ui/effects/noise-background.tsx` | Yes | CTA chip |
-| Lamp / Vortex / Aurora / Mesh / LiquidGlass / Stars / ShootingStars / 3D Marquee / Gemini / Ripple | `ui/effects/*` | Mostly yes | Preserve DOM contracts |
+| NoiseBackground | `ui/effects/noise-background.tsx` | Yes | CTA chip |
+| 3D Marquee | `ui/effects/3d-marquee.tsx` | Yes | Auth / login backdrop |
+| AuroraBackground | `ui/effects/aurora-background.tsx` | Yes | Full-bleed atmospheric |
+| GoogleGeminiEffect | `ui/effects/google-gemini-effect.tsx` | Yes | Scroll-linked SVG |
+| Lamp | `ui/effects/lamp.tsx` | Yes | Heading glow parent |
+| LiquidGlass | `ui/effects/liquid-glass.tsx` | Yes | Filter/SVG contracts |
+| MeshGradient | `ui/effects/mesh-gradient.tsx` | Yes | Forms / auth |
+| Ripple | `ui/effects/ripple.tsx` | Yes | Nested motion |
+| ShootingStars / StarsBackground | `ui/effects/shooting-stars.tsx`, `stars-background.tsx` | Yes | Pair often |
+| Vortex | `ui/effects/vortex.tsx` | Yes | Canvas; preserve parent size |
 
 ## UI primitives
 
+| Component | Path | Purpose | Notes |
+|-----------|------|---------|-------|
+| PillButton | `ui/primitives/pill-button.tsx` | Shared CTA pill + glow tones | Light/dark shadow CSS vars |
+| Button | `ui/primitives/button.tsx` | Base button | shadcn-style |
+| Card | `ui/primitives/card.tsx` | Card shell | |
+| CarouselNav | `ui/primitives/carousel-nav.tsx` | Prev/next controls | |
+| Chart | `ui/primitives/chart.tsx` | Recharts wrappers | Used by `components/charts/*` |
+| GooeyInput | `ui/primitives/gooey-input.tsx` | Auth inputs | Fluid expand |
+| Notch | `ui/primitives/notch.tsx` | Decorative notch | |
+| Typography helpers | `ui/primitives/typography.tsx` | `projectIndexType` etc. | Class strings, not CSS rewrite |
+
+## UI data-display
+
 | Component | Path | Purpose |
 |-----------|------|---------|
-| PillButton | `ui/primitives/pill-button.tsx` | Shared CTA pill + glow tones |
-| Card | `ui/primitives/card.tsx` | shadcn-style card |
+| CompareSlider (gallery) | `ui/data-display/compare-slider.tsx` | VibeData full-width compare |
+| Globe / GlyphMatrix / IconCloud | `ui/data-display/*` | Decorative data viz |
+| HeroParallax | `ui/data-display/hero-parallax.tsx` | Multi-row parallax |
+| ImagesBadge | `ui/data-display/images-badge.tsx` | Avatar stack |
+| MacbookScroll | `ui/data-display/macbook-scroll.tsx` | Scroll laptop mock |
+| Terminal | `ui/data-display/terminal.tsx` | Terminal chrome |
+| Timeline / TimelineHorizontal | `ui/data-display/timeline*.tsx` | Timeline layouts |
+
+## Charts (`components/charts`)
+
+| Component | Path | Consumers |
+|-----------|------|-----------|
+| ChartBarStacked | `charts/bar-chart-mixed.tsx` | ai-visibility features |
+| ChartRadarDots | `charts/radar-chart.tsx` | ai-visibility features |
+| ChartPieInteractive | `charts/pie-graph.tsx` | ai-visibility features |
+
+Stay under `components/charts` (not empty-move into ui) unless a clear shared need appears.
 
 ## Animation / feedback
 
 | Component | Path | Purpose |
 |-----------|------|---------|
 | PageLoaderProvider / RouteReady | `ui/animation/page-loader.tsx` | Route transition loader |
-| Text blur-fade | `ui/animation/text-animation-blur-fade-in.tsx` | Hero text |
+| Text blur-fade | `ui/animation/text-animation-blur-fade-in.tsx` | Hero / form titles |
+| AppleCardsCarousel | `ui/animation/apple-cards-carousel.tsx` | Expandable cards + outside click |
+| ContainerScroll | `ui/animation/container-scroll-animation.tsx` | Scroll scale card |
+| StickyScrollReveal | `ui/animation/sticky-scroll-reveal.tsx` | Sticky content panes |
+| AnimatedBeam kit | `ui/animation/animated-beam/*` | Beams / icons / demos |
+| AnimatedTestimonials | `ui/animation/animated-testimonials.tsx` | Testimonial carousel |
+| ContainerTextFlip / LayoutTextFlip | `ui/animation/*-text-flip.tsx` | Word flip |
+| CanvasText / EncryptedText / DiaTextReveal | `ui/animation/*` | Specialty text FX |
 | NotFoundPage | `ui/feedback/not-found-page.tsx` | Full-viewport 404 |
 
 ## Feature kits

@@ -6,20 +6,24 @@
 - [x] Phase 1 audit docs scaffold
 - [x] Fix CTA type imports / restore build
 - [x] Playwright smoke + 144 light baselines
-- [x] Dark baseline subset (12)
+- [x] Dark baselines all routes × 390/1280 (36)
 - [x] Dead code waves (GradientGrid, cn, tsparticles, wrappers, …)
 - [x] `<main>` landmarks + skip link
 - [x] getSEO on all routes
 - [x] Nav timing perf capture (`test:perf`)
-- [x] First Phase 4 move: `useOutsideClick` → `src/hooks`
+- [x] Phase 4: shared hooks → `src/hooks`
+- [x] Mobile nav buttons + dialog + Escape
+- [x] Token scan documented; blender equivalence applied
+- [x] COMPONENT_INVENTORY expanded (effects, primitives, data-display, charts, animation)
+- [x] Contact form Message field uses real `<label htmlFor>`
+- [x] Knip re-run: no unused-file hits (hints only)
 
 ## Now / next
 
-- [ ] More Phase 4 moves (kit-private colocations only when importer maps are clear)
-- [ ] Expand COMPONENT_INVENTORY to cover remaining feature kits
-- [ ] Full dark baselines (optional)
+- [ ] Additional Phase 4 moves only with clear importer maps (avoid speculative reshuffles)
+- [ ] Computed-style gated token swaps for inference `#0a0a0a` (optional, HIGH risk)
 - [ ] Local Lighthouse JSON when system Chrome available
-- [ ] Non-visual a11y: form labels / focus order audit notes
+- [ ] Modal focus trap / restore on product modals (deferred carefully)
 - [ ] Acceptance checklist evidence → finalize FINAL_REPORT
 
 ## Parking lot (high risk — do not start lightly)
@@ -28,3 +32,4 @@
 - Consolidate kit footers
 - Mass `"use client"` → server conversion
 - globals.css token rewrite without computed-style diffs
+- Move `components/charts` into `ui/` without consumer need

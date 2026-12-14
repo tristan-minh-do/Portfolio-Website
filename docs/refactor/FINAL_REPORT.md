@@ -2,12 +2,12 @@
 
 **Branch:** `portfolio-refactor`  
 **Start:** `5a8aba2`  
-**Tip at writing:** `7efa73f`  
+**Tip at writing:** `32826d6` (+ pending docs/a11y)  
 **Status:** In progress. Acceptance criteria **not** fully met.
 
 ## Executive summary
 
-Safety, audit docs, light + dark visual baselines, smoke tests, confirmed dead-code removal, design-system docs, `<main>` landmarks, focus-only skip link, route-level SEO metadata, nav-timing perf evidence, and the first `src/hooks/` move are in place. Production gates are green. Broader file moves, full Lighthouse, fuller a11y, and complete inventory remain.
+Safety, audit docs, light (144) + dark (36) visual baselines, smoke tests, confirmed dead-code removal, design-system docs, landmarks/skip link, route SEO, nav-timing perf evidence, shared hooks under `src/hooks`, mobile-nav a11y, and an expanded component inventory / token-equivalence scan are in place. Production gates stay green. Speculative folder reshuffles, kit-footer merges, dual compare-slider consolidation, and globals rewrites remain parked. Goal stays active until the full acceptance audit passes.
 
 ## Before → after (architecture)
 
@@ -15,28 +15,29 @@ Safety, audit docs, light + dark visual baselines, smoke tests, confirmed dead-c
 |--------|----------------|
 | Stock README; no refactor docs | `docs/refactor/*` program + accurate README |
 | `next build` broken (missing React types) | Build green |
-| No e2e / visual baselines | 144 light + 12 dark originals; 18/18 smoke |
+| No e2e / visual baselines | 144 light + 36 dark originals; smoke green |
 | Orphan GradientGrid, dead CTA helpers, unused npm | Removed / archived with DELETION_LOG |
 | Migration scripts cluttering `/scripts` | Archived under `docs/refactor/archived-scripts` |
 | Weak landmarks on several pages | `<main id="top">` + skip link |
-| Hooks under `components/ui/hooks` | Shared hook in `src/hooks/` |
+| Hooks under UI / `lib/` | Shared hooks in `src/hooks/` |
+| Thin inventory | Effects, primitives, data-display, charts, animation tables |
+| Placeholder-only contact Message | Real `<label htmlFor="message">` |
 
 ## Verified
 
-- Typecheck / lint / build / 18-route smoke
-- Visual originals: `docs/refactor/baselines/original/` (light + reduced motion)
+- Typecheck / lint / build / route smoke (re-run after batches)
+- Visual originals: `docs/refactor/baselines/original/` + `original-dark/`
+- Knip: no unused-file hits after ignore tuning
 - Deletions limited to import-verified unused code
 
 ## Not yet done (blocks “complete”)
 
-- [ ] Broader file moves / folder normalization (Phase 4)
+- [ ] Broader Phase 4 moves only where structure clearly improves (no speculative moves)
 - [ ] Deep component splits only where ownership is unclear (Phase 5)
-- [ ] Token/CSS equivalence passes with computed-style checks (Phase 7)
-- [ ] Measured LCP/CLS/bundle deltas (Phase 11)
-- [ ] Full a11y audit beyond landmarks (Phase 12)
-- [ ] Dark/hover/section visual baselines
-- [ ] Complete COMPONENT_INVENTORY coverage
-- [ ] All acceptance checkboxes proven
+- [ ] Optional HIGH-risk inference token swaps with computed-style proof (Phase 7)
+- [ ] Measured LCP/CLS/bundle deltas / Lighthouse when Chrome available (Phase 11)
+- [ ] Modal focus restore (Phase 12 deferred)
+- [ ] All acceptance checkboxes proven with current evidence
 
 ## Recovery
 
