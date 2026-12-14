@@ -13,7 +13,7 @@ Do not invent parallel palettes. Product kits may add local CSS vars for artwork
 Prefer utilities:
 
 - `type-h1`, `type-h2`, `type-h3`, …
-- `type-p`, `type-card`, `type-caption`, `type-subcaption`, `type-nav`, `type-deco`
+- `type-p`, `type-card`, `type-caption`, `type-subcaption` (glimmer, no pill), `type-nav-caption` (nav labels, plain), `type-nav`, `type-deco`
 - Page watermarks: `text-page-header` / `-md` / `-lg` (decorative; intentionally huge)
 
 Underlying reading-scale tokens in `globals.css` `@theme` / CSS vars:

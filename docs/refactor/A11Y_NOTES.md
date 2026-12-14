@@ -18,7 +18,8 @@ Audit notes for Phase 12. Visual redesign deferred.
 
 | Item | Notes |
 |------|-------|
-| Reduced motion | Many Motion sites use `useReducedMotion`; keep production motion |
+| Reduced motion | Production motion kept; Vortex/AnimatedBeam/StickyScroll freeze under `prefers-reduced-motion` (a11y + spot-check) |
+| Mobile nav captions | `NavCaption` / `type-nav-caption` — no glimmer/pill (verified in browser) |
 | Color contrast | Do not restyle without separate review |
 | Kit footers | Distinct product footers — do not merge for landmark purity alone |
 | Form submit behavior | Auth/contact preventDefault demos; no real submissions in tests |

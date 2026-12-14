@@ -35,6 +35,17 @@ Blender with nav forced off-screen (simulating original SSR bug) still ~3.9% ove
 - Home + blender mid-body should pass; vibeData mid-body remains an open kit-animation item.
 - Do **not** auto-regen originals to force green full-page scores.
 
+## Intentional / explained deltas (do not treat as regressions)
+
+| Band | Route | Cause | Action |
+|------|-------|-------|--------|
+| Hero / nav | Home (and others) | Originals captured while Motion SSR left nav at `translateY(-80)` | Keep fix; do not regen to match broken nav |
+| Footer | Home | Footer chrome vs older goldens; copyright still uses glitter `type-subcaption` (pill removed) | Accept |
+| Mobile nav labels | (menu open only) | `NavCaption` / `type-nav-caption` replaces glitter `type-subcaption` | Intentional UX fix; not in closed-menu baselines |
+| Site-wide glitter chips | Any `type-subcaption` | Rounded-full `::before` pill removed; glimmer kept | Intentional; regen only with approval |
+| Hero media | Blender | Remote landscape / dashboard volatility | Structure gate uses mid-body |
+| Mid-body | VibeData | Kit demos (Vortex canvas, beams, sticky, compare) vs older captures — not a layout regression | **Waived for structure gate** until explicit golden regen; reduced-motion freezes added for a11y/determinism |
+
 ## Conclusions
 
 1. Home **body** is pixel-preserved; hero delta = intentional nav SSR fix; footer delta = footer chrome vs older goldens.

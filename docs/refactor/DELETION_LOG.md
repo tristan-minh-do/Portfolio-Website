@@ -29,7 +29,8 @@ Static analysis hits require manual verification before removal.
 | `prettier-plugin-tailwindcss`, Tailwind CSS packages | Keep | CSS/`@import` / Prettier (Knip false positives) |
 | Dual `compare-slider` demos | Keep | Intentionally different wrappers/defaults |
 | Meeting-notes `pages/` vs `landing/` | Keep | Product index vs marketing landing |
-| Inference kit `bg-[#0a0a0a]` surfaces | Keep | Token-equivalent hex; swap needs computed-style proof |
+| Inference nested `#141414` / `#171717` artwork surfaces | Keep | Kit mock UI; not token drop-ins |
+| Dual `Logo` (nav wordmark vs footer image) | Keep | Different marks; do not merge without design intent |
 | Uncertain unused deps | Hold | Re-verify before next uninstall wave |
 
 ## Rules
