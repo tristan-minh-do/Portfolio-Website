@@ -60,6 +60,20 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L5 — Route-level `getSEO` metadata
+
+**Problem:** Only the home route exported Next.js `metadata`; other pages relied on the generic root layout title.
+
+**Why it matters:** Consistent titles/canonicals/OG tags without touching visible UI.
+
+**What changed:** Every `src/app/**/page.tsx` now exports `metadata = getSEO({ title, path, … })`. Auth and miscellaneous use `noIndex: true`.
+
+**Files:** All App Router `page.tsx` files under `src/app/`; helper in `src/lib/seo.ts`.
+
+**Interview angle:** Server-only metadata exports vs client page components in the App Router.
+
+---
+
 ## L4 — Semantic `<main>` without redesign
 
 **Problem:** Home page used a generic `<div>` wrapper with no landmark.
