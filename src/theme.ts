@@ -48,8 +48,6 @@ export const citedEaseOut = [0.23, 1, 0.32, 1] as const;
 export const citedFocus =
   "outline-none focus-visible:ring-2 focus-visible:ring-(--ink) focus-visible:ring-offset-2 focus-visible:ring-offset-(--paper)";
 
-export const citedFontsHref = "";
-
 /* -------------------------------------------------------------------------- */
 /* Product — Marquee / product kit                                              */
 /* -------------------------------------------------------------------------- */

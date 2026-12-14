@@ -499,5 +499,3 @@ export function usePageLoader() {
   return ctx;
 }
 
-/** @deprecated Use `PageLoaderProvider`. */
-export const NavigationLoader = PageLoaderProvider;
