@@ -14,6 +14,8 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 
+import { NavCaption } from "./nav-caption";
+
 export type NavMenuLink = {
   title: string;
   description: string;
@@ -244,9 +246,7 @@ export function MobileNavMenu({ menu, onNavigate }: { menu: NavMenu; onNavigate:
     <div className="flex w-full max-w-sm flex-col gap-3">
       {groups.map((group) => (
         <div key={group.heading}>
-          <p className="type-subcaption px-1 pb-1">
-            {group.heading}
-          </p>
+          <NavCaption className="px-1 pb-1">{group.heading}</NavCaption>
           <div className="flex flex-col">
             {group.items.map((item) => (
               <Link
@@ -260,7 +260,7 @@ export function MobileNavMenu({ menu, onNavigate }: { menu: NavMenu; onNavigate:
                 </div>
                 <div className="min-w-0">
                   <p className="type-nav">{item.title}</p>
-                  <p className="type-subcaption">{item.description}</p>
+                  <NavCaption>{item.description}</NavCaption>
                 </div>
               </Link>
             ))}
@@ -280,7 +280,7 @@ export function MobileNavMenu({ menu, onNavigate }: { menu: NavMenu; onNavigate:
           />
           <div className="min-w-0">
             <p className="type-nav">{menu.feature.title}</p>
-            <p className="type-subcaption">Read more</p>
+            <NavCaption>Read more</NavCaption>
           </div>
         </Link>
       )}

@@ -28,6 +28,7 @@ const twMerge = extendTailwindMerge({
         "type-subtitle",
         "type-caption",
         "type-subcaption",
+        "type-nav-caption",
         "type-button",
         "type-nav",
       ],

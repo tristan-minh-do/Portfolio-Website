@@ -1,6 +1,7 @@
 "use client";
 export { Logo } from "./logo";
 export { Button } from "./button";
+export { NavCaption } from "./nav-caption";
 export { ModeToggle, ModeToggleAlt } from "./theme-toggle";
 export type { NavMenu, NavMenuLink, NavMenuFeature, NavMenuFooterLink } from "./menus";
 export { aboutMenu, projectsMenu, DesktopNavMenu, MobileNavMenu } from "./menus";
