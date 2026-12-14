@@ -11,6 +11,7 @@
     "test:e2e": "playwright test",
     "test:baselines": "node scripts/capture-visual-baselines.mjs",
     "test:baselines:dark": "node scripts/capture-dark-baselines.mjs",
+    "test:visual-spot": "node scripts/compare-spot-baselines.mjs",
     "test:perf": "node scripts/capture-perf-metrics.mjs",
     "knip": "knip"
   },
@@ -61,6 +62,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "knip": "^6.56.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.3",
