@@ -10,7 +10,7 @@ Behavior-preserving architectural refactor of the portfolio website while preser
 |------|-------|
 | Branch | `portfolio-refactor` |
 | Start | `5a8aba2` |
-| Tip | `303f605` |
+| Tip | `3c5a2ef` |
 | Secrets | never commit `.env*` |
 | Push / destructive git | forbidden without approval |
 
@@ -20,7 +20,7 @@ Behavior-preserving architectural refactor of the portfolio website while preser
 |------|-------|
 | Phases 0–2 | Complete |
 | Deletion waves | Ongoing / multiple complete |
-| A11y (landmarks, skip link) | Partial |
+| A11y (landmarks, skip link, nav/footer names) | Partial |
 | SEO metadata | Complete for all routes |
 | Perf evidence | nav-metrics.json captured; Lighthouse blocked here |
 | Dark baselines | Subset (12) captured |
