@@ -2,7 +2,6 @@
 export { GlobeLight } from "./hero/globe-light";
 export { LightAbove } from "./hero/light-above";
 export { Stars } from "./hero/stars";
-export { GradientGrid } from "./hero/gradient-grid";
 export { Hero } from "./hero";
 export { AboutSection } from "./about";
 export { Projects } from "./projects";
