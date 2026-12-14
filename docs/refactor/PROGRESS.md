@@ -11,7 +11,7 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 | Branch | `portfolio-refactor` |
 | Starting commit | `5a8aba2` — *preserve working portfolio before architectural refactor of project* |
 | Parent / safety tip | Same SHA as `master` at start |
-| Current tip | see latest commit below |
+| Current tip | `8c70432` |
 | Package manager | npm (`package-lock.json`) |
 | Secrets | `.env.local` present — **never commit** (covered by `.gitignore` `.env*`) |
 | Destructive git | Forbidden (`reset --hard`, `clean -fd`, force push) |
@@ -71,6 +71,8 @@ Behavior-preserving architectural refactor of the portfolio: organize, optimize,
 | `99d22e0` | Sync PROGRESS tip |
 | `46a3a11` | Landmarks on vibeData/blender/productDes/vision |
 | `aa1aa52` | Miscellaneous `<main>` + progress sync |
+| `80aaedc` | WIP FINAL_REPORT |
+| `8c70432` | getSEO metadata on all routes |
 
 ## Acceptance (honest)
 
