@@ -5,8 +5,8 @@
 | Layer | Status |
 |-------|--------|
 | Unit | None |
-| E2E | None (Playwright to be added) |
-| Visual | None — baselines pending Phase 2 |
+| E2E | Playwright smoke — 18/18 routes passed |
+| Visual | 144 full-page originals in `docs/refactor/baselines/original/` (~99MB) |
 | Typecheck | Manual `npx tsc --noEmit` — **green after type-import fix** |
 | Lint | `npm run lint` |
 | Build | `npm run build` |
@@ -46,15 +46,20 @@ Exit 0 — **0 errors, 3 warnings** (full log: `docs/refactor/baseline-lint.txt`
 
 Viewports: 360×800, 390×844, 430×932, 768×1024, 1024×768, 1280×800, 1440×900, 1920×1080.
 
-Per important route:
+### Original baselines (captured 2026-05-14)
 
-- Full page
-- Key sections
-- Nav / mobile menu
-- Theme light + dark where applicable
-- Reduced-motion variants for motion-heavy pages
+- Path: `docs/refactor/baselines/original/`
+- Count: 144 full-page PNGs + `manifest.json`
+- Conditions: light theme, `reducedMotion: reduce`, `networkidle`, fonts ready
+- Capture: `npm run test:baselines` (server on `:3000`)
+- Smoke: `npm run test:e2e` → 18 passed (`baseline-smoke.txt`)
+- **Never auto-update originals to hide regressions.**
 
-Store originals under `docs/refactor/baselines/` (git-lfs or compressed as needed) — **never auto-update to hide regressions**.
+Still pending for richer coverage:
+
+- Section crops, nav/mobile menus, hover/modal states
+- Dark theme gallery
+- Normal-motion animation frames (separate from static reduce baselines)
 
 ## Functional inventory (draft)
 

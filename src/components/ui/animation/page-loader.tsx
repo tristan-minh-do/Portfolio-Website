@@ -456,7 +456,6 @@ function PageLoaderProviderInner({ children }: { children: ReactNode }) {
     if (!routeNavRef.current) return;
     // Only settle once we've reached the clicked destination (or any new path).
     void finishRouteNav();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, searchParams]);
 
   useEffect(() => () => clearTimers(), [clearTimers]);

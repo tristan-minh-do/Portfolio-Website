@@ -1,0 +1,26 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm.
+
+Running 18 tests using 1 worker
+
+(node:18912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads / (708ms)
+  ok  2 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /about/designer (626ms)
+  ok  3 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /about/vision (620ms)
+  ok  4 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /about/work (722ms)
+  ok  5 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /auth (626ms)
+  ok  6 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /contact (656ms)
+  ok  7 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /miscellaneous (673ms)
+  ok  8 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /meeting-notes-landing-page (678ms)
+  ok  9 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /projects/devAI (650ms)
+  ok 10 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /projects/devAI/blenderPlugin (692ms)
+  ok 11 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /projects/devAI/dandelion (705ms)
+  ok 12 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /projects/devAI/vibeData (704ms)
+  ok 13 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /projects/productDes (622ms)
+  ok 14 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /projects/productDes/pulse (1.6s)
+  ok 15 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /projects/productDes/rollWell (1.5s)
+  ok 16 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /projects/productDes/urborist (1.4s)
+  ok 17 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /projects/webDev (1.5s)
+  ok 18 [chromium] › tests\e2e\smoke.spec.ts:7:5 › route smoke › loads /this-route-does-not-exist-404 (630ms)
+
+  18 passed (15.9s)
