@@ -6,7 +6,7 @@ import { AppWindow, WINDOW_HEIGHT, WINDOW_WIDTH, type Surface } from "@/src/comp
 import { Stage, EASE_OUT } from "@/src/components/features/meeting-notes/ui";
 import { projectIndexType } from "@/src/components/ui/primitives/typography";
 import NoiseBackgroundDemo from "@/src/components/ui/effects/noise-background";
-import { PageHeader } from "@/src/components/features/agency/ui";
+import { PageHeader } from "@/src/components/ui/primitives/page-header";
 import { ContainerTextFlip } from "@/src/components/ui/animation/container-text-flip";
 
 const SURFACES: {

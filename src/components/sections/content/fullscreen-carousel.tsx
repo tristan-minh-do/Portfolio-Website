@@ -5,7 +5,7 @@ import { useReducedMotion } from "motion/react";
 import { cn } from "@/src/lib/utils";
 
 import { CarouselNav } from "@/src/components/ui/primitives/carousel-nav";
-import { PageHeader } from "@/src/components/features/agency/ui";
+import { PageHeader } from "@/src/components/ui/primitives/page-header";
 import { Globe } from "@/src/components/ui/data-display/globe";
 import { Ripple } from "@/src/components/ui/effects/ripple";
 import { ShootingStars } from "@/src/components/ui/effects/shooting-stars";

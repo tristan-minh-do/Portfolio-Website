@@ -57,6 +57,7 @@ Kit-private hooks stay under `features/*/hooks` (e.g. `useSafeReducedMotion`, `u
 | GooeyInput | `ui/primitives/gooey-input.tsx` | Auth inputs | Fluid expand |
 | Notch | `ui/primitives/notch.tsx` | Decorative notch | |
 | Typography helpers | `ui/primitives/typography.tsx` | `projectIndexType` etc. | Class strings, not CSS rewrite |
+| PageHeader | `ui/primitives/page-header.tsx` | Decorative watermark heading | Shared; agency barrel re-exports |
 
 ## UI data-display
 
