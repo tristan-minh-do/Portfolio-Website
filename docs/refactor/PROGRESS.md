@@ -74,12 +74,13 @@ Originally blocked `tsc` / `next build` via missing React type imports in CTA se
 | `690b531` | docs/refactor + CTA type-import fix + `typecheck` script |
 | `8e7534b` | Playwright baselines (144) + smoke + dead CTA cleanup |
 | `f2bec1d` | Remove GradientGrid + npm `cn` |
+| `4dfb86b` | Knip-verified dead UI/deps + archive migration scripts + DESIGN_SYSTEM |
 
 ## Next safe action
 
-1. Commit Knip-verified deletion batch (effects/charts/public TSX, archived scripts, unused npm deps).
-2. Continue medium-risk organization only with smoke + selective baseline compare.
-3. Draft COMPONENT_INVENTORY / PERFORMANCE as evidence accumulates; avoid HIGH-risk CSS until needed.
+1. Commit README + COMPONENT_INVENTORY + PERFORMANCE stubs.
+2. Re-run Knip; verify next deletion candidates individually.
+3. Avoid HIGH-risk CSS/DOM/footer merges; prefer LOW/MEDIUM batches with smoke.
 
 ## Blockers
 

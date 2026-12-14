@@ -1,31 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio (Next.js + Aceternity)
 
-## Getting Started
+Personal portfolio assembled from Aceternity UI kits and custom work. **Visual appearance is the source of truth** — architectural cleanup must not redesign the site.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) · React 19 · TypeScript
+- Tailwind CSS v4 · `src/app/globals.css` design tokens
+- Motion · next-themes · fumadocs (content) · Neon-ready backend packages
+
+## Develop
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quality gates
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run test:e2e          # Playwright route smoke (server on :3000)
+npm run test:baselines    # Full-page visual baselines → docs/refactor/baselines/original
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Architecture
 
-## Learn More
+Application code lives under `src/`:
 
-To learn more about Next.js, take a look at the following resources:
+- `app/` — routes, layout, `globals.css`
+- `components/layout` — site chrome
+- `components/sections` — shared marketing sections
+- `components/ui` — primitives, effects, animation
+- `components/features` — product kits (agency, product, inference, …)
+- `lib/` — shared utilities (`cn`)
+- `theme.ts` — server-safe kit theme class strings
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Refactor program
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Active behavior-preserving refactor documentation:
 
-## Deploy on Vercel
+**[docs/refactor/PROGRESS.md](docs/refactor/PROGRESS.md)** — status, recovery SHA, next actions  
+Also: `PROJECT_AUDIT.md`, `ARCHITECTURE.md`, `TESTING.md`, `DELETION_LOG.md`, `DESIGN_SYSTEM.md`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Branch: `portfolio-refactor` (do not force-push; do not commit `.env*`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License / attribution
+
+Aceternity UI Pro templates and third-party assets retain their original licenses and attribution requirements.
