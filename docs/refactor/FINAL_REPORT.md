@@ -2,7 +2,7 @@
 
 **Branch:** `portfolio-refactor`  
 **Start:** `5a8aba2`  
-**Tip:** `4bdfd1e` on `portfolio-refactor` (from `5a8aba2`; key batches `7c99d86` / `2cedb43` / `04ccb4c` / `fb246cf`)  
+**Tip:** `git log -1` on `portfolio-refactor` (from `5a8aba2`; key batches `7c99d86` / `2cedb43` / `04ccb4c` / `fb246cf`)  
 **Status:** Complete per `ACCEPTANCE.md` evidence map.
 
 ## Executive summary
