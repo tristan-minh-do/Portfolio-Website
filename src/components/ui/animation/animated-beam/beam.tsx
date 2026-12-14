@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useId, useState, type RefObject } from "react";
 import { cn } from "@/src/lib/utils";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 export interface AnimatedBeamProps {
   className?: string
@@ -47,6 +47,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   endYOffset = 0,
 }) => {
   const id = useId()
+  const reduceMotion = useReducedMotion()
   const [pathD, setPathD] = useState("")
   const [svgDimensions, setSvgDimensions] = useState({ width: 0, height: 0 })
 
@@ -64,6 +65,9 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
         y1: ["0%", "0%"],
         y2: ["0%", "0%"],
       }
+  const staticGradient = reverse
+    ? { x1: "90%", x2: "100%", y1: "0%", y2: "0%" }
+    : { x1: "10%", x2: "0%", y1: "0%", y2: "0%" }
 
   useEffect(() => {
     const updatePath = () => {
@@ -164,25 +168,28 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
           className="transform-gpu"
           id={id}
           gradientUnits={"userSpaceOnUse"}
-          initial={{
-            x1: "0%",
-            x2: "0%",
-            y1: "0%",
-            y2: "0%",
-          }}
-          animate={{
-            x1: gradientCoordinates.x1,
-            x2: gradientCoordinates.x2,
-            y1: gradientCoordinates.y1,
-            y2: gradientCoordinates.y2,
-          }}
-          transition={{
-            delay,
-            duration,
-            ease: [0.16, 1, 0.3, 1], // https://easings.net/#easeOutExpo
-            repeat,
-            repeatDelay,
-          }}
+          initial={staticGradient}
+          animate={
+            reduceMotion
+              ? staticGradient
+              : {
+                  x1: gradientCoordinates.x1,
+                  x2: gradientCoordinates.x2,
+                  y1: gradientCoordinates.y1,
+                  y2: gradientCoordinates.y2,
+                }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : {
+                  delay,
+                  duration,
+                  ease: [0.16, 1, 0.3, 1], // https://easings.net/#easeOutExpo
+                  repeat,
+                  repeatDelay,
+                }
+          }
         >
           <stop stopColor={gradientStartColor} stopOpacity="0"></stop>
           <stop stopColor={gradientStartColor}></stop>

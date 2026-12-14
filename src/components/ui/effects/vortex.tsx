@@ -2,7 +2,7 @@
 import { cn } from "@/src/lib/utils";
 import React, { useEffect, useRef } from "react";
 import { createNoise3D } from "simplex-noise";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 interface VortexProps {
   children?: React.ReactNode;
@@ -19,6 +19,7 @@ interface VortexProps {
 }
 
 export const Vortex = (props: VortexProps) => {
+  const reduceMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef(null);
   const animationFrameId = useRef<number | undefined>(undefined);
@@ -40,12 +41,20 @@ export const Vortex = (props: VortexProps) => {
   const zOff = 0.0005;
   const backgroundColor = props.backgroundColor || "#000000";
   let tick = 0;
-  const noise3D = createNoise3D();
+  // Deterministic noise under reduced motion so baselines/screenshots do not jitter.
+  const noise3D = createNoise3D(reduceMotion ? () => 0.42 : Math.random);
   let particleProps = new Float32Array(particlePropsLength);
   const center: [number, number] = [0, 0];
+  let seed = 1;
 
   const TAU: number = 2 * Math.PI;
-  const rand = (n: number): number => n * Math.random();
+  const rand = (n: number): number => {
+    if (reduceMotion) {
+      seed = (seed * 16807) % 2147483647;
+      return n * (seed / 2147483647);
+    }
+    return n * Math.random();
+  };
   const randRange = (n: number): number => n - rand(2 * n);
   const fadeInOut = (t: number, m: number): number => {
     const hm = 0.5 * m;
@@ -106,6 +115,8 @@ export const Vortex = (props: VortexProps) => {
     drawParticles(ctx);
     renderGlow(canvas, ctx);
     renderToScreen(canvas, ctx);
+
+    if (reduceMotion) return;
 
     animationFrameId.current = window.requestAnimationFrame(() =>
       draw(canvas, ctx),
@@ -242,13 +253,14 @@ export const Vortex = (props: VortexProps) => {
         cancelAnimationFrame(animationFrameId.current);
       }
     };
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <div className={cn("relative h-full w-full", props.containerClassName)}>
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
+        transition={reduceMotion ? { duration: 0 } : undefined}
         ref={containerRef}
         className="absolute inset-0 z-0 flex h-full w-full items-center justify-center bg-transparent"
       >
