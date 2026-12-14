@@ -10,7 +10,7 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 |------|-------|
 | Branch | `portfolio-refactor` |
 | Start | `5a8aba2` |
-| Tip | `32826d6` (+ pending docs/a11y commit) |
+| Tip | see `git log -1` |
 | Secrets / push / destructive git | forbidden without approval |
 
 ## Status
@@ -20,7 +20,7 @@ Behavior-preserving architectural refactor while preserving visuals, animations,
 | Phases 0–2 | Complete |
 | Phase 4 moves | `useOutsideClick`, `useCalEmbed`, `useTypewriter` → `src/hooks` |
 | Deletion / cleanup waves | Multiple complete; Knip clean (config hints only) |
-| A11y | Landmarks, skip link, nav/footer names, mobile menu buttons + Escape, contact Message `label` |
+| A11y | Landmarks, skip link, nav/footer names, mobile menu + Escape, contact Message label, nav SSR motion fix, `nav-a11y` e2e |
 | SEO | All routes + layout |
 | Perf | `nav-metrics.json` captured |
 | Dark baselines | 36 (all routes × 2 viewports) |

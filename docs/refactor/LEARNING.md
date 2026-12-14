@@ -60,6 +60,20 @@ Significant engineering decisions for a developing frontend engineer. Updated as
 
 ---
 
+## L9 — Motion SSR `initial` left the navbar off-screen
+
+**Problem:** `motion.nav` with `initial={{ y: -80 }}` stamped `translateY(-80px)` into SSR HTML and never settled to `animate={{ y: 0 }}`, so the fixed primary nav stayed above the viewport. Mobile menu clicks also failed when hydration broke around that shell.
+
+**Why it matters:** Chrome was unreachable to pointer and keyboard users; Playwright reported the Open menu control outside the viewport.
+
+**What changed:** Render a plain `<nav>` until mount, then upgrade to `motion.nav` for the entrance. Skip the slide when `useReducedMotion() !== false`. Added `tests/e2e/nav-a11y.spec.ts`.
+
+**Files:** `src/components/layout/navbar/navbars.tsx`, `tests/e2e/nav-a11y.spec.ts`
+
+**Interview angle:** SSR + animation libraries: never ship an unfinished enter transform as the only painted state.
+
+---
+
 ## L8 — Same hex ≠ always safe token swap
 
 **Problem:** Many kit surfaces use `bg-[#0a0a0a]`, which equals `--background-dark`.

@@ -5,7 +5,7 @@
 | Layer | Status |
 |-------|--------|
 | Unit | None |
-| E2E | Playwright smoke — 18/18 routes passed |
+| E2E | Playwright smoke — 18 routes + 2 nav a11y (20 total) |
 | Visual | 144 full-page originals in `docs/refactor/baselines/original/` (~99MB) |
 | Typecheck | Manual `npx tsc --noEmit` — **green after type-import fix** |
 | Lint | `npm run lint` |

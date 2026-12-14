@@ -30,6 +30,8 @@ Audit notes for Phase 12. Visual redesign deferred.
 | Open/close as real `<button>`s with labels | Done |
 | `role="dialog"` + `aria-modal` | Done |
 | Escape closes menu | Done |
+| Nav entrance no longer SSR-stuck off-screen | Done (`PrimaryNavShell` mount-then-motion) |
+| E2E: open dialog + Escape + skip link | `tests/e2e/nav-a11y.spec.ts` |
 | Focus trap / restore focus on close | Deferred (avoid behavior churn) |
 
 ## Next checks
