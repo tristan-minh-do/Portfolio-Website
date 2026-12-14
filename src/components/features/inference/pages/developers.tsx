@@ -423,7 +423,7 @@ function CodeCard({
     <div className="flex min-h-[340px] min-w-0 flex-col rounded-2xl bg-[#141414] p-1.5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
       <div className="flex h-10 shrink-0 items-center justify-between gap-2 pr-1 pl-0.5">
         <div className="flex min-w-0 items-center gap-1">
-          <span className={cn("flex h-7 items-center gap-2 rounded-lg bg-[#0a0a0a] pr-3 pl-1.5", INNER_SHADOW)}>
+          <span className={cn("flex h-7 items-center gap-2 rounded-lg bg-background-dark pr-3 pl-1.5", INNER_SHADOW)}>
             <span
               className="grid h-4 min-w-5 place-items-center rounded bg-white/[0.08] px-1 text-[9px] font-semibold text-(--paper)/70 uppercase"
               style={MONO}
@@ -474,7 +474,7 @@ function CodeCard({
         </div>
       </div>
 
-      <pre className={cn("relative mt-1 min-h-0 flex-1 overflow-auto rounded-xl bg-[#0a0a0a] text-[13px]/6", INNER_SHADOW)} style={MONO}>
+      <pre className={cn("relative mt-1 min-h-0 flex-1 overflow-auto rounded-xl bg-background-dark text-[13px]/6", INNER_SHADOW)} style={MONO}>
         <AnimatePresence initial={false}>
           {tab.highlight.map((line, i) => (
             <motion.span
@@ -577,7 +577,7 @@ function ResultPanel({
 }) {
   return (
     <div className="flex min-h-[360px] flex-col rounded-2xl bg-[#141414] p-1.5 text-(--paper) shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-[#0a0a0a] shadow-[0_1px_2px_rgba(0,0,0,0.6),0_4px_12px_-2px_rgba(0,0,0,0.55),0_16px_32px_-12px_rgba(0,0,0,0.7)]">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-background-dark shadow-[0_1px_2px_rgba(0,0,0,0.6),0_4px_12px_-2px_rgba(0,0,0,0.55),0_16px_32px_-12px_rgba(0,0,0,0.7)]">
         <div className="flex h-11 shrink-0 items-center justify-between border-b border-white/[0.06] px-4">
           <Swap motionKey={motionKey} reduceMotion={reduceMotion} className="text-sm font-medium">
             {result.title}

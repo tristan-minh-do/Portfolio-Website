@@ -61,7 +61,7 @@ export function Cta() {
               if (event.pointerType === "mouse") setReveal(1);
             }}
             onPointerLeave={() => setReveal(0)}
-            className="relative isolate flex min-h-[440px] flex-col justify-between overflow-hidden rounded-[14px] bg-[#0a0a0a] p-6 shadow-[0_1px_2px_rgba(0,0,0,0.6),0_4px_12px_-2px_rgba(0,0,0,0.55),0_16px_32px_-12px_rgba(0,0,0,0.7)] sm:min-h-[480px] sm:p-10"
+            className="relative isolate flex min-h-[440px] flex-col justify-between overflow-hidden rounded-[14px] bg-background-dark p-6 shadow-[0_1px_2px_rgba(0,0,0,0.6),0_4px_12px_-2px_rgba(0,0,0,0.55),0_16px_32px_-12px_rgba(0,0,0,0.7)] sm:min-h-[480px] sm:p-10"
           >
             <img
               src={LANDSCAPE_SRC}

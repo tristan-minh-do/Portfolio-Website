@@ -55,8 +55,8 @@ Scanned `src/**` for arbitrary hex Tailwind (`bg-[#…]`, etc.).
 
 | Finding | Decision |
 |---------|----------|
-| Blender page `bg-[#0a0a0a]` | **Replaced** with `bg-background-dark` (same `#0a0a0a` in light + dark) |
-| Inference kit many `bg-[#0a0a0a]` (pricing, workflows, developers, cta) | **Leave** — nested product chrome with local shadows; hex matches `--background-dark` but swap is HIGH risk without computed-style diffs |
+| Blender page `bg-[#0a0a0a]` | **Replaced** with `bg-background-dark` (computed `rgb(10,10,10)`) |
+| Inference nested `bg-[#0a0a0a]` (pricing, workflows, developers, cta) | **Replaced** with `bg-background-dark` — same token; shadows unchanged |
 | `theme.ts` kit class strings with `#0a0a0a` / `#000000` | **Leave** — server-safe kit vars; reconcile only with proven CSS parity |
 | PillButton / Macbook / device traffic lights / chart mock colors | **Intentional** product artwork — not design-token candidates |
 | Footer blur orb `bg-[#27251F]` | **Intentional** atmospheric — do not normalize |
