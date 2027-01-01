@@ -2,6 +2,8 @@
  * Root layout — fonts, theme class, and global CSS.
  */
 
+import { ClerkProvider } from "@clerk/nextjs";
+import { shadcn } from "@clerk/ui/themes";
 import { Geist_Mono, Inter, DM_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 
@@ -53,9 +55,11 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true}>
-            <PageLoaderProvider>{children}</PageLoaderProvider>
-          </ThemeProvider>
+          <ClerkProvider appearance={{ theme: shadcn }}>
+            <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true}>
+              <PageLoaderProvider>{children}</PageLoaderProvider>
+            </ThemeProvider>
+          </ClerkProvider>
         </body>
       </html>
   );

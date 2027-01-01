@@ -26,111 +26,123 @@ type Project = {
 const projects = [
   {
     src: "/assets/project-1.webp",
-    alt: "Project 1",
+    alt: "Urborist",
     width: 2400,
     height: 1564,
     className: "col-span-14 md:col-span-7 lg:col-span-9",
-    title: "AI search landing page",
+    title: "Urborist",
     summary:
-      "A conversion-focused landing page designed to explain a complex AI product in under 10 seconds.",
-    client: "Cursor AI",
-    category: "Figma Design, Next.js Development",
-    timeline: "2 weeks",
+      "A modular green-wall system that transforms existing building façades into living ecosystems.",
+    client: "Carleton University",
+    category: "Industrial Design, Product Design, Usability Testing, Manufacturing, CAD",
+    timeline: "8 months",
     deliverables: [
-      "Art direction",
-      "Landing page system",
-      "Motion-ready components",
+      "Modular product system",
+      "Functional prototypes",
+      "Technical documentation",
     ],
     impact:
-      "Built around a single CTA and social proof blocks to support a high-intent launch.",
+      "Designed to mitigate urban heat, support biodiversity, and make urban greening more accessible.",
   },
   {
     src: "/assets/project-2.webp",
-    alt: "Project 2",
+    alt: "VibeData",
     width: 1248,
     height: 1320,
     className: "col-span-14 md:col-span-7 lg:col-span-5",
-    title: "SaaS homepage refresh",
+    title: "VibeData",
     summary:
-      "A tighter homepage structure that helps visitors understand product value without reading a wall of text.",
-    client: "Stealth SaaS",
-    category: "Strategy, Design System, Frontend Build",
-    timeline: "10 days",
+      "A business intelligence and management platform connecting customer, transaction, and attendance data.",
+    client: "Vibe Salsa",
+    category: "Full-Stack Development, Data Analytics",
+    timeline: "4 weeks",
     deliverables: [
-      "Homepage redesign",
-      "Messaging hierarchy",
-      "Responsive sections",
+      "Business analytics platform",
+      "Relational database architecture",
+      "Payment integration",
     ],
     impact:
-      "Reduced friction in the hero and highlighted the most important product proof points earlier.",
+      "Designed to centralize business operations and turn customer activity into actionable insights.",
   },
   {
     src: "/assets/project-3.webp",
-    alt: "Project 3",
+    alt: "Dandelion",
     width: 1824,
     height: 1320,
     className: "col-span-14 md:col-span-7 lg:col-span-7",
-    title: "Agency portfolio upgrade",
+    title: "Dandelion",
     summary:
-      "A premium portfolio layout that feels editorial while still being easy to scan for leads.",
-    client: "Productized Agency",
-    category: "Brand Refresh, Web Design",
-    timeline: "1 week",
+      "Digital product experiences developed with company working in blockchain technology, gaming, and user experience.",
+    client: "Dandelion",
+    category: "Product Design, UI/UX, Design Leadership",
+    timeline: "2 years",
     deliverables: [
-      "Portfolio layout",
-      "Case study blocks",
-      "Lead capture sections",
+      "Digital product interfaces",
+      "Interactive prototypes",
+      "Design team management",
     ],
     impact:
-      "Turned previous work into proof that supports outbound and inbound sales conversations.",
+      "Supported product development through user-centred design, testing, and cross-functional collaboration.",
   },
   {
     src: "/assets/project-4.webp",
-    alt: "Project 4",
+    alt: "RollWell",
     width: 1824,
     height: 1320,
     className: "group relative col-span-14 md:col-span-7 lg:col-span-7",
-    title: "Funding launch page",
+    title: "RollWell",
     summary:
-      "A narrative-led launch page built to support credibility, conversions, and investor attention.",
-    client: "Cursor AI",
-    category: "Figma Design, Next.js Development",
-    timeline: "2 weeks",
-    deliverables: ["Launch page", "Case study copy", "Conversion sections"],
+      "A human-powered transportation and mixing system designed to support traditional Maasai boma construction practices.",
+    client: "Academic Fieldwork Project",
+    category: "Industrial Design, Ethnographic Research, Sustainable Design",
+    timeline: "To confirm",
+    deliverables: [
+      "On-site field research",
+      "Mechanical product concept",
+      "Physical prototyping",
+    ],
     impact:
-      "Framed the product story around traction, trust, and a clear next step for the visitor.",
+      "Designed to reduce physical labour while respecting local materials, resources, and cultural practices.",
   },
   {
     src: "/assets/project-5.webp",
-    alt: "Project 5",
+    alt: "Phase 1",
     width: 1248,
     height: 1320,
     className: "col-span-14 md:col-span-7 lg:col-span-5",
-    title: "Conversion page redesign",
+    title: "Phase 1",
     summary:
-      "A cleaner layout that guides the user from awareness to action with fewer distractions.",
-    client: "B2B product team",
-    category: "UX Strategy, UI Design",
-    timeline: "12 days",
-    deliverables: ["Wireframes", "Final UI", "Responsive handoff"],
+      "An interactive website advertising creative education programs that serve to teach and foster talent in Black youths from underprivileged communities.",
+    client: "Phase One Ottawa",
+    category: "UI/UX Design, Web Development",
+    timeline: "To confirm",
+    deliverables: [
+      "Website design",
+      "Responsive development",
+      "Program information architecture",
+    ],
     impact:
-      "Improved clarity in the offer and made the page easier to trust at first glance.",
+      "Designed to improve program discoverability and connect aspiring creatives with educational opportunities.",
   },
   {
     src: "/assets/project-6.webp",
-    alt: "Project 6",
+    alt: "Product Shot Studio",
     width: 2400,
     height: 1320,
     className: "col-span-14 md:col-span-7 lg:col-span-9",
-    title: "Productized service homepage",
+    title: "Product Shot Studio",
     summary:
-      "A homepage that positions a service like a product, making the offer easier to buy.",
-    client: "Template studio",
-    category: "Positioning, Design, Development",
-    timeline: "2 weeks",
-    deliverables: ["Homepage build", "Offer stack", "Testimonials and proof"],
+      "A Blender plugin designed to simplify and streamline professional product visualization and procedural material creation.",
+    client: "Independent Project",
+    category: "Python Development, CAD Modelling, Procedural Node Design",
+    timeline: "To confirm",
+    deliverables: [
+      "Blender plugin",
+      "100 procedural materials",
+      "Reusable visualization tools",
+    ],
     impact:
-      "Helped the service read as a repeatable product instead of a custom agency pitch.",
+      "Designed to accelerate product rendering workflows and reduce repetitive material setup.",
   },
 ] satisfies Project[];
 
@@ -163,7 +175,7 @@ export const Projects = ({
   disabelHeader?: boolean;
 }) => {
   return (
-    <section className="w-full">
+    <section className="w-full" id="projects">
       <Container className="relative flex w-full flex-col gap-20 overflow-hidden pt-40 pb-10 md:pt-65 lg:pt-80">
         {!disabelHeader && (
           <div>

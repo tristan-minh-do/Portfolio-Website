@@ -94,13 +94,13 @@ export const Hero = () => {
             >
               <BorderBeam className="">
                 <a
-                  href="#blog"
+                  href="#projects"
                   className="inline-flex items-center gap-2.5 rounded-full bg-white/10 py-1.5 pr-2.5 pl-3.5 text-[13px] text-white/75 ring-1 ring-white/15 backdrop-blur-sm transition-colors duration-150 hover:bg-white/15"
                 >
-                  <span>We raised a $20M Series A</span>
+                  <span>Designing and building products</span>
                   <span aria-hidden="true" className="h-3.5 w-px bg-white/20" />
                   <span className="inline-flex items-center gap-0.5 font-medium text-white">
-                    Read blog
+                    End-to-end
                     <svg
                       aria-hidden="true"
                       xmlns="http://www.w3.org/2000/svg"
@@ -120,12 +120,12 @@ export const Hero = () => {
                 </a>
               </BorderBeam>
             </motion.div>
-            <div className="md:mt-2 flex flex-col items-start gap-6 lg:flex-row lg:gap-10">
-                <Text className="text-white text-pretty -tracking-xl type-h2" duration={1} delay={0}>The best design and development agency in the world</Text>
-              <div className="lg:max-w-md">
+            <div className="md:mt-2 flex flex-col items-start gap-6">
+                <Text className="text-white text-balance -tracking-xl type-h2" duration={1} delay={0}>A multi-disciplinary designer that loves obsessing over development and delivery</Text>
+              <div className="max-w-xl">
                 <Text className="type-p text-neutral-300" duration={1} delay={.7}>
-                  We design and build websites that drive results and help your
-                  business grow. No Calls. No BS. Just Results.
+                Combining experience in user-focused industrial design and full-stack development while leveraging AI tools and systems
+                to build products that solve real issues.
                 </Text>
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -133,7 +133,6 @@ export const Hero = () => {
                   transition={{ duration: 1, delay: 0.7, ease: "easeInOut" }}
                   className="pointer-events-auto"
                 >
-                  <Button containerClassName="mt-6 md:mt-8" />
                 </motion.div>
               </div>
             </div>
@@ -146,7 +145,7 @@ export const Hero = () => {
                 "absolute -top-10 left-1/2 -translate-x-1/2 text-center text-[100px] font-semibold sm:text-[6rem] md:-top-6 md:mt-10 md:text-[160px] lg:-top-18 lg:text-[300px]",
               )}
             >
-              Aceternity
+              Portfolio
             </p>
           </div>
         </Container>

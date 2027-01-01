@@ -26,6 +26,8 @@ import NotchDemo from "@/src/components/ui/primitives/notch";
 import { appleCards, Carousel } from "@/src/components/ui/animation/apple-cards-carousel";
 import { Devices } from "@/src/components/features/meeting-notes/pages";
 import { parleyTheme as TOKENS } from "@/src/theme";
+import { useAuth, useUser, useClerk } from "@clerk/nextjs"
+// Provided by the ClerkProvider wrapped around everything in layout.tsx 
 
 const STORAGE_KEY_GROUPS = "aceternity-grouped-sidebar-expanded";
 const DESKTOP_MQ = "(min-width: 1024px)";
@@ -37,7 +39,6 @@ export default function GroupedSidebar({
 }) {
   return <GroupedSidebarLayout>{children}</GroupedSidebarLayout>;
 }
-
 /* ---------- types ---------- */
 
 interface SidebarGroup {
@@ -258,49 +259,49 @@ function SidebarGroupComponent({
   return (
     <div>
       {open && (
-      <button
-        type="button"
-        onClick={onToggle}
-        className="group relative flex w-full items-center justify-between rounded-md px-4 py-2 text-sm leading-[110%] text-black dark:text-white"
-      >
-        {expanded ? (
-          <span
-            aria-hidden
-            className="absolute bottom-0 left-[22px] h-2 w-px bg-neutral-400 dark:bg-neutral-500"
-          />
-        ) : null}
-        <motion.span
-          animate={{
-            display: open ? "inline-block" : "none",
-            opacity: open ? 1 : 0,
-          }}
-          transition={{ duration: 0.2, ease: "easeInOut" }}
-          className={cn(
-            "whitespace-pre text-left transition-opacity duration-200",
-            expanded || childActive ? "opacity-100" : "opacity-70 group-hover:opacity-100",
-          )}
+        <button
+          type="button"
+          onClick={onToggle}
+          className="group relative flex w-full items-center justify-between rounded-md px-4 py-2 text-sm leading-[110%] text-black dark:text-white"
         >
-          {group.label}
-        </motion.span>
-        <motion.span
-          animate={{
-            display: open ? "inline-flex" : "none",
-            opacity: open ? 1 : 0,
-          }}
-          transition={{ duration: 0.2, ease: "easeInOut" }}
-          className={cn(
-            "transition-opacity duration-200",
-            expanded || childActive ? "opacity-100" : "opacity-70 group-hover:opacity-100",
-          )}
-        >
-          <IconChevronRight
+          {expanded ? (
+            <span
+              aria-hidden
+              className="absolute bottom-0 left-[22px] h-2 w-px bg-neutral-400 dark:bg-neutral-500"
+            />
+          ) : null}
+          <motion.span
+            animate={{
+              display: open ? "inline-block" : "none",
+              opacity: open ? 1 : 0,
+            }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
             className={cn(
-              "size-4 shrink-0 transition-transform duration-200",
-              expanded && "rotate-90",
+              "whitespace-pre text-left transition-opacity duration-200",
+              expanded || childActive ? "opacity-100" : "opacity-70 group-hover:opacity-100",
             )}
-          />
-        </motion.span>
-      </button>
+          >
+            {group.label}
+          </motion.span>
+          <motion.span
+            animate={{
+              display: open ? "inline-flex" : "none",
+              opacity: open ? 1 : 0,
+            }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+            className={cn(
+              "transition-opacity duration-200",
+              expanded || childActive ? "opacity-100" : "opacity-70 group-hover:opacity-100",
+            )}
+          >
+            <IconChevronRight
+              className={cn(
+                "size-4 shrink-0 transition-transform duration-200",
+                expanded && "rotate-90",
+              )}
+            />
+          </motion.span>
+        </button>
       )}
 
       <AnimatePresence>
@@ -362,6 +363,17 @@ function SidebarLogo() {
 
 function SidebarFooter() {
   const { open } = useSidebar();
+  const { isSignedIn } = useAuth();
+  const { user, isLoaded } = useUser();
+  const { signOut } = useClerk();
+
+  const username =
+    user?.username ??
+    user?.firstName ??
+    user?.fullName ??
+    user?.primaryEmailAddress?.emailAddress?.split("@")[0] ??
+    "there";
+  const showAccount = isLoaded && !!isSignedIn && !!user;
 
   return (
     <div className={cn("flex w-full flex-col gap-2 px-1", !open && "items-center px-0")}>
@@ -372,22 +384,47 @@ function SidebarFooter() {
           open ? "w-full" : "size-10",
         )}
       />
-      {open && (
-        <>
-          <Button
-            background
-            variant="alternative"
-            as={Link}
-            href="/auth"
-            className="w-full border-black/15 dark:border-white/20"
-          >
-            Login
-          </Button>
-          <Button as={Link} href="/" className="w-full">
-            Back Home
-          </Button>
-        </>
-      )}
+      {open &&
+        (showAccount && user ? (
+          <>
+            <Button
+              background
+              variant="alternative"
+              type="button"
+              onClick={() => {
+                void signOut();
+              }}
+              className="w-full border-black/15 dark:border-white/20"
+            >
+              Sign Out
+            </Button>
+            <div className="type-button flex w-full items-center justify-center gap-2.5 rounded-full bg-neutral-900 px-4 py-2 text-white shadow-[0px_-1px_0px_0px_#FFFFFF40_inset,_0px_1px_0px_0px_#FFFFFF40_inset]">
+              <span className="truncate">Hello, {username}</span>
+              <img
+                src={user.imageUrl}
+                alt=""
+                width={24}
+                height={24}
+                className="size-6 shrink-0 rounded-full object-cover"
+              />
+            </div>
+          </>
+        ) : (
+          <>
+            <Button
+              background
+              variant="alternative"
+              as={Link}
+              href="/auth"
+              className="w-full border-black/15 dark:border-white/20"
+            >
+              Login
+            </Button>
+            <Button as={Link} href="/" className="w-full">
+              Back Home
+            </Button>
+          </>
+        ))}
     </div>
   );
 }
@@ -600,7 +637,7 @@ export const SidebarLink = ({
       className={cn(
         "group flex items-center justify-start gap-2.5 rounded-md px-4 py-2 text-sm leading-[110%] text-black dark:text-white",
         nested &&
-          "gap-1.5 px-1 py-2 text-xs leading-none text-black/40 hover:text-black/70 dark:text-white/40 dark:hover:text-white/70",
+        "gap-1.5 px-1 py-2 text-xs leading-none text-black/40 hover:text-black/70 dark:text-white/40 dark:hover:text-white/70",
         nested && active && "text-black/75 dark:text-white/75",
         className
       )}

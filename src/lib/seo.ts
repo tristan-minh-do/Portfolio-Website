@@ -1,13 +1,46 @@
 import type { Metadata } from "next";
 
 const siteConfig = {
-  name: "Aceternity",
+  name: "DesigNetwork",
   description:
-    "We design and build websites that drive results and help your business grow. No Calls. No BS. Just Results.",
+    "Design portfolio of Tristan Do, a multidisciplinary designer and full-stack developer in Ottawa building products through industrial design, development, and AI tools.",
   // Override in production via NEXT_PUBLIC_SITE_URL.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aceternity.com",
-  ogImage: "/ace.webp",
-  twitter: "@aceternitylabs",
+  ogImage: "/logo.webp",
+  twitter: "@thisistris.tan",
+};
+
+/** Used when a page passes a path but no description of its own. */
+const descriptionsByPath: Record<string, string> = {
+  "/": siteConfig.description,
+  "/contact":
+    "Contact Tristan Do about design, development, and product work. Based in Ottawa, open to remote work and relocation.",
+  "/about/designer":
+    "About Tristan Do, a multidisciplinary designer and developer combining industrial design with full-stack product work.",
+  "/about/vision":
+    "Design vision and visual direction from Tristan Do's portfolio.",
+  "/about/work":
+    "How Tristan Do works across design, development, and product delivery.",
+  "/projects/productDes":
+    "Product and industrial design case studies by Tristan Do, including Urborist, Roll Well, and Pulse.",
+  "/projects/productDes/urborist":
+    "Urborist is a modular green-wall system that turns existing building façades into living ecosystems.",
+  "/projects/productDes/rollWell":
+    "Roll Well is a human-powered system designed to support traditional Maasai boma construction.",
+  "/projects/productDes/pulse":
+    "Pulse is a product design case study focused on a clearer interface and a simpler workflow.",
+  "/projects/devAI":
+    "AI and software projects by Tristan Do, including VibeData, Dandelion, and Product Shot Studio.",
+  "/projects/devAI/vibeData":
+    "VibeData is a business intelligence platform connecting customer, transaction, and attendance data for Vibe Salsa.",
+  "/projects/devAI/dandelion":
+    "Dandelion is product design and UI work for digital experiences in blockchain, gaming, and user experience.",
+  "/projects/devAI/blenderPlugin":
+    "Product Shot Studio is a Blender plugin for product visualization and procedural material creation.",
+  "/projects/webDev":
+    "Web development work by Tristan Do, including the Phase One Ottawa site for creative education programs.",
+  "/auth": "Sign in to Tristan Do's portfolio platform for companies and hiring individuals.",
+  "/miscellaneous": "A working collection of interface experiments.",
 };
 
 export interface GetSEOOptions {
@@ -30,19 +63,21 @@ export interface GetSEOOptions {
  */
 export function getSEO({
   title,
-  description = siteConfig.description,
+  description,
   path = "/",
   image = siteConfig.ogImage,
   keywords,
   noIndex = false,
 }: GetSEOOptions = {}): Metadata {
   const resolvedTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
+  const resolvedDescription =
+    description ?? descriptionsByPath[path] ?? siteConfig.description;
   const url = new URL(path, siteConfig.url).toString();
 
   return {
     metadataBase: new URL(siteConfig.url),
     title: resolvedTitle,
-    description,
+    description: resolvedDescription,
     applicationName: siteConfig.name,
     keywords,
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
@@ -55,7 +90,7 @@ export function getSEO({
       type: "website",
       siteName: siteConfig.name,
       title: resolvedTitle,
-      description,
+      description: resolvedDescription,
       url,
       locale: "en_US",
       images: [
@@ -70,7 +105,7 @@ export function getSEO({
     twitter: {
       card: "summary_large_image",
       title: resolvedTitle,
-      description,
+      description: resolvedDescription,
       images: [image],
       creator: siteConfig.twitter,
     },

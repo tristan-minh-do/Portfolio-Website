@@ -2,14 +2,22 @@
 
 import { cn } from "@/src/lib/utils";
 
-import React, { useId } from "react";
+import React, { useEffect, useId, useRef } from "react";
+import { useActionState } from "react";
 import { motion } from "motion/react";
+
+import {
+  submitContactForm,
+  type ContactFormState,
+} from "@/src/app/contact/actions";
 
 import { Button as ScheduleButton } from "@/src/components/features/agency/ui";
 import { Text } from "@/src/components/ui/animation/text-animation-blur-fade-in";
 import { citedTheme as THEME, citedTokens as TOKENS } from "@/src/theme";
 import { NavBarAlt } from "@/src/components/layout/navbar";
 import { Footer } from "@/src/components/layout/footer";
+
+const initialContactState: ContactFormState = { status: "idle", message: "" };
 
 const ContactFormButton = <T extends React.ElementType = "button">({
   children,
@@ -42,6 +50,16 @@ const ContactFormButton = <T extends React.ElementType = "button">({
 };
 
 export function ContactFormGridWithDetails() {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [state, formAction, pending] = useActionState(
+    submitContactForm,
+    initialContactState,
+  );
+
+  useEffect(() => {
+    if (state.status === "success") formRef.current?.reset();
+  }, [state]);
+
   return (
     <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 py-10 md:px-6 md:py-20 lg:grid-cols-2">
       <div className="relative flex flex-col items-center lg:items-start">
@@ -79,6 +97,11 @@ export function ContactFormGridWithDetails() {
         </div>
       </div>
       <div className="relative mx-auto flex w-full max-w-2xl flex-col items-start gap-4 overflow-hidden rounded-2xl bg-gradient-to-b from-surface-muted to-surface p-4 sm:p-10">
+      <form
+        ref={formRef}
+        action={formAction}
+        className="flex w-full flex-col items-start gap-4"
+      >
         <div className="relative z-20 mb-4 w-full">
           <label
             className="mb-2 inline-block text-sm font-medium text-neutral-600 dark:text-neutral-300"
@@ -88,9 +111,11 @@ export function ContactFormGridWithDetails() {
           </label>
           <input
             id="name"
+            name="name"
             type="text"
+            required
             placeholder="Manu Arora"
-            className="shadow-input h-10 w-full rounded-md border border-transparent bg-white pl-4 text-sm text-neutral-700 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-neutral-800 focus:outline-none active:outline-none dark:border-neutral-800 dark:bg-neutral-800 dark:text-white"
+            className="shadow-input h-10 w-full rounded-full border border-transparent bg-white px-4 text-sm text-neutral-700 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-neutral-800 focus:outline-none active:outline-none dark:border-neutral-800 dark:bg-neutral-800 dark:text-white"
           />
         </div>
         <div className="relative z-20 mb-4 w-full">
@@ -102,9 +127,12 @@ export function ContactFormGridWithDetails() {
           </label>
           <input
             id="email"
+            name="email"
             type="email"
+            required
+            autoComplete="email"
             placeholder="support@aceternity.com"
-            className="shadow-input h-10 w-full rounded-md border border-transparent bg-white pl-4 text-sm text-neutral-700 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-neutral-800 focus:outline-none active:outline-none dark:border-neutral-800 dark:bg-neutral-800 dark:text-white"
+            className="shadow-input h-10 w-full rounded-full border border-transparent bg-white px-4 text-sm text-neutral-700 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-neutral-800 focus:outline-none active:outline-none dark:border-neutral-800 dark:bg-neutral-800 dark:text-white"
           />
         </div>
         <div className="relative z-20 mb-4 w-full">
@@ -116,27 +144,53 @@ export function ContactFormGridWithDetails() {
           </label>
           <input
             id="company"
+            name="company"
             type="text"
             placeholder="Aceternity Labs LLC"
-            className="shadow-input h-10 w-full rounded-md border border-transparent bg-white pl-4 text-sm text-neutral-700 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-neutral-800 focus:outline-none active:outline-none dark:border-neutral-800 dark:bg-neutral-800 dark:text-white"
+            className="shadow-input h-10 w-full rounded-full border border-transparent bg-white px-4 text-sm text-neutral-700 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-neutral-800 focus:outline-none active:outline-none dark:border-neutral-800 dark:bg-neutral-800 dark:text-white"
           />
         </div>
         <div className="relative z-20 mb-4 w-full">
           <label
-            className="mb-2 inline-block text-sm font-medium text-neutral-600 dark:text-neutral-300"
+            className="block text-sm font-medium leading-none text-neutral-600 dark:text-neutral-300"
             htmlFor="message"
           >
             Message
           </label>
           <textarea
             id="message"
+            name="message"
             rows={3}
-            placeholder="Aceternity Labs LLC"
-            className="shadow-input px-4 py-3 w-full rounded-md border border-transparent bg-white text-sm text-neutral-700 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-neutral-800 focus:outline-none active:outline-none dark:border-neutral-800 dark:bg-neutral-800 dark:text-white"
+            required
+            placeholder="How can we help?"
+            className="shadow-input mt-2 w-full rounded-2xl  border border-transparent bg-white px-4 py-3 text-sm text-neutral-700 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-neutral-800 focus:outline-none active:outline-none dark:border-neutral-800 dark:bg-neutral-800 dark:text-white"
           />
         </div>
         <div className="flex flex-col justify-center w-full items-center gap-7">
-          <ContactFormButton variant="secondary" className="rounded-full">Send message</ContactFormButton>
+          <ContactFormButton
+            type="submit"
+            disabled={pending}
+            variant="secondary"
+            className="rounded-full disabled:cursor-wait disabled:opacity-70"
+          >
+            {pending ? "Sending…" : "Send message"}
+          </ContactFormButton>
+          {state.message ? (
+            <p
+              role="status"
+              className={cn(
+                "text-sm",
+                state.status === "error"
+                  ? "text-red-600 dark:text-red-400"
+                  : "text-neutral-600 dark:text-neutral-300",
+              )}
+            >
+              {state.message}
+            </p>
+          ) : null}
+        </div>
+      </form>
+        <div className="flex w-full flex-col items-center gap-7">
           <div className="w-full grid grid-cols-13 items-center text-center">
             <hr className="col-span-4 col-start-3 border-t-1 border-neutral-300 dark:border-white/20"/>
             <p className="text-neutral-400 dark:text-white/50 col-span-1 text-sm">or</p>
@@ -144,7 +198,6 @@ export function ContactFormGridWithDetails() {
           </div>
           <ScheduleButton containerClassName="" text="Schedule a meeting" />
         </div>
-
       </div>
     </div>
   );

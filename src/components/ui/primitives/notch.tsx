@@ -390,12 +390,17 @@ export default function NotchDemo() {
 
   return (
     <div className="relative w-full [&_.fixed]:absolute">
+      {/* Zero-height sticky anchor so the notch stays at the top of this
+          block while the stacked cards scroll on xs/sm. md+ keeps the
+          original absolute overlay (static wrapper is not a containing box). */}
+      <div className="sticky top-0 z-30 h-0 md:static">
+        <Notch items={items} position="top" />
+      </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <SeaCard bg={bg} alignClass={alignClass} />
         <SeaCard bg={bg} alignClass={alignClass} />
         <SeaCard bg={bg} alignClass={alignClass} />
       </div>
-      <Notch items={items} position="top" />
     </div>
   );
 }

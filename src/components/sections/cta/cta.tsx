@@ -9,6 +9,26 @@ import { useCalEmbed } from "@/src/hooks/use-cal-embed";
 import { CONSTANTS } from "@/src/lib/links";
 import NoiseBackgroundDemo from "@/src/components/ui/effects/noise-background";
 
+function TextArrow({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      className={className}
+    >
+      <path
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M9 18a30.6 30.6 0 0 0 5.817-5.49.8.8 0 0 0 0-1.02A30.6 30.6 0 0 0 9 6"
+      />
+    </svg>
+  );
+}
+
 export function CTA() {
   const _calOptions = useCalEmbed({
     namespace: CONSTANTS.CALCOM_NAMESPACE,
@@ -27,14 +47,11 @@ export function CTA() {
     >
       <div className="max-w-7xl mx-auto 0 flex flex-col md:flex-row justify-between items-center w-full">
         <div className="flex flex-col">
-          <motion.h2 className="mx-auto max-w-xl text-center type-h2 md:mx-0 md:text-left">
-            Host your websites <br />
-            with zero friction today
+          <motion.h2 className="mx-auto max-w-2xl text-center type-h2 md:mx-0 md:text-left text-pretty">
+            Looking to build meaningful products together
           </motion.h2>
-          <p className="type-p mx-auto mt-8 max-w-md text-center text-muted-foreground md:mx-0 md:text-left">
-            Experience lightning-fast hosting with unparalleled reliability. Our
-            cutting-edge infrastructure ensures your website stays online 24/7,
-            with 99.9% uptime guaranteed.
+          <p className="type-p mx-auto mt-8 max-w-lg text-center text-muted-foreground md:mx-0 md:text-left">
+          I’m interested in opportunities that bring design, technology, and human-centred innovation collaboratively. Let's connect and explore what we can create.
           </p>
           <FeaturedImages
             textClassName="lg:text-left text-center"
@@ -173,13 +190,9 @@ export const FeaturedImages = ({
           ))}
         </div>
 
-        <div className="flex justify-center ml-6">
-          {[...Array(5)].map((_, index) => (
-            <BsStarFill
-              key={index}
-              className={showStars ? "h-4 w-4 text-yellow-400 mx-1" : "hidden"}
-            />
-          ))}
+        <div className="ml-6 flex items-center justify-center gap-1.5">
+          See my work with others
+          <TextArrow className="size-4" />
         </div>
       </div>
       <p
@@ -188,7 +201,7 @@ export const FeaturedImages = ({
           textClassName
         )}
       >
-        Trusted by 27,000+ developers
+        Based in Ottawa, Canada · Open to remote work and relocation.
       </p>
     </div>
   );

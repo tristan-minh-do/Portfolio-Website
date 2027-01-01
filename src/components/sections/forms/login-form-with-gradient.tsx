@@ -2,11 +2,12 @@
 
 import { cn } from "@/src/lib/utils";
 
-import React, { useState } from "react";
+import React from "react";
 
 import Link from "next/link";
 import { GooeyInput } from "@/src/components/ui/primitives/gooey-input";
 import { Text } from "@/src/components/ui/animation/text-animation-blur-fade-in";
+import { socialProviders, useAuthForm } from "./auth";
 
 import * as LabelPrimitive from "@radix-ui/react-label";
 import ThreeDMarqueeDemo from "@/src/components/ui/effects/3d-marquee";
@@ -16,104 +17,201 @@ const gooeyField = {
   expandedOffset: 50,
 } as const;
 
-export function LoginFormWithGradient() {
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
-  const isSignUp = mode === "signup";
+function FieldAlert({ message }: { message: string | null }) {
+  if (!message) return null;
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-  };
+  return (
+    <p
+      role="alert"
+      className="pointer-events-none absolute top-full right-0 left-0 z-10 mt-2 text-xs text-destructive"
+    >
+      {message}
+    </p>
+  );
+}
+
+export function LoginFormWithGradient() {
+  const {
+    mode,
+    step,
+    secondFactor,
+    isSignUp,
+    busy,
+    name,
+    setName,
+    email,
+    setEmail,
+    password,
+    setPassword,
+    confirmPassword,
+    setConfirmPassword,
+    code,
+    setCode,
+    title,
+    subtitle,
+    formError,
+    globalError,
+    emailNotice,
+    passwordNotice,
+    confirmNotice,
+    nameNotice,
+    nameError,
+    emailError,
+    passwordError,
+    codeError,
+    handleSubmit,
+    switchMode,
+    signInWithOAuth,
+    signUpWithOAuth,
+    resendCode,
+  } = useAuthForm();
+
+  const formMessage = formError || globalError;
+  const nameMessage = nameNotice || nameError;
+  const emailMessage = emailNotice || emailError;
+  const passwordMessage = passwordNotice || passwordError;
+  const codeMessage = codeError || formMessage;
+
   return (
     <Container className="py-30 md:py-40">
       <div className="grid grid-cols-1 gap-10 px-4 lg:grid-cols-2 md:px-8 lg:gap-20 xl:gap-40">
         <div>
           <Text
-            key={`${mode}-title`}
+            key={`${mode}-${step}-title`}
             delay={0}
             duration={300}
             className="type-h2 mt-4 text-left"
           >
-            {isSignUp ? "Create an account" : "Welcome back"}
+            {title}
           </Text>
-          <Text key={`${mode}-subtitle`} delay={.3} duration={300} className="type-p mt-4 max-w-xl text-left">
-            We empower developers and technical teams to create, simulate, and
-            manage AI-driven workflows visually
+          <Text
+            key={`${mode}-${step}-subtitle`}
+            delay={0.3}
+            duration={300}
+            className="type-p mt-4 max-w-xl text-left"
+          >
+            {subtitle}
           </Text>
           <form className="mt-6 flex flex-col gap-8" onSubmit={handleSubmit}>
-            {isSignUp ? (
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                <div className="min-w-0">
-                  <Label htmlFor="name">Name</Label>
-                  <GooeyInput
-                    className="mt-4"
-                    {...gooeyField}
-                    placeholder="Your name"
-                    id="name"
-                    type="text"
-                  />
+            {step === "form" && isSignUp ? (
+              <div className="relative">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                  <div className="relative min-w-0">
+                    <Label htmlFor="name">Name</Label>
+                    <GooeyInput
+                      className="mt-2"
+                      {...gooeyField}
+                      placeholder="Your name"
+                      id="name"
+                      type="text"
+                      value={name}
+                      onValueChange={setName}
+                      disabled={busy}
+                    />
+                    <FieldAlert message={nameMessage} />
+                  </div>
+                  <div className="relative min-w-0">
+                    <Label htmlFor="email">Email</Label>
+                    <GooeyInput
+                      className="mt-2"
+                      {...gooeyField}
+                      placeholder="youremail@yourdomain.com"
+                      id="email"
+                      type="email"
+                      value={email}
+                      onValueChange={setEmail}
+                      disabled={busy}
+                    />
+                    <FieldAlert message={emailMessage} />
+                  </div>
+                  <div className="relative min-w-0">
+                    <Label htmlFor="password">Password</Label>
+                    <GooeyInput
+                      className="mt-2"
+                      {...gooeyField}
+                      placeholder="Create a password"
+                      id="password"
+                      type="password"
+                      value={password}
+                      onValueChange={setPassword}
+                      disabled={busy}
+                    />
+                    <FieldAlert message={passwordMessage} />
+                  </div>
+                  <div className="relative min-w-0">
+                    <Label htmlFor="confirm-password">Confirm password</Label>
+                    <GooeyInput
+                      className="mt-2"
+                      {...gooeyField}
+                      placeholder="Confirm your password"
+                      id="confirm-password"
+                      type="password"
+                      value={confirmPassword}
+                      onValueChange={setConfirmPassword}
+                      disabled={busy}
+                    />
+                    <FieldAlert message={confirmNotice} />
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <Label htmlFor="email">Email</Label>
-                  <GooeyInput
-                    className="mt-4"
-                    {...gooeyField}
-                    placeholder="youremail@yourdomain.com"
-                    id="email"
-                    type="email"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <Label htmlFor="password">Password</Label>
-                  <GooeyInput
-                    className="mt-4"
-                    {...gooeyField}
-                    placeholder="Create a password"
-                    id="password"
-                    type="password"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <Label htmlFor="confirm-password">Confirm password</Label>
-                  <GooeyInput
-                    className="mt-4"
-                    {...gooeyField}
-                    placeholder="Confirm your password"
-                    id="confirm-password"
-                    type="password"
-                  />
-                </div>
+                <FieldAlert message={nameMessage || emailMessage || passwordMessage || confirmNotice ? null : formMessage} />
               </div>
-            ) : (
+            ) : null}
+            {step === "form" && !isSignUp ? (
               <>
-                <div className="min-w-0">
+                <div className="relative min-w-0">
                   <Label htmlFor="email">Email</Label>
                   <GooeyInput
-                    className="mt-4"
+                    className="mt-2"
                     {...gooeyField}
                     placeholder="youremail@yourdomain.com"
                     id="email"
                     type="email"
+                    value={email}
+                    onValueChange={setEmail}
+                    disabled={busy}
                   />
+                  <FieldAlert message={emailMessage} />
                 </div>
-                <div className="min-w-0">
+                <div className="relative min-w-0">
                   <Label htmlFor="password">Password</Label>
                   <GooeyInput
-                    className="mt-4"
+                    className="mt-2"
                     {...gooeyField}
                     placeholder="Your password"
                     id="password"
                     type="password"
+                    value={password}
+                    onValueChange={setPassword}
+                    disabled={busy}
                     expandedWidth={500}
                     collapsedWidth={40}
                   />
+                  <FieldAlert message={passwordMessage || (emailMessage ? null : formMessage)} />
                 </div>
               </>
-            )}
+            ) : null}
+            {step !== "form" ? (
+              <div className="relative min-w-0">
+                <Label htmlFor="code">Verification code</Label>
+                <GooeyInput
+                  className="mt-2"
+                  {...gooeyField}
+                  placeholder="Enter your code"
+                  id="code"
+                  type="text"
+                  value={code}
+                  onValueChange={setCode}
+                  disabled={busy}
+                />
+                <FieldAlert message={codeMessage} />
+              </div>
+            ) : null}
             <div className="relative mt-5">
-              {isSignUp ? (
+              <div id="clerk-captcha" className="absolute" />
+              {step === "form" && isSignUp ? (
                 <label
                   htmlFor="terms"
-                  className="absolute bottom-full left-1/2 z-10 mb-2 flex -translate-x-1/2 cursor-pointer items-center gap-2.5 text-xs text-gray-600 whitespace-nowrap select-none dark:text-neutral-400"
+                  className="absolute bottom-full left-1/2 z-10 mb-3 flex -translate-x-1/2 cursor-pointer items-center gap-2.5 text-xs text-gray-600 whitespace-nowrap select-none dark:text-neutral-400"
                 >
                   <span className="relative grid size-4 shrink-0 place-items-center">
                     <input
@@ -150,38 +248,63 @@ export function LoginFormWithGradient() {
                   </span>
                 </label>
               ) : null}
-              <Button variant="secondary" className="rounded-full justify-self-center">
-                {isSignUp ? "Sign up now" : "Sign in now"}
+              <Button
+                type="submit"
+                variant="secondary"
+                disabled={busy}
+                className="rounded-full justify-self-center disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {busy
+                  ? "Please wait"
+                  : step === "form"
+                    ? isSignUp
+                      ? "Sign up now"
+                      : "Sign in now"
+                    : "Verify"}
               </Button>
             </div>
-            <div className=" flex items-center">
-              <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700"></div>
-              <span className="px-4 text-sm text-gray-500 dark:text-neutral-400">
-                or
-              </span>
-              <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700"></div>
-            </div>
+            {step === "form" ? (
+              <>
+                <div className=" flex items-center">
+                  <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700"></div>
+                  <span className="px-4 text-sm text-gray-500 dark:text-neutral-400">
+                    or
+                  </span>
+                  <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700"></div>
+                </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <Button
-                variant="secondary"
-                className="flex w-full justify-center py-4"
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {socialProviders.map((provider) => (
+                    <Button
+                      key={provider.strategy}
+                      type="button"
+                      variant="secondary"
+                      disabled={busy}
+                      aria-label={`Continue with ${provider.label}`}
+                      className="flex w-full justify-center py-4 disabled:cursor-not-allowed disabled:opacity-60"
+                      onClick={() =>
+                        void (isSignUp
+                          ? signUpWithOAuth(provider.strategy)
+                          : signInWithOAuth(provider.strategy))
+                      }
+                    >
+                      {provider.strategy === "oauth_google" ? <GoogleIcon /> : null}
+                      {provider.strategy === "oauth_apple" ? <AppleIcon /> : null}
+                      {provider.strategy === "oauth_github" ? <GitHubIcon /> : null}
+                    </Button>
+                  ))}
+                </div>
+              </>
+            ) : secondFactor === "totp" && step === "second-factor" ? null : (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void resendCode()}
+                className="text-sm font-medium text-foreground hover:underline disabled:opacity-60"
               >
-                <GoogleIcon />
-              </Button>
-              <Button
-                variant="secondary"
-                className="flex w-full justify-center py-4"
-              >
-                <FacebookIcon />
-              </Button>
-              <Button
-                variant="secondary"
-                className="flex w-full justify-center py-4"
-              >
-                <AppleIcon />
-              </Button>
-            </div>
+                Send a new code
+              </button>
+            )}
           </form>
           <div className="mt-6 text-center">
             <span className="text-sm text-gray-600 dark:text-neutral-400">
@@ -189,7 +312,7 @@ export function LoginFormWithGradient() {
             </span>
             <button
               type="button"
-              onClick={() => setMode(isSignUp ? "signin" : "signup")}
+              onClick={switchMode}
               className="text-sm font-medium text-foreground hover:underline"
             >
               {isSignUp ? "Sign in" : "Sign up"}
@@ -392,52 +515,17 @@ export const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => {
   );
 };
 
-export const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => {
+export const GitHubIcon = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
       width="29"
       height="29"
-      viewBox="0 0 29 29"
-      fill="none"
+      viewBox="0 0 24 24"
+      fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <g clipPath="url(#clip0_389_3636)">
-        <mask
-          id="mask0_389_3636"
-          style={{ maskType: "luminance" }}
-          maskUnits="userSpaceOnUse"
-          x="-1"
-          y="-2"
-          width="32"
-          height="32"
-        >
-          <path
-            d="M-0.714844 -1.70559H30.6451V29.6544H-0.714844V-1.70559Z"
-            fill="white"
-          />
-        </mask>
-        <g mask="url(#mask0_389_3636)">
-          <path
-            d="M26.1656 13.9749C26.1656 7.7893 21.1512 2.77488 14.9656 2.77488C8.78004 2.77488 3.76562 7.7893 3.76562 13.9749C3.76562 19.2274 7.38165 23.6347 12.26 24.845V17.3974H9.95044V13.9749H12.26V12.5001C12.26 8.68798 13.9851 6.92107 17.7277 6.92107C18.4373 6.92107 19.6616 7.06017 20.1625 7.19932V10.3019C19.8981 10.2741 19.439 10.2601 18.8685 10.2601C17.0321 10.2601 16.3225 10.9558 16.3225 12.7645V13.9749H19.9808L19.3523 17.3974H16.3225V25.0928C21.8681 24.423 26.1656 19.7011 26.1656 13.9749Z"
-            fill="#0866FF"
-          />
-          <path
-            d="M19.3511 17.3974L19.9796 13.9749H16.3213V12.7644C16.3213 10.9558 17.0308 10.2602 18.8673 10.2602C19.4378 10.2602 19.8969 10.274 20.1612 10.3019V7.19933C19.6604 7.06018 18.436 6.92103 17.7265 6.92103C13.9839 6.92103 12.2587 8.68799 12.2587 12.5001V13.9749H9.94922V17.3974H12.2587V24.845C13.1253 25.06 14.0314 25.1749 14.9644 25.1749C15.4238 25.1749 15.8764 25.1466 16.3213 25.0928V17.3974H19.3511Z"
-            fill="white"
-          />
-        </g>
-      </g>
-      <defs>
-        <clipPath id="clip0_389_3636">
-          <rect
-            width="22.4"
-            height="22.4"
-            fill="white"
-            transform="translate(3.76562 2.77499)"
-          />
-        </clipPath>
-      </defs>
+      <path d="M12 .5C5.65.5.5 5.65.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.12.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-.86-.58.06-.57.06-.57.95.07 1.45.98 1.45.98.84 1.45 2.21 1.03 2.75.79.08-.61.33-1.03.6-1.27-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.34.29.65.87.65 1.76 0 1.27-.01 2.29-.01 2.6 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
     </svg>
   );
 };

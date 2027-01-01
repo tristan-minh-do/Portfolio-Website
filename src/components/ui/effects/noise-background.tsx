@@ -227,7 +227,7 @@ const CTA_CLASS =
 
 export default function NoiseBackgroundDemo({
   href,
-  label = "Start publishing →",
+  label = "Contact me →",
   tone = "light",
   "aria-label": ariaLabel,
 }: {

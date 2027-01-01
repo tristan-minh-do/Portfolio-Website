@@ -2,10 +2,9 @@
 
 import { cn } from "@/src/lib/utils";
 import { useState } from "react";
-import Link from "next/link";
 import { Logo } from "./logo";
-import { Button } from "./button";
 import { ModeToggle, ModeToggleAlt } from "./theme-toggle";
+import { NavAuthButton, NavHomeButton } from "./auth-button";
 import { NavBarItem, NavBarItemAlt } from "./nav-items";
 import { useNavbarBackground } from "./use-navbar-background";
 import type { NavBarItems } from "./types";
@@ -53,13 +52,9 @@ export const DesktopNavbar = ({ navItems }: { navItems: NavBarItems }) => {
       <div className="flex space-x-2 items-center">
         <ModeToggle />
 
-        <Button variant="simple" as={Link} href="/auth">
-          Login
-        </Button>
+        <NavHomeButton />
 
-        <Button as={Link} href="/">
-          Back Home
-        </Button>
+        <NavAuthButton variant="simple" />
       </div>
     </div>
   );
@@ -108,13 +103,9 @@ export const DesktopNavbarAlt = ({ navItems }: { navItems: NavBarItems }) => {
       <div className="flex space-x-2 items-center">
         <ModeToggleAlt background={showBackground}/>
 
-        <Button background={showBackground} variant="alternative" as={Link} href="/auth">
-          Login
-        </Button>
+        <NavHomeButton />
 
-        <Button as={Link} href="/">
-          Back Home
-        </Button>
+        <NavAuthButton background={showBackground} variant="alternative" />
       </div>
     </div>
   );
