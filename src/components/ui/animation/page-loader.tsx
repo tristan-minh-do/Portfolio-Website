@@ -272,6 +272,8 @@ export function PageLoaderProvider({ children }: { children: ReactNode }) {
 
 function PageLoaderProviderInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
   const searchParams = useSearchParams();
   const reduce = useReducedMotion();
   const [visible, setVisible] = useState(false);
@@ -385,7 +387,6 @@ function PageLoaderProviderInner({ children }: { children: ReactNode }) {
 
   const finishRouteNav = useCallback(async () => {
     const token = ++settleToken.current;
-    const heavy = heavyNavRef.current;
 
     await waitForPaint();
     if (token !== settleToken.current) return;
@@ -397,6 +398,12 @@ function PageLoaderProviderInner({ children }: { children: ReactNode }) {
       await new Promise((r) => window.setTimeout(r, 80));
     }
     if (token !== settleToken.current) return;
+
+    // Follow the page we landed on. auth.protect() can redirect to sign-in
+    // before a heavy page mounts RouteReady; waiting on the clicked URL
+    // would hold the overlay until HEAVY_MAX_WAIT_MS.
+    const heavy = isHeavyRoute(pathnameRef.current);
+    heavyNavRef.current = heavy;
 
     if (heavy) {
       // Wait until the destination page mounts `RouteReady` and finishes painting.
@@ -435,6 +442,7 @@ function PageLoaderProviderInner({ children }: { children: ReactNode }) {
     };
     const onReady = () => {
       routeSuspenseRef.current = Math.max(0, routeSuspenseRef.current - 1);
+      if (routeSuspenseRef.current === 0) syncFromLocks();
     };
     window.addEventListener(ROUTE_EVENT_PENDING, onPending);
     window.addEventListener(ROUTE_EVENT_READY, onReady);
@@ -442,7 +450,7 @@ function PageLoaderProviderInner({ children }: { children: ReactNode }) {
       window.removeEventListener(ROUTE_EVENT_PENDING, onPending);
       window.removeEventListener(ROUTE_EVENT_READY, onReady);
     };
-  }, [showNow]);
+  }, [showNow, syncFromLocks]);
 
   useEffect(() => {
     if (!routeNavRef.current) return;

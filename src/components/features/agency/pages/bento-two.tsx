@@ -4,15 +4,15 @@ import React from "react";
 import { Container } from "@/src/components/features/agency/ui";
 
 import { cn } from "@/src/lib/utils";
-import { CtaCard, Metrics, BrandsMarquee, Quotes, BottomMarquee } from "@/src/components/features/agency/components";
+import { CtaCard, Metrics, Quotes, BottomMarquee } from "@/src/components/features/agency/components";
 
 export const BentoTwo = ({ disabelHeader = false }: { disabelHeader?: boolean }) => {
   return (
     <section className="w-full">
-      <Container className="flex flex-col gap-15 py-20 md:py-30">
+      <Container className="flex flex-col gap-15 pt-20 lg:pt-30 pb-0">
         {!disabelHeader && (
           <h2 className="text-left type-h2">
-            Scaling successful companies
+            Building through experience
           </h2>
         )}
         <div
@@ -22,7 +22,7 @@ export const BentoTwo = ({ disabelHeader = false }: { disabelHeader?: boolean })
           )}
         >
           <div data-slot="card" className="h-140 lg:h-full">
-            <CtaCard />
+          <CtaCard />
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:col-span-2 lg:grid-cols-2 lg:grid-rows-4">
             <div
@@ -31,13 +31,7 @@ export const BentoTwo = ({ disabelHeader = false }: { disabelHeader?: boolean })
             >
               <Metrics />
             </div>
-            <div
-              data-slot="card"
-              className="row-span-1 h-20 md:row-span-1 md:h-full"
-            >
-              <BrandsMarquee />
-            </div>
-            <div data-slot="card" className="row-span-1 md:row-span-2">
+            <div data-slot="card" className="row-span-1 md:row-span-3 md:min-h-105 lg:min-h-0">
               <Quotes />
             </div>
             <div

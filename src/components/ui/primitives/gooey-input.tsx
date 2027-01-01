@@ -11,7 +11,13 @@ function GooeyFilter({
   blur: number;
 }) {
   return (
-    <svg className="pointer-events-none absolute h-0 w-0" aria-hidden>
+    <svg
+      aria-hidden
+      focusable="false"
+      width="1"
+      height="1"
+      className="pointer-events-none absolute h-px w-px overflow-hidden [clip-path:inset(50%)]"
+    >
       <defs>
         <filter
           id={filterId}
@@ -244,8 +250,9 @@ export function GooeyInput({
 
   const inputRef = useRef<HTMLInputElement>(null);
   const prevExpandedRef = useRef(false);
+  const gooTimer = useRef<number | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [gooActive, setGooActive] = useState(true);
+  const [gooActive, setGooActive] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
   const isPassword = type === "password";
@@ -264,24 +271,49 @@ export function GooeyInput({
     [isControlled, onValueChange],
   );
 
+  const clearGooTimer = useCallback(() => {
+    if (gooTimer.current !== null) {
+      window.clearTimeout(gooTimer.current);
+      gooTimer.current = null;
+    }
+  }, []);
+
+  // The gaussian filter is only for the pill/bubble morph. Leaving it on at
+  // rest makes the field flash blurred whenever a later paint happens, such as
+  // disabling the control while a request is in flight.
+  const armGoo = useCallback(() => {
+    setGooActive(true);
+    clearGooTimer();
+    gooTimer.current = window.setTimeout(() => {
+      gooTimer.current = null;
+      setGooActive(false);
+    }, 560);
+  }, [clearGooTimer]);
+
+  useEffect(() => () => clearGooTimer(), [clearGooTimer]);
+
   const setExpanded = useCallback(
     (next: boolean) => {
+      armGoo();
       setIsExpanded(next);
       onOpenChange?.(next);
     },
-    [onOpenChange],
+    [armGoo, onOpenChange],
   );
+
+  useEffect(() => {
+    if (!disabled) return;
+    clearGooTimer();
+    setGooActive(false);
+  }, [disabled, clearGooTimer]);
 
   useEffect(() => {
     if (isExpanded) {
       inputRef.current?.focus();
       prevExpandedRef.current = true;
-      // Wait until the spring has settled before dropping the filter.
-      const clearGoo = window.setTimeout(() => setGooActive(false), 520);
-      return () => window.clearTimeout(clearGoo);
+      return;
     }
 
-    setGooActive(true);
     setShowPassword(false);
     if (prevExpandedRef.current) {
       setSearchText("");
@@ -322,7 +354,7 @@ export function GooeyInput({
   }, [searchText, setExpanded]);
 
   // No ring/shadow under the goo filter — they blur into a muddy halo and cost frames.
-  const surfaceClass = "bg-neutral-800 text-white";
+  const surfaceClass = "bg-white text-neutral-900 dark:bg-neutral-800 dark:text-white";
 
   return (
     <div
@@ -337,7 +369,7 @@ export function GooeyInput({
 
       <div
         className={cn(
-          "relative flex h-10 items-center justify-center will-change-transform",
+          "relative flex h-10 items-center justify-center",
           fluid && "w-full",
           classNames?.filterWrap,
         )}
@@ -359,7 +391,7 @@ export function GooeyInput({
             disabled={disabled}
             onClick={handleExpand}
             className={cn(
-              "flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+              "flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
               surfaceClass,
               !gooActive && "shadow-sm ring-1 ring-border/60",
               classNames?.trigger,
@@ -378,11 +410,9 @@ export function GooeyInput({
               disabled={disabled || !isExpanded}
               placeholder={placeholder}
               className={cn(
-                "h-full min-w-0 flex-1 bg-transparent text-sm text-white outline-none scheme-dark",
+                "h-full min-w-0 flex-1 bg-transparent text-sm font-normal text-neutral-900 outline-none scheme-light caret-neutral-900 placeholder:text-muted-foreground dark:text-white dark:scheme-dark dark:caret-white",
                 "[&::-ms-reveal]:hidden [&::-ms-clear]:hidden",
-                isExpanded
-                  ? "placeholder:text-white/50"
-                  : "pointer-events-none placeholder:text-white/80",
+                !isExpanded && "pointer-events-none",
                 classNames?.input,
               )}
             />
@@ -396,7 +426,7 @@ export function GooeyInput({
                   e.stopPropagation();
                   setShowPassword((visible) => !visible);
                 }}
-                className="relative z-10 shrink-0 cursor-pointer text-white"
+                className="relative z-10 shrink-0 cursor-pointer text-neutral-900 dark:text-white"
               >
                 {showPassword ? <EyeOffIcon /> : <EyeIcon />}
               </span>

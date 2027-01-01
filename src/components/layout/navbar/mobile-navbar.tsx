@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { IoIosMenu, IoIosClose } from "react-icons/io";
 import { IconChevronDown } from "@tabler/icons-react";
 import { Logo } from "./logo";
-import { Button } from "./button";
+import { NavAuthButton, NavHomeButton } from "./auth-button";
 import { ModeToggle } from "./theme-toggle";
 import { MobileNavMenu } from "./menus";
 import { useNavbarBackground } from "./use-navbar-background";
@@ -151,14 +151,10 @@ export const MobileNavbar = ({ navItems }: { navItems: NavBarItemData[] }) => {
                 ))}
               </div>
 
-              <div className="mt-auto flex w-full flex-row justify-between gap-3 px-8 py-4">
-                <Button as={Link} href="/signup" className="w-full">
-                  Sign Up
-                </Button>
+              <div className="mt-auto grid w-full grid-cols-2 gap-3 px-8 py-4">
+                <NavHomeButton className="min-w-0 w-full" onNavigate={() => setOpen(false)} />
 
-                <Button variant="simple" as={Link} href="/auth" className="w-full">
-                  Login
-                </Button>
+                <NavAuthButton variant="simple" className="min-w-0 w-full" onNavigate={() => setOpen(false)} />
               </div>
             </div>
           </div>,
@@ -245,14 +241,10 @@ export const MobileNavbarAlt = ({ navItems }: { navItems: NavBarItemData[] }) =>
                 ))}
               </div>
 
-              <div className="mt-auto flex w-full flex-row justify-between gap-3 px-8 py-4">
-                <Button as={Link} href="/signup" className="w-full">
-                  Sign Up
-                </Button>
+              <div className="mt-auto grid w-full grid-cols-2 gap-3 px-8 py-4">
+                <NavHomeButton className="min-w-0 w-full" onNavigate={() => setOpen(false)} />
 
-                <Button variant="simple" as={Link} href="/auth" className="w-full">
-                  Login
-                </Button>
+                <NavAuthButton variant="simple" className="min-w-0 w-full" onNavigate={() => setOpen(false)} />
               </div>
             </div>
           </div>,

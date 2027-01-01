@@ -50,7 +50,7 @@ const FEATURE_IMAGE =
   "https://assets.aceternity.com/components/hero-section-with-shadow-and-scales.webp";
 
 export const aboutMenu: NavMenu = {
-  columnHeadings: ["Studio"],
+  columnHeadings: ["Learn"],
   columns: [
     [
       {
@@ -74,16 +74,16 @@ export const aboutMenu: NavMenu = {
     ],
   ],
   footer: {
-    label: "Studio",
+    label: "Learn",
     links: [
-      { title: "Work", href: "/about/work", icon: IconBook },
-      { title: "Vision", href: "/about/vision", icon: IconUsers },
+      { title: "Resume", href: "/about/work", icon: IconBook },
+      { title: "Tech Stack", href: "/about/vision", icon: IconUsers },
     ],
   },
 };
 
 export const projectsMenu: NavMenu = {
-  columnHeadings: ["Selected work", "Services"],
+  columnHeadings: ["Explore", "Miscellaneous"],
   columns: [
     [
       {

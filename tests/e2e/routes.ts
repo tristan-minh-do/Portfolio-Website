@@ -7,7 +7,6 @@ export const ROUTES = [
   "/auth",
   "/contact",
   "/miscellaneous",
-  "/meeting-notes-landing-page",
   "/projects/devAI",
   "/projects/devAI/blenderPlugin",
   "/projects/devAI/dandelion",

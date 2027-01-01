@@ -7,7 +7,7 @@ export const Metrics = () => {
   const [value, setValue] = useState(1);
 
   useEffect(() => {
-    if (value === 100) return;
+    if (value === 10) return;
 
     const interval = setInterval(() => {
       setValue((prev) => prev + 1);
@@ -25,13 +25,12 @@ export const Metrics = () => {
           <SlidingNumber value={value} />+
         </span>
         <span className="text-muted-foreground -tracking-xs text-lg leading-6.5 font-medium">
-          Companies served
+          Projects delivered
         </span>
       </div>
       <div className="z-10">
         <span className="type-p text-muted-foreground">
-          We design and build websites that drive results and help your business
-          grow. No Calls. No BS. Just Results.
+        My experience spans multidisciplinary projects, bringing together diverse perspectives to develop purposeful products and experiences.
         </span>
       </div>
     </div>

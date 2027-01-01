@@ -9,7 +9,7 @@ import { CONSTANTS } from "@/src/lib/links";
 export { agencyTheme as THEME } from "@/src/theme";
 
 export const Button = ({
-  text = "Chat with Alex",
+  text = "Chat with Tristan",
   showAvatar = true,
   containerClassName,
   avatar,

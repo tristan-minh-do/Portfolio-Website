@@ -1,10 +1,5 @@
-import "server-only";
-import { neon } from "@neondatabase/serverless";
+import { neon } from '@neondatabase/serverless';
 
-const DATABASE_URL = process.env.DATABASE_URL;
+if (!process.env.DATABASE_URL) console.warn('DATABASE_URL is not set: add it to your env file (.env, or .env.local if there is no .env)');
 
-if (!DATABASE_URL) {
-  throw new Error("DATABASE_URL is not set");
-}
-
-export const sql = neon(DATABASE_URL);
+export const sql = neon(process.env.DATABASE_URL!);

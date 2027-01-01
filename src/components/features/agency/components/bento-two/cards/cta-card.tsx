@@ -132,10 +132,10 @@ export const CtaCard = () => {
 
       <div className="flex flex-col gap-5">
         <span className="-tracking-xs text-lg leading-6 font-medium">
-          Get to know our dream team
+          Working with amazing people
         </span>
         <div>
-          <Button text="Chat with Alex" />
+          <Button text="Chat with Tristan" />
         </div>
       </div>
     </div>
